@@ -1,0 +1,52 @@
+# Intraday Alpha Lab — Trader Playbook (`v1.0.0`)
+
+Systematic intraday research and paper-trading journal across **India NSE** (cash MIS, Long & Short) and **US Equities** (cash account, Long-only) with a shared **₹50,000** capital pool.
+
+> Research & paper-trading performance engine only — not SEBI-registered investment advice.
+
+## 1. Fundamental Quality Gate (Non-Negotiable)
+Every candidate must pass the quality screen before any chart setup is considered:
+- **Profitability:** Positive profit margin (`> 5%`) or reasonable trailing P/E (`0 < P/E < 120`).
+- **Capital Efficiency:** Healthy ROE (`>= 12%` for non-financials, sector-adjusted for banks/insurers/NBFCs).
+- **Growth:** Positive revenue or earnings growth (or strong defensive compounder score).
+- **Balance Sheet:** Reasonable Debt-to-Equity for non-financials (financials evaluated separately).
+- **Liquidity:** High average daily turnover for tight intraday spreads and honest fills.
+
+## 2. Market Breadth & Regime Filter
+Before ranking setups, the scanner measures index trend, VIX, internal advance/decline ratio, `% above intraday VWAP`, and sector leadership:
+- **STRONG_BULL:** Favor longs in leading sectors; penalize shorts heavily on NSE.
+- **STRONG_BEAR:** On NSE favor shorts in lagging sectors; on US (long-only) require high-confluence reversal/relative-strength setups and halve risk per trade (`0.5%`).
+- **ROTATIONAL:** Trade relative-strength leaders long and laggards short (NSE) with sector alignment bonus.
+- **HIGH_VOL_CHOP:** Reduce risk per trade to `0.75%`, raise selectivity, prefer sweep reversals over breakouts.
+
+## 3. Core SMC + Technical Setup Library
+1. **LIQUIDITY_SWEEP_REVERSAL** — Sweep of prior day high/low (PDH/PDL) or opening range high/low (ORH/ORL) followed by decisive close back inside range.
+2. **SMC_OB_RETEST** — Opposing candle before displacement (`> 1.4x ATR`) that breaks structure (BOS); limit entry on clean retest.
+3. **FVG_MITIGATION** — Unfilled 3-candle Fair Value Gap aligned with higher-timeframe bias and VWAP.
+4. **ORB_BREAKOUT** — Clean break of the 10-minute opening range with relative volume (`RVOL >= min_rvol`) and VWAP confirmation.
+5. **VWAP_TREND_PULLBACK** — Established HTF trend + controlled pullback to VWAP/EMA20 zone with constructive RSI (45–68 Long / 32–55 Short).
+
+## 4. Risk Management & Position Sizing
+- **Starting Capital:** ₹50,000.00 (scales dynamically with live net equity).
+- **Base Risk:** `1.0%` per trade (`₹500` at start). Throttles to `0.5%` if drawdown exceeds `5.0%` (resets below `2.5%` drawdown).
+- **Daily Circuit Breaker:** Hard stop for the market session at `-3.0%` realized daily net P&L.
+- **Minimum Risk:Reward:** `2.0R` to T2. Reject stops tighter than `0.35x ATR` (noise) or wider than `2.5x ATR`.
+- **Two-Stage Mechanical Exit:** Exit `50%` at `T1 (1.5R)` and move stop-loss on remaining `50%` to breakeven from the next candle onward. Exit remaining `50%` at `T2 (>= 2.5R)`. Single-share NSE positions (`qty = 1`) exit 100% at T2/SL/square-off.
+- **Notional Caps:** NSE MIS `<= 2.0x` equity per trade, `<= 4.5x` total concurrent. US cash `<= 0.25x` equity per trade, `<= 0.95x` total concurrent.
+- **Diversification:** Maximum `2` picks from the same sector in a single market's 5-stock slate.
+
+## 5. Honest Execution Replay Rules
+- Entries trigger **strictly after** scan time (`09:25 IST` / `09:40 ET`) and before entry cutoff (`14:00 IST` / `14:30 ET`).
+- Never-touched limit/stop entries log `NO_FILL` (₹0 P&L).
+- If SL and Target fall inside the same candle before T1 is reached, conservatively assume **SL hit first**.
+- Open positions auto square-off at `15:15 IST` (NSE) or `15:45 ET` (US).
+- Both **Gross P&L** and **Net P&L** (brokerage, STT/SEC, exchange/SEBI, stamp duty, GST, and `0.03%` slippage per side) are tracked.
+
+## 6. Self-Improvement Protocol
+- Every setup starts at weight `1.0`.
+- Rule and weight changes require a **minimum sample size of 5 closed trades** (no overfitting on a single session).
+- High `WICK_STOP_HUNT` rates gradually widen `atr_sl_buffer`; high `MISSED_FILL` rates tighten `limit_entry_offset_atr`.
+- Setups with strong expectancy earn higher selection weight; persistently negative setups are down-weighted.
+
+## 7. Lessons & Rule Evolution Log
+*(Automatically updated after live post-market audits when statistical thresholds are met.)*

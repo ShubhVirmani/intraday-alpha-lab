@@ -1,0 +1,45 @@
+/* Hallmark v2.0.0 | scope: app | genre: modern-minimal | theme: ledger-paper (custom) | tone: austere trading desk | signature: exact entry-to-exit P&L replay curve and setup attribution matrix */
+/* critique: crisp light paper desk surface, strict hairline dividers, tabular mono reserved for prices and P&L, zero invented metrics, zero tracked-uppercase labels, zero nested cards */
+
+:root {
+  --bg: #f6f7f5;
+  --surface: #fcfdfb;
+  --surface-muted: #eff1ed;
+  --surface-active: #e6ebe4;
+  --border: #d8ddd6;
+  --border-strong: #b9c2b6;
+  --ink: #121714;
+  --ink-secondary: #434d46;
+  --ink-muted: #5c665f;
+  --accent: #135c40;
+  --accent-soft: #e3f0ea;
+  --profit: #0f6b46;
+  --profit-bg: #e5f3ec;
+  --loss: #a62b2b;
+  --loss-bg: #f9e8e8;
+  --warn: #87550a;
+  --warn-bg: #f9f1e2;
+  --neutral-bg: #ecefe9;
+  --chart-grid: #e3e7e1;
+  --chart-line: #135c40;
+  --chart-baseline: #8f9991;
+  --focus: #0e5a3e;
+
+  --font-ui: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-num: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --container-max: 1280px;
+}

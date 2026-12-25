@@ -1,0 +1,86 @@
+{
+  "starting_capital_inr": 50000.0,
+  "base_risk_per_trade_pct": 1.0,
+  "choppy_regime_risk_pct": 0.75,
+  "counter_trend_us_risk_pct": 0.5,
+  "drawdown_throttle_trigger_pct": 5.0,
+  "drawdown_throttle_reset_pct": 2.5,
+  "drawdown_throttled_risk_pct": 0.5,
+  "daily_max_loss_pct": 3.0,
+  "min_risk_reward": 2.0,
+  "picks_per_market": 5,
+  "max_same_sector_picks": 2,
+  "fallback_usdinr": 84.5,
+  "exit_rule": {
+    "t1_r_multiple": 1.5,
+    "t1_exit_fraction": 0.5,
+    "t2_r_multiple": 2.5,
+    "move_sl_to_be_after_t1": true,
+    "single_share_full_t2": true
+  },
+  "markets": {
+    "NSE": {
+      "name": "India NSE",
+      "currency": "INR",
+      "currency_symbol": "₹",
+      "timezone": "Asia/Kolkata",
+      "shorting_allowed": true,
+      "fractional_shares": false,
+      "max_notional_multiplier_per_trade": 2.0,
+      "max_total_notional_multiplier": 4.5,
+      "market_open": "09:15",
+      "scan_time": "09:25",
+      "entry_cutoff": "14:00",
+      "square_off": "15:15",
+      "market_close": "15:30",
+      "opening_range_bars_5m": 2,
+      "min_avg_daily_turnover": 500000000,
+      "indices": ["^NSEI", "^NSEBANK", "^INDIAVIX"],
+      "charges": {
+        "brokerage_cap_inr": 20.0,
+        "brokerage_pct": 0.0003,
+        "stt_sell_pct": 0.00025,
+        "exchange_sebi_pct": 0.0000317,
+        "stamp_buy_pct": 0.00003,
+        "gst_pct": 0.18,
+        "slippage_per_side_pct": 0.0003
+      }
+    },
+    "US": {
+      "name": "US Equities",
+      "currency": "USD",
+      "currency_symbol": "$",
+      "timezone": "America/New_York",
+      "shorting_allowed": false,
+      "fractional_shares": true,
+      "max_notional_multiplier_per_trade": 0.25,
+      "max_total_notional_multiplier": 0.95,
+      "market_open": "09:30",
+      "scan_time": "09:40",
+      "entry_cutoff": "14:30",
+      "square_off": "15:45",
+      "market_close": "16:00",
+      "opening_range_bars_5m": 2,
+      "min_avg_daily_turnover": 250000000,
+      "indices": ["^GSPC", "^NDX", "^RUT", "^VIX"],
+      "sector_etfs": {
+        "Technology": "XLK",
+        "Financials": "XLF",
+        "Healthcare": "XLV",
+        "Energy": "XLE",
+        "Industrials": "XLI",
+        "Consumer Discretionary": "XLY",
+        "Consumer Staples": "XLP",
+        "Utilities": "XLU",
+        "Communication": "XLC",
+        "Materials": "XLB",
+        "Real Estate": "XLRE"
+      },
+      "charges": {
+        "commission_usd": 0.0,
+        "sec_finra_sell_pct": 0.00003,
+        "slippage_per_side_pct": 0.0003
+      }
+    }
+  }
+}

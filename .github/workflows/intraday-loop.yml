@@ -1,0 +1,102 @@
+name: Intraday Alpha Lab Daily Loop
+
+on:
+  schedule:
+    # NSE Morning: 09:25 IST (03:55 UTC) Mon-Fri
+    - cron: '55 3 * * 1-5'
+    # NSE Post-Market Audit: 15:45 IST (10:15 UTC) Mon-Fri
+    - cron: '15 10 * * 1-5'
+    # US Morning EDT: 09:40 EDT (13:40 UTC) Mon-Fri
+    - cron: '40 13 * * 1-5'
+    # US Morning EST: 09:40 EST (14:40 UTC) Mon-Fri
+    - cron: '40 14 * * 1-5'
+    # US Audit EDT: 16:15 EDT (20:15 UTC) Mon-Fri
+    - cron: '15 20 * * 1-5'
+    # US Audit EST: 16:15 EST (21:15 UTC) Mon-Fri
+    - cron: '15 21 * * 1-5'
+    # Weekly Fundamentals Refresh: Sunday 10:00 IST (04:30 UTC)
+    - cron: '30 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'Job to run'
+        required: true
+        default: 'catchup'
+        type: choice
+        options:
+          - catchup
+          - nse_morning
+          - nse_audit
+          - us_morning
+          - us_audit
+          - weekly_fundamentals
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday-alpha-lab-loop
+  cancel-in-progress: false
+
+jobs:
+  run-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Resolve job and run engine
+        env:
+          INPUT_JOB: ${{ github.event.inputs.job }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$INPUT_JOB" ]; then
+            JOB="$INPUT_JOB"
+          else
+            case "$SCHEDULE_CRON" in
+              "55 3 * * 1-5")  JOB="nse_morning" ;;
+              "15 10 * * 1-5") JOB="nse_audit" ;;
+              "40 13 * * 1-5") JOB="us_morning" ;;
+              "40 14 * * 1-5") JOB="us_morning" ;;
+              "15 20 * * 1-5") JOB="us_audit" ;;
+              "15 21 * * 1-5") JOB="us_audit" ;;
+              "30 4 * * 0")    JOB="weekly_fundamentals" ;;
+              *)               JOB="catchup" ;;
+            esac
+          fi
+          echo "Running job: $JOB"
+          python scheduler_runner.py --job "$JOB"
+          echo "JOB_NAME=$JOB" >> "$GITHUB_ENV"
+
+      - name: Rebuild dashboard
+        run: python run.py build-dashboard
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "intraday-alpha-bot"
+          git config user.email "intraday-alpha-bot@users.noreply.github.com"
+          git add data/ reports/ playbook/ config/universe_nse.json config/universe_us.json dashboard/index.html
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(${JOB_NAME}): update intraday lab data and dashboard"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Deploy dashboard to Netlify (if secrets configured)
+        if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' && secrets.NETLIFY_SITE_ID != '' }}
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: npx --yes netlify-cli deploy --prod --dir=dashboard --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
