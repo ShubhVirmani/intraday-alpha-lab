@@ -1,0 +1,474 @@
+{
+  "market": "US",
+  "date": "2026-12-29",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-29T09:40:51-05:00",
+  "timezone": "America/New_York",
+  "scan_time": "09:40",
+  "fill_start_time": "09:40",
+  "entry_cutoff": "14:30",
+  "square_off": "15:45",
+  "playbook_version": "1.0.0",
+  "equity_base_inr": 50000.0,
+  "usdinr": 93.5725,
+  "usdinr_live": true,
+  "breadth": {
+    "market": "US",
+    "date": "2026-12-29",
+    "regime": "ROTATIONAL",
+    "primary_index_change_pct": -0.06,
+    "vix": 15.7,
+    "total_checked": 50,
+    "advancers": 23,
+    "decliners": 27,
+    "adv_pct": 46.0,
+    "above_vwap_pct": 52.0,
+    "indices": {
+      "^GSPC": {
+        "price": 7414.85,
+        "prev_close": 7419.22,
+        "change_pct": -0.06
+      },
+      "^NDX": {
+        "price": 27930.39,
+        "prev_close": 27927.92,
+        "change_pct": 0.01
+      },
+      "^RUT": {
+        "price": 2692.19,
+        "prev_close": 2692.19,
+        "change_pct": 0.0
+      },
+      "^VIX": {
+        "price": 15.7,
+        "prev_close": 15.43,
+        "change_pct": 1.75
+      }
+    },
+    "sector_performance": {
+      "Energy": 0.35,
+      "Materials": 0.24,
+      "Consumer Staples": 0.17,
+      "Real Estate": 0.02,
+      "Technology": -0.06,
+      "Financials": -0.07,
+      "Healthcare": -0.1,
+      "Industrials": -0.14,
+      "Utilities": -0.14,
+      "Consumer Discretionary": -0.38,
+      "Communication": -0.59
+    },
+    "leading_sectors": [
+      "Energy",
+      "Materials",
+      "Consumer Staples"
+    ],
+    "lagging_sectors": [
+      "Utilities",
+      "Consumer Discretionary",
+      "Communication"
+    ]
+  },
+  "stats": {
+    "universe_size": 50,
+    "tickers_with_data": 50,
+    "passed_fundamentals": 45,
+    "rejected_fundamentals": 5,
+    "valid_setups": 15,
+    "selected": 5
+  },
+  "rejected_fundamentals": [
+    {
+      "symbol": "HD",
+      "reasons": [
+        "Excessive leverage (D/E 342%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "ORCL",
+      "reasons": [
+        "Excessive leverage (D/E 230%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "PANW",
+      "reasons": [
+        "Weak ROE (2.4%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "CRWD",
+      "reasons": [
+        "Weak ROE (2.3%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "DE",
+      "reasons": [
+        "Excessive leverage (D/E 220%)"
+      ],
+      "score": 30.0
+    }
+  ],
+  "picks": [
+    {
+      "symbol": "COST",
+      "direction": "LONG",
+      "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 1053.66,
+      "stop_loss": 1049.75,
+      "target_1": 1059.54,
+      "target_2": 1063.45,
+      "risk_per_share": 3.9169,
+      "rr_ratio": 2.5,
+      "confluence_score": 80.5,
+      "raw_score": 80.5,
+      "setup_weight": 1.0,
+      "atr_5m": 1.12,
+      "vwap": 1052.54,
+      "ema20_5m": 1054.42,
+      "rsi_5m": 42.3,
+      "rvol": 0.73,
+      "pdh": 1059.75,
+      "pdl": 1052.45,
+      "orh": 1053.79,
+      "orl": 1050.03,
+      "htf_bias": "BULL",
+      "reasons": [
+        "Bullish liquidity sweep of PDL (1050.03) with reclaim",
+        "HTF bias aligned (BULL)",
+        "Leading sector"
+      ],
+      "fundamental_score": 80.0,
+      "fundamental_reasons": [
+        "Thin margin 3.1%",
+        "High ROE 36.0%",
+        "Growth strong (rev 12.6% / eps 25.8%)",
+        "Quality growth P/E 42.0x",
+        "Low leverage (D/E 36%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Costco Wholesale",
+      "sector": "Consumer Staples",
+      "sector_status": "LEADER",
+      "rank_score": 88.0,
+      "qty": 0.1108,
+      "risk_pct": 1.0,
+      "risk_inr": 40.54,
+      "risk_local": 0.4332,
+      "notional_local": 116.75,
+      "notional_inr": 10924.17,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-29_US_COST_1",
+      "date": "2026-12-29",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.5725,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Valued at $800 Million, TRIP Enters 2027 with 396% U.S. Growth and a Kendall Jenner-fronted Campaign",
+          "publisher": "PR Newswire"
+        },
+        {
+          "title": "Costco Stock Is Facing a Crucial Year Ahead. Here’s Where It Could Be by the End of 2027",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Investors Heavily Search Costco Wholesale Corporation (COST): Here is What You Need to Know",
+          "publisher": "Zacks"
+        }
+      ]
+    },
+    {
+      "symbol": "WMT",
+      "direction": "LONG",
+      "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 124.26,
+      "stop_loss": 123.76,
+      "target_1": 125.01,
+      "target_2": 125.61,
+      "risk_per_share": 0.5002,
+      "rr_ratio": 2.7,
+      "confluence_score": 80.5,
+      "raw_score": 80.5,
+      "setup_weight": 1.0,
+      "atr_5m": 0.2019,
+      "vwap": 124.02,
+      "ema20_5m": 124.38,
+      "rsi_5m": 44.3,
+      "rvol": 0.54,
+      "pdh": 125.61,
+      "pdl": 124.12,
+      "orh": 124.32,
+      "orl": 123.81,
+      "htf_bias": "BULL",
+      "reasons": [
+        "Bullish liquidity sweep of PDL (123.81) with reclaim",
+        "HTF bias aligned (BULL)",
+        "Leading sector"
+      ],
+      "fundamental_score": 60.0,
+      "fundamental_reasons": [
+        "Thin margin 2.8%",
+        "High ROE 20.6%",
+        "Contracting growth (-7.2%)",
+        "Quality growth P/E 38.6x",
+        "Moderate leverage (D/E 77%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Walmart Inc.",
+      "sector": "Consumer Staples",
+      "sector_status": "LEADER",
+      "rank_score": 83.0,
+      "qty": 0.9396,
+      "risk_pct": 1.0,
+      "risk_inr": 43.96,
+      "risk_local": 0.4698,
+      "notional_local": 116.75,
+      "notional_inr": 10925.03,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-29_US_WMT_2",
+      "date": "2026-12-29",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.5725,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Valued at $800 Million, TRIP Enters 2027 with 396% U.S. Growth and a Kendall Jenner-fronted Campaign",
+          "publisher": "PR Newswire"
+        },
+        {
+          "title": "Gates Foundation Trust Takes a New Stake in Dollar Tree. Is the Stock Now a Buy, Sell or Hold?",
+          "publisher": "24/7 Wall St."
+        }
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "direction": "LONG",
+      "setup_type": "FVG_MITIGATION",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 404.19,
+      "stop_loss": 402.07,
+      "target_1": 407.38,
+      "target_2": 409.51,
+      "risk_per_share": 2.1249,
+      "rr_ratio": 2.5,
+      "confluence_score": 71.0,
+      "raw_score": 71.0,
+      "setup_weight": 1.0,
+      "atr_5m": 1.2446,
+      "vwap": 402.19,
+      "ema20_5m": 402.53,
+      "rsi_5m": 66.8,
+      "rvol": 0.5,
+      "pdh": 404.65,
+      "pdl": 393.62,
+      "orh": 404.68,
+      "orl": 399.14,
+      "htf_bias": "BULL",
+      "reasons": [
+        "Bullish FVG mitigation zone (403.68-404.71)",
+        "HTF bias aligned (BULL)"
+      ],
+      "fundamental_score": 96.0,
+      "fundamental_reasons": [
+        "Strong margin 42.7%",
+        "High ROE 46.9%",
+        "Growth strong (rev 96.7% / eps 84.5%)",
+        "Reasonable P/E 12.9x",
+        "Moderate leverage (D/E 52%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Broadcom Inc.",
+      "sector": "Technology",
+      "sector_status": "NEUTRAL",
+      "rank_score": 82.5,
+      "qty": 0.2889,
+      "risk_pct": 1.0,
+      "risk_inr": 57.31,
+      "risk_local": 0.6125,
+      "notional_local": 116.77,
+      "notional_inr": 10926.51,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-29_US_AVGO_3",
+      "date": "2026-12-29",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.5725,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Sector Update: Tech Stocks Lower Pre-Bell Tuesday",
+          "publisher": "MT Newswires"
+        },
+        {
+          "title": "Marvell Was One of 2026’s Biggest Winners. Our Bull Case Puts It at $340+",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Which corners of tech sector look best positioned to outperform in 2027?",
+          "publisher": "Investing.com"
+        }
+      ]
+    },
+    {
+      "symbol": "SPGI",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 471.65,
+      "stop_loss": 469.26,
+      "target_1": 475.24,
+      "target_2": 477.64,
+      "risk_per_share": 2.3954,
+      "rr_ratio": 2.5,
+      "confluence_score": 70.0,
+      "raw_score": 70.0,
+      "setup_weight": 1.0,
+      "atr_5m": 0.5246,
+      "vwap": 472.02,
+      "ema20_5m": 471.12,
+      "rsi_5m": 56.5,
+      "rvol": 1.32,
+      "pdh": 473.13,
+      "pdl": 469.57,
+      "orh": 472.46,
+      "orl": 471.0,
+      "htf_bias": "BULL",
+      "reasons": [
+        "Institutional pullback near VWAP 472.02 / EMA20 471.12 (RSI 56.5)",
+        "HTF bias aligned (BULL)",
+        "Above-avg RVOL 1.32x"
+      ],
+      "fundamental_score": 93.0,
+      "fundamental_reasons": [
+        "Strong margin 30.6%",
+        "Strong financial ROE 17.9%",
+        "Growth positive (8.5%)",
+        "Reasonable P/E 23.3x",
+        "Financial balance sheet (D/E exempt)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "S&P Global",
+      "sector": "Financials",
+      "sector_status": "NEUTRAL",
+      "rank_score": 80.75,
+      "qty": 0.2475,
+      "risk_pct": 1.0,
+      "risk_inr": 55.35,
+      "risk_local": 0.5915,
+      "notional_local": 116.73,
+      "notional_inr": 10923.03,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-29_US_SPGI_4",
+      "date": "2026-12-29",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.5725,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "DATAWATCH: Russia's manufacturing PMI rises to 51.9 in December, a 23-month high",
+          "publisher": "IntelliNews"
+        },
+        {
+          "title": "/C O R R E C T I O N - S&P Dow Jones Indices/",
+          "publisher": "PR Newswire"
+        },
+        {
+          "title": "Fair Isaac Stock Sank As Its Cash Kept Growing",
+          "publisher": "Trefis"
+        }
+      ]
+    },
+    {
+      "symbol": "MA",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 683.2,
+      "stop_loss": 680.31,
+      "target_1": 687.54,
+      "target_2": 690.43,
+      "risk_per_share": 2.8909,
+      "rr_ratio": 2.5,
+      "confluence_score": 67.0,
+      "raw_score": 67.0,
+      "setup_weight": 1.0,
+      "atr_5m": 0.7436,
+      "vwap": 683.17,
+      "ema20_5m": 683.15,
+      "rsi_5m": 51.6,
+      "rvol": 0.74,
+      "pdh": 686.0,
+      "pdl": 680.76,
+      "orh": 684.08,
+      "orl": 682.33,
+      "htf_bias": "BULL",
+      "reasons": [
+        "Institutional pullback near VWAP 683.17 / EMA20 683.15 (RSI 51.6)",
+        "HTF bias aligned (BULL)"
+      ],
+      "fundamental_score": 95.0,
+      "fundamental_reasons": [
+        "Strong margin 46.7%",
+        "Strong financial ROE 231.4%",
+        "Growth strong (rev 14.0% / eps 21.7%)",
+        "Quality growth P/E 29.6x",
+        "Financial balance sheet (D/E exempt)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Mastercard Inc.",
+      "sector": "Financials",
+      "sector_status": "NEUTRAL",
+      "rank_score": 78.25,
+      "qty": 0.0595,
+      "risk_pct": 1.0,
+      "risk_inr": 16.09,
+      "risk_local": 0.172,
+      "notional_local": 40.65,
+      "notional_inr": 3803.76,
+      "leverage_used": 0.08,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-29_US_MA_5",
+      "date": "2026-12-29",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.5725,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "SoFi Technologies vs. Upstart: Which FinTech Stock Is a Better Buy for 2027?",
+          "publisher": "Motley Fool"
+        },
+        {
+          "title": "Half Of $2 Million In Mastercard Is Too Much",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Visa Just Hit a Record High After a 24.5% Run Since September: Take Profits, or Buy More?",
+          "publisher": "TIKR"
+        }
+      ]
+    }
+  ]
+}
