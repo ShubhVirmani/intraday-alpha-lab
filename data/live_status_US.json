@@ -1,72 +1,72 @@
 {
   "market": "US",
   "date": "2026-12-29",
-  "updated_at": "2026-12-29T12:31:18-05:00",
-  "updated_hhmm": "12:31",
+  "updated_at": "2026-12-29T13:01:22-05:00",
+  "updated_hhmm": "13:01",
   "timezone": "America/New_York",
   "regime": "STRONG_BEAR",
   "breadth": {
     "market": "US",
     "date": "2026-12-29",
     "regime": "STRONG_BEAR",
-    "primary_index_change_pct": -0.41,
-    "vix": 15.82,
+    "primary_index_change_pct": -0.39,
+    "vix": 15.8,
     "total_checked": 50,
-    "advancers": 10,
-    "decliners": 40,
-    "adv_pct": 20.0,
-    "above_vwap_pct": 22.0,
+    "advancers": 9,
+    "decliners": 41,
+    "adv_pct": 18.0,
+    "above_vwap_pct": 24.0,
     "indices": {
       "^GSPC": {
-        "price": 7389.05,
+        "price": 7390.36,
         "prev_close": 7419.22,
-        "change_pct": -0.41
+        "change_pct": -0.39
       },
       "^NDX": {
-        "price": 27807.0,
+        "price": 27813.5,
         "prev_close": 27927.92,
-        "change_pct": -0.43
+        "change_pct": -0.41
       },
       "^RUT": {
-        "price": 2686.25,
+        "price": 2684.99,
         "prev_close": 2692.5,
-        "change_pct": -0.23
+        "change_pct": -0.28
       },
       "^VIX": {
-        "price": 15.82,
+        "price": 15.8,
         "prev_close": 15.43,
-        "change_pct": 2.53
+        "change_pct": 2.4
       }
     },
     "sector_performance": {
-      "Energy": 1.12,
-      "Materials": 0.09,
-      "Healthcare": -0.15,
+      "Energy": 1.23,
+      "Materials": 0.01,
       "Financials": -0.15,
-      "Consumer Staples": -0.15,
-      "Utilities": -0.46,
-      "Consumer Discretionary": -0.53,
-      "Industrials": -0.56,
-      "Real Estate": -0.58,
-      "Technology": -0.68,
-      "Communication": -0.85
+      "Consumer Staples": -0.16,
+      "Healthcare": -0.25,
+      "Utilities": -0.38,
+      "Consumer Discretionary": -0.55,
+      "Technology": -0.57,
+      "Industrials": -0.61,
+      "Real Estate": -0.62,
+      "Communication": -0.78
     },
     "leading_sectors": [
       "Energy",
       "Materials",
-      "Healthcare"
+      "Financials"
     ],
     "lagging_sectors": [
+      "Industrials",
       "Real Estate",
-      "Technology",
       "Communication"
     ]
   },
   "cancelled_this_run": 0,
   "added_this_run": 0,
   "total_realized_inr": -64.17,
-  "total_unrealized_inr": -39.74,
-  "total_pnl_inr": -103.91,
+  "total_unrealized_inr": -32.85,
+  "total_pnl_inr": -97.02,
   "picks": [
     {
       "pick_id": "2026-12-29_US_COST_1",
@@ -74,7 +74,7 @@
       "direction": "LONG",
       "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
       "currency": "USD",
-      "current_price": 1053.91,
+      "current_price": 1054.08,
       "entry_price": 1053.66,
       "stop_loss": 1049.75,
       "active_sl": 1049.75,
@@ -83,7 +83,7 @@
       "qty": 0.1108,
       "qty_open": 0.1108,
       "live_status": "OPEN",
-      "entry_fill": 1053.45,
+      "entry_fill": 1053.29,
       "entry_time": "09:41",
       "t1_hit": false,
       "t1_time": "",
@@ -92,8 +92,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": 4.77,
-      "total_pnl_inr": 4.77,
+      "unrealized_pnl_inr": 8.19,
+      "total_pnl_inr": 8.19,
       "fill_start_time": "09:40",
       "cancelled_at": null
     },
@@ -132,7 +132,7 @@
       "direction": "LONG",
       "setup_type": "FVG_MITIGATION",
       "currency": "USD",
-      "current_price": 401.3,
+      "current_price": 401.54,
       "entry_price": 404.19,
       "stop_loss": 402.07,
       "active_sl": 402.07,
@@ -161,7 +161,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 469.63,
+      "current_price": 469.84,
       "entry_price": 471.65,
       "stop_loss": 469.26,
       "active_sl": 469.26,
@@ -179,8 +179,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": -46.55,
-      "total_pnl_inr": -46.55,
+      "unrealized_pnl_inr": -41.69,
+      "total_pnl_inr": -41.69,
       "fill_start_time": "09:40",
       "cancelled_at": null
     },
@@ -190,7 +190,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 683.25,
+      "current_price": 683.0,
       "entry_price": 683.2,
       "stop_loss": 680.31,
       "active_sl": 680.31,
@@ -208,8 +208,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": 0.28,
-      "total_pnl_inr": 0.28,
+      "unrealized_pnl_inr": -1.11,
+      "total_pnl_inr": -1.11,
       "fill_start_time": "09:40",
       "cancelled_at": null
     }
