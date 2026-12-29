@@ -107,8 +107,8 @@ def _pending_audit_dates(market: str) -> List[str]:
 
 def run_nse_morning() -> None:
     now_dt = market_now("NSE")
-    if now_dt.weekday() >= 5 or (now_dt.hour, now_dt.minute) < (9, 25):
-        log(f"nse_morning skipped: NSE local time {now_dt.strftime('%Y-%m-%d %H:%M %Z')}")
+    if now_dt.weekday() >= 5 or not ((9, 25) <= (now_dt.hour, now_dt.minute) < (14, 0)):
+        log(f"nse_morning outside IST window: {now_dt.strftime('%Y-%m-%d %H:%M %Z')}")
         return
     res = scan_market("NSE", preview=False, slice_to_scan_time=True, save_files=True)
     if res.get("already_exists"):

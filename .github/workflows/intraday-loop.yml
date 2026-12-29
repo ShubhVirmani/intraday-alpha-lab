@@ -1,21 +1,6 @@
 name: Intraday Alpha Lab Daily Loop
 
 on:
-  schedule:
-    # NSE Morning: 09:25 IST (03:55 UTC) Mon-Fri
-    - cron: '55 3 * * 1-5'
-    # NSE Post-Market Audit: 15:45 IST (10:15 UTC) Mon-Fri
-    - cron: '15 10 * * 1-5'
-    # US Morning EDT: 09:40 EDT (13:40 UTC) Mon-Fri
-    - cron: '40 13 * * 1-5'
-    # US Morning EST: 09:40 EST (14:40 UTC) Mon-Fri
-    - cron: '40 14 * * 1-5'
-    # US Audit EDT: 16:15 EDT (20:15 UTC) Mon-Fri
-    - cron: '15 20 * * 1-5'
-    # US Audit EST: 16:15 EST (21:15 UTC) Mon-Fri
-    - cron: '15 21 * * 1-5'
-    # Weekly Fundamentals Refresh: Sunday 10:00 IST (04:30 UTC)
-    - cron: '30 4 * * 0'
   workflow_dispatch:
     inputs:
       job:
@@ -58,22 +43,8 @@ jobs:
       - name: Resolve job and run engine
         env:
           INPUT_JOB: ${{ github.event.inputs.job }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          if [ -n "$INPUT_JOB" ]; then
-            JOB="$INPUT_JOB"
-          else
-            case "$SCHEDULE_CRON" in
-              "55 3 * * 1-5")  JOB="nse_morning" ;;
-              "15 10 * * 1-5") JOB="nse_audit" ;;
-              "40 13 * * 1-5") JOB="us_morning" ;;
-              "40 14 * * 1-5") JOB="us_morning" ;;
-              "15 20 * * 1-5") JOB="us_audit" ;;
-              "15 21 * * 1-5") JOB="us_audit" ;;
-              "30 4 * * 0")    JOB="weekly_fundamentals" ;;
-              *)               JOB="catchup" ;;
-            esac
-          fi
+          JOB="${INPUT_JOB:-catchup}"
           echo "Running job: $JOB"
           python scheduler_runner.py --job "$JOB"
           echo "JOB_NAME=$JOB" >> "$GITHUB_ENV"
