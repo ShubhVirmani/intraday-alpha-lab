@@ -23,6 +23,7 @@ if str(ROOT) not in sys.path:
 from engine.auditor import audit_market
 from engine.dashboard_builder import build_dashboard
 from engine.market_data import YahooClient, market_now, parse_hhmm
+from engine.monitor import monitor_market
 from engine.scanner import load_json, refresh_fundamentals_for_market, scan_market
 
 LOG_DIR = ROOT / "logs"
@@ -146,6 +147,32 @@ def run_us_morning() -> None:
     build_dashboard()
 
 
+def run_nse_monitor() -> None:
+    res = monitor_market("NSE")
+    if res.get("skipped"):
+        log(f"nse_monitor skipped: {res.get('reason')}")
+        return
+    log(
+        f"nse_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
+        f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
+        f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
+    )
+    build_dashboard()
+
+
+def run_us_monitor() -> None:
+    res = monitor_market("US")
+    if res.get("skipped"):
+        log(f"us_monitor skipped: {res.get('reason')}")
+        return
+    log(
+        f"us_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
+        f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
+        f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
+    )
+    build_dashboard()
+
+
 def run_pending_audits(markets: List[str]) -> None:
     client = YahooClient(min_delay=0.06)
     audited_any = False
@@ -186,7 +213,16 @@ def main() -> int:
     parser.add_argument(
         "--job",
         required=True,
-        choices=["nse_morning", "nse_audit", "us_morning", "us_audit", "weekly_fundamentals", "catchup"],
+        choices=[
+            "nse_morning",
+            "nse_monitor",
+            "nse_audit",
+            "us_morning",
+            "us_monitor",
+            "us_audit",
+            "weekly_fundamentals",
+            "catchup",
+        ],
     )
     args = parser.parse_args()
 
@@ -196,10 +232,14 @@ def main() -> int:
         log(f"=== START job={args.job} ===")
         if args.job == "nse_morning":
             run_nse_morning()
+        elif args.job == "nse_monitor":
+            run_nse_monitor()
         elif args.job == "nse_audit":
             run_pending_audits(["NSE"])
         elif args.job == "us_morning":
             run_us_morning()
+        elif args.job == "us_monitor":
+            run_us_monitor()
         elif args.job == "us_audit":
             run_pending_audits(["US"])
         elif args.job == "weekly_fundamentals":

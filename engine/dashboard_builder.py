@@ -78,6 +78,10 @@ def build_dashboard(smoke_summary: Optional[Dict[str, Any]] = None) -> Path:
             "NSE": _load_json(ROOT / "data" / "picks" / "preview_NSE.json"),
             "US": _load_json(ROOT / "data" / "picks" / "preview_US.json"),
         },
+        "live_status": {
+            "NSE": _load_json(ROOT / "data" / "live_status_NSE.json"),
+            "US": _load_json(ROOT / "data" / "live_status_US.json"),
+        },
         "recent_audits": _latest_audits(6),
         "smoke_test": smoke_summary,
     }

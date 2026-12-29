@@ -11,8 +11,10 @@ on:
         options:
           - catchup
           - nse_morning
+          - nse_monitor
           - nse_audit
           - us_morning
+          - us_monitor
           - us_audit
           - weekly_fundamentals
 

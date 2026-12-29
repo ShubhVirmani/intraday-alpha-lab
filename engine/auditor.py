@@ -82,7 +82,7 @@ def _simulate_day_chronological(
     """Replay all picks strictly bar-by-bar in chronological order with circuit breaker."""
     market = picks_payload["market"]
     m_rules = rules["markets"][market]
-    scan_time = picks_payload.get("fill_start_time") or picks_payload["scan_time"]
+    payload_fill_start = picks_payload.get("fill_start_time") or picks_payload["scan_time"]
     entry_cutoff = picks_payload["entry_cutoff"]
     square_off = picks_payload["square_off"]
     fractional = bool(m_rules.get("fractional_shares", False))
@@ -95,9 +95,13 @@ def _simulate_day_chronological(
     timeline: List[Tuple[int, str, str, Dict[str, Any]]] = []
     for p in picks_payload["picks"]:
         sym = p["symbol"]
+        pick_fill_start = p.get("fill_start_time") or payload_fill_start
         states[sym] = {
             "pick": p,
             "state": "PENDING",  # PENDING, OPEN, CLOSED
+            "fill_start": pick_fill_start,
+            "cancelled_at": p.get("cancelled_at"),
+            "cancel_reason": p.get("cancel_reason") or "",
             "entry_fill": None,
             "entry_time": "",
             "qty_open": float(p["qty"]),
@@ -116,7 +120,7 @@ def _simulate_day_chronological(
             "moved_to_t1_without_fill": False,
             "pending_be_next_bar": False,
         }
-        day_bars = [b for b in bars_by_symbol.get(sym, []) if b["date"] == picks_payload["date"] and b["time"] > scan_time]
+        day_bars = [b for b in bars_by_symbol.get(sym, []) if b["date"] == picks_payload["date"] and b["time"] > pick_fill_start]
         for b in day_bars:
             timeline.append((b["ts"], b["time"], sym, b))
 
@@ -155,6 +159,10 @@ def _simulate_day_chronological(
             # Track missed-fill diagnostic even if never filled
             if (direction == "LONG" and bar["high"] >= t1) or (direction == "SHORT" and bar["low"] <= t1):
                 st["moved_to_t1_without_fill"] = True
+            if st["cancelled_at"] and b_time >= st["cancelled_at"]:
+                st["state"] = "CLOSED"
+                st["exit_reason"] = f"CANCELLED_{st['cancel_reason'] or 'MANUAL'}"
+                continue
             if b_time > entry_cutoff:
                 continue
             if circuit_breaker_hit:
@@ -233,12 +241,19 @@ def _simulate_day_chronological(
             _close_leg(st, last_c, st["qty_open"], last_t, "EOD_CLOSE", is_final=True)
 
         if st["entry_fill"] is None:
-            status = "CIRCUIT_BREAKER_SKIP" if st["exit_reason"] == "CIRCUIT_BREAKER_SKIP" else "NO_FILL"
-            diag = "CIRCUIT_BREAKER_SKIP" if status == "CIRCUIT_BREAKER_SKIP" else ("MISSED_FILL" if st["moved_to_t1_without_fill"] else "UNTRIGGERED")
-            notes = (
-                "Skipped after daily -3% circuit breaker" if status == "CIRCUIT_BREAKER_SKIP"
-                else ("Price reached T1 without pulling back to entry" if diag == "MISSED_FILL" else "Entry trigger never touched before cutoff")
-            )
+            if st["exit_reason"].startswith("CANCELLED_") or st["cancelled_at"]:
+                status = "CANCELLED"
+                reason_code = st["cancel_reason"] or "MANUAL"
+                diag = f"{reason_code}_CANCEL"
+                notes = f"Cancelled by mid-session monitor at {st['cancelled_at']} ({reason_code})"
+            elif st["exit_reason"] == "CIRCUIT_BREAKER_SKIP":
+                status = "CIRCUIT_BREAKER_SKIP"
+                diag = "CIRCUIT_BREAKER_SKIP"
+                notes = "Skipped after daily -3% circuit breaker"
+            else:
+                status = "NO_FILL"
+                diag = "MISSED_FILL" if st["moved_to_t1_without_fill"] else "UNTRIGGERED"
+                notes = "Price reached T1 without pulling back to entry" if diag == "MISSED_FILL" else "Entry trigger never touched before cutoff"
             results.append({
                 "pick_id": p["pick_id"],
                 "date": p["date"],
