@@ -354,9 +354,11 @@ def monitor_market(market: str, client: Optional[YahooClient] = None) -> Dict[st
                 sector_counts[p["sector"]] = sector_counts.get(p["sector"], 0) + 1
                 used_notional += float(p.get("notional_inr", 0.0))
 
-            equity_inr = float(ledger["current_equity_inr"])
-            peak_inr = float(ledger["peak_equity_inr"])
-            dd_throttled = bool(ledger.get("drawdown_throttled", False))
+            m_start = float(m_rules.get("starting_capital_inr", 50000.0))
+            m_stats = (ledger.get("market_stats") or {}).get(market, {})
+            equity_inr = float(m_stats.get("current_equity_inr", m_start))
+            peak_inr = float(m_stats.get("peak_equity_inr", m_start))
+            dd_throttled = bool(m_stats.get("drawdown_throttled", False))
             remaining_notional = max(0.0, equity_inr * float(m_rules["max_total_notional_multiplier"]) - used_notional)
             leading_set = set(current_breadth.get("leading_sectors", []))
             lagging_set = set(current_breadth.get("lagging_sectors", []))

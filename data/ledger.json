@@ -1,9 +1,9 @@
 {
-  "starting_capital_inr": 50000.0,
-  "current_equity_inr": 47991.84,
-  "current_gross_equity_inr": 48392.14,
-  "peak_equity_inr": 50000.0,
-  "max_drawdown_pct": 4.02,
+  "starting_capital_inr": 100000.0,
+  "current_equity_inr": 97991.84,
+  "current_gross_equity_inr": 98392.14,
+  "peak_equity_inr": 100000.0,
+  "max_drawdown_pct": 2.01,
   "max_drawdown_inr": 2008.16,
   "drawdown_throttled": false,
   "last_updated": "2026-12-30T15:46:01+05:30",
@@ -646,29 +646,36 @@
       "date": "2026-12-28",
       "daily_net_inr": 0.0,
       "daily_gross_inr": 0.0,
-      "equity_inr": 50000.0,
-      "gross_equity_inr": 50000.0,
+      "equity_inr": 100000.0,
+      "gross_equity_inr": 100000.0,
       "trades": 0
     },
     {
       "date": "2026-12-29",
       "daily_net_inr": -51.59,
       "daily_gross_inr": -21.7,
-      "equity_inr": 49948.41,
-      "gross_equity_inr": 49978.3,
+      "equity_inr": 99948.41,
+      "gross_equity_inr": 99978.3,
       "trades": 5
     },
     {
       "date": "2026-12-30",
       "daily_net_inr": -1956.57,
       "daily_gross_inr": -1586.16,
-      "equity_inr": 47991.84,
-      "gross_equity_inr": 48392.14,
+      "equity_inr": 97991.84,
+      "gross_equity_inr": 98392.14,
       "trades": 5
     }
   ],
   "market_stats": {
     "NSE": {
+      "starting_capital_inr": 50000.0,
+      "current_equity_inr": 48043.43,
+      "current_gross_equity_inr": 48413.84,
+      "peak_equity_inr": 50000.0,
+      "max_drawdown_inr": 1956.57,
+      "max_drawdown_pct": 3.91,
+      "drawdown_throttled": false,
       "trades": 5,
       "no_fills": 5,
       "wins": 0,
@@ -682,6 +689,13 @@
       "profit_factor": 0.0
     },
     "US": {
+      "starting_capital_inr": 50000.0,
+      "current_equity_inr": 49948.41,
+      "current_gross_equity_inr": 49978.3,
+      "peak_equity_inr": 50000.0,
+      "max_drawdown_inr": 51.59,
+      "max_drawdown_pct": 0.1,
+      "drawdown_throttled": false,
       "trades": 5,
       "no_fills": 0,
       "wins": 3,

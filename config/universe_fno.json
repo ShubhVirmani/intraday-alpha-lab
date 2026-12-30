@@ -1,0 +1,17 @@
+{
+  "market": "FNO",
+  "underlyings": [
+    {"symbol": "^NSEI", "display": "NIFTY", "lot_size": 75, "strike_step": 50, "expiry_type": "weekly", "iv_mult": 1.0, "is_index": true},
+    {"symbol": "^NSEBANK", "display": "BANKNIFTY", "lot_size": 30, "strike_step": 100, "expiry_type": "monthly", "iv_mult": 1.15, "is_index": true},
+    {"symbol": "RELIANCE.NS", "display": "RELIANCE", "lot_size": 500, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.45, "is_index": false},
+    {"symbol": "HDFCBANK.NS", "display": "HDFCBANK", "lot_size": 550, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.30, "is_index": false},
+    {"symbol": "ICICIBANK.NS", "display": "ICICIBANK", "lot_size": 700, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.35, "is_index": false},
+    {"symbol": "SBIN.NS", "display": "SBIN", "lot_size": 750, "strike_step": 10, "expiry_type": "monthly", "iv_mult": 1.55, "is_index": false},
+    {"symbol": "INFY.NS", "display": "INFY", "lot_size": 400, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.45, "is_index": false},
+    {"symbol": "BHARTIARTL.NS", "display": "BHARTIARTL", "lot_size": 475, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.40, "is_index": false},
+    {"symbol": "AXISBANK.NS", "display": "AXISBANK", "lot_size": 625, "strike_step": 20, "expiry_type": "monthly", "iv_mult": 1.50, "is_index": false},
+    {"symbol": "BAJFINANCE.NS", "display": "BAJFINANCE", "lot_size": 125, "strike_step": 100, "expiry_type": "monthly", "iv_mult": 1.55, "is_index": false},
+    {"symbol": "LT.NS", "display": "LT", "lot_size": 150, "strike_step": 50, "expiry_type": "monthly", "iv_mult": 1.45, "is_index": false},
+    {"symbol": "M&M.NS", "display": "M&M", "lot_size": 200, "strike_step": 50, "expiry_type": "monthly", "iv_mult": 1.55, "is_index": false}
+  ]
+}

@@ -313,21 +313,27 @@ def scan_market(
 
     raw_setups.sort(key=lambda x: x["rank_score"], reverse=True)
 
-    # Select top 5 with max 2 per sector and strict concurrent notional cap
-    equity_inr = float(ledger["current_equity_inr"])
-    peak_inr = float(ledger["peak_equity_inr"])
-    dd_throttled = bool(ledger.get("drawdown_throttled", False))
+    # Select top 5 using THIS market's independent ₹50,000 account equity
+    m_start = float(m_rules.get("starting_capital_inr", 50000.0))
+    m_stats = (ledger.get("market_stats") or {}).get(market, {})
+    equity_inr = float(m_stats.get("current_equity_inr", m_start))
+    peak_inr = float(m_stats.get("peak_equity_inr", m_start))
+    dd_throttled = bool(m_stats.get("drawdown_throttled", False))
     remaining_notional = equity_inr * float(m_rules["max_total_notional_multiplier"])
     max_picks = int(rules.get("picks_per_market", 5))
     max_per_sector = int(rules.get("max_same_sector_picks", 2))
+    max_same_dir = int(rules.get("max_same_direction_nse", max_picks)) if market == "NSE" else max_picks
 
     selected: List[Dict[str, Any]] = []
     sector_counts: Dict[str, int] = {}
+    dir_counts: Dict[str, int] = {}
 
     for s in raw_setups:
         if len(selected) >= max_picks:
             break
         if sector_counts.get(s["sector"], 0) >= max_per_sector:
+            continue
+        if dir_counts.get(s["direction"], 0) >= max_same_dir:
             continue
         sizing = calculate_position_size(
             equity_inr=equity_inr,
@@ -346,6 +352,7 @@ def scan_market(
             continue
         remaining_notional -= sizing["notional_inr"]
         sector_counts[s["sector"]] = sector_counts.get(s["sector"], 0) + 1
+        dir_counts[s["direction"]] = dir_counts.get(s["direction"], 0) + 1
         pick_id = f"{eff_date}_{market}_{s['symbol'].replace('.NS', '')}_{len(selected)+1}"
         pick = dict(s)
         pick.update(sizing)

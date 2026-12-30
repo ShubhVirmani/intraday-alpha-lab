@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from engine.auditor import audit_market
 from engine.dashboard_builder import build_dashboard
+from engine.fno_engine import audit_fno, scan_fno
 from engine.market_data import YahooClient
 from engine.scanner import load_json, refresh_fundamentals_for_market, save_json, scan_market
 
@@ -30,7 +31,9 @@ def _markets_arg(val: str) -> List[str]:
     v = val.upper()
     if v == "BOTH":
         return ["NSE", "US"]
-    if v in ("NSE", "US"):
+    if v == "ALL":
+        return ["NSE", "US", "FNO"]
+    if v in ("NSE", "US", "FNO"):
         return [v]
     raise SystemExit(f"Unsupported market: {val}")
 
@@ -87,6 +90,12 @@ def cmd_refresh_fundamentals(args: argparse.Namespace) -> None:
 def cmd_scan(args: argparse.Namespace) -> None:
     client = YahooClient(min_delay=0.06)
     for m in _markets_arg(args.market):
+        if m == "FNO":
+            res = scan_fno(target_date=args.date, preview=args.force_preview, slice_to_scan_time=True, client=client, save_files=True)
+            print(f"[FNO] {res.get('date')} skipped={res.get('skipped')} picks={len(res.get('picks', []))}")
+            for i, p in enumerate(res.get("picks", []), 1):
+                print(f"  {i}. {p['contract']} Lots:{p['lots']} E:₹{p['entry_price']:.2f} SL:₹{p['stop_loss']:.2f} T1:₹{p['target_1']:.2f} T2:₹{p['target_2']:.2f} Risk:₹{p['risk_inr']:.0f} Prem:₹{p['premium_deployed_inr']:.0f}")
+            continue
         res = scan_market(
             market=m,
             target_date=args.date,
@@ -101,6 +110,10 @@ def cmd_scan(args: argparse.Namespace) -> None:
 def cmd_audit(args: argparse.Namespace) -> None:
     client = YahooClient(min_delay=0.06)
     for m in _markets_arg(args.market):
+        if m == "FNO":
+            res = audit_fno(target_date=args.date, dry_run=args.dry_run, client=client)
+            print(f"[FNO AUDIT] {res.get('date')} skipped={res.get('skipped')} net=₹{res.get('session_net_pnl_inr', 0):+.2f} eq=₹{res.get('equity_after_inr', 50000):.2f}")
+            continue
         res = audit_market(
             market=m,
             target_date=args.date,
@@ -117,6 +130,43 @@ def cmd_smoke_test(args: argparse.Namespace) -> None:
     smoke_out = {"markets": {}}
 
     for m in _markets_arg(args.market):
+        if m == "FNO":
+            print("\nRunning F&O BS-Merton zero-lookahead smoke test...")
+            # Discover latest completed NSE session via ^NSEI 5m bars
+            idx_5m, _ = client.fetch_chart("^NSEI", interval="5m", range_str="5d", market="NSE")
+            counts = {}
+            for b in idx_5m:
+                counts[b["date"]] = counts.get(b["date"], 0) + 1
+            if not counts:
+                print("[FNO] No ^NSEI 5m bars returned.")
+                continue
+            target_date = max(d for d, c in counts.items() if c >= 25)
+            picks = scan_fno(target_date=target_date, preview=True, slice_to_scan_time=True, client=client, save_files=False)
+            print(f"=== FNO PREVIEW SCAN — {target_date} (VIX {picks.get('india_vix')}) | {len(picks.get('picks', []))} picks ===")
+            for i, p in enumerate(picks.get("picks", []), 1):
+                print(
+                    f"  {i}. {p['contract']:22s} {p['setup_type']:23s} Lots:{p['lots']}({p['qty_units']}) "
+                    f"E:₹{p['entry_price']:.2f} SL:₹{p['stop_loss']:.2f} T1:₹{p['target_1']:.2f} T2:₹{p['target_2']:.2f} "
+                    f"Risk:₹{p['risk_inr']:.0f} Prem:₹{p['premium_deployed_inr']:.0f}"
+                )
+            aud = audit_fno(target_date=target_date, dry_run=True, picks_override=picks, client=client)
+            print(
+                f"=== FNO DRY-RUN AUDIT — {target_date} ({aud.get('candle_interval')}) ===\n"
+                f"Filled: {aud.get('filled_count', 0)} ({aud.get('wins', 0)}W/{aud.get('losses', 0)}L) | "
+                f"Gross: ₹{aud.get('session_gross_pnl_inr', 0):+.2f} | Charges+Slip: ₹{aud.get('session_charges_inr', 0):.2f} | "
+                f"Net: ₹{aud.get('session_net_pnl_inr', 0):+.2f}"
+            )
+            for r in aud.get("results", []):
+                print(
+                    f"  - {r['contract']:22s} {r['status']:8s} {r['exit_reason']:18s} "
+                    f"Net:₹{r['net_pnl_inr']:+8.2f} ({r['r_multiple_net']:+.2f}R)"
+                )
+            # Save preview_FNO.json for dashboard viewing (non-ledger)
+            scan_fno(target_date=target_date, preview=True, slice_to_scan_time=False, client=client, save_files=True)
+            fno_led = load_json(ROOT / "data" / "ledger_fno.json")
+            print(f"F&O ledger integrity check -> Equity: ₹{fno_led['current_equity_inr']:,.2f} | Live trades: {len(fno_led['trades'])}")
+            smoke_out["markets"]["FNO"] = aud
+            continue
         m_rules = rules["markets"][m]
         uni = load_json(ROOT / "config" / f"universe_{m.lower()}.json")
         print(f"\nFetching real market data for {m} smoke test...")

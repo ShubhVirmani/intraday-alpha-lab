@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "setup_weights": {
+    "FNO_ORB_EXPANSION": 1.0,
+    "FNO_SWEEP_DISPLACEMENT": 1.0,
+    "FNO_VWAP_MOMENTUM": 1.0
+  },
+  "min_samples_for_rule_change": 5,
+  "last_updated": null,
+  "changelog": []
+}

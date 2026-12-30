@@ -1,28 +1,27 @@
-/* Hallmark v2.0.0 | scope: app | genre: modern-minimal | theme: ledger-paper (custom) | tone: austere trading desk | signature: exact entry-to-exit P&L replay curve and setup attribution matrix */
-/* critique: crisp light paper desk surface, strict hairline dividers, tabular mono reserved for prices and P&L, zero invented metrics, zero tracked-uppercase labels, zero nested cards */
+/* Hallmark v2.0.0 | scope: app | genre: modern-minimal | theme: ledger-paper | tone: calm plain-English trading journal | signature: four big balance numbers and clean pick cards */
+/* critique: crisp light paper canvas, hairline rules, zero clutter, tabular numerals only for money and prices, mobile-first pick cards replacing dense 13-column tables */
 
 :root {
-  --bg: #f6f7f5;
+  --bg: #f4f6f3;
   --surface: #fcfdfb;
-  --surface-muted: #eff1ed;
-  --surface-active: #e6ebe4;
-  --border: #d8ddd6;
-  --border-strong: #b9c2b6;
+  --surface-muted: #edf0eb;
+  --surface-hover: #e4e9e2;
+  --border: #d5dbd3;
+  --border-strong: #b4beb1;
   --ink: #121714;
-  --ink-secondary: #434d46;
-  --ink-muted: #5c665f;
+  --ink-secondary: #3f4a42;
+  --ink-muted: #5b665e;
   --accent: #135c40;
-  --accent-soft: #e3f0ea;
-  --profit: #0f6b46;
-  --profit-bg: #e5f3ec;
-  --loss: #a62b2b;
-  --loss-bg: #f9e8e8;
-  --warn: #87550a;
-  --warn-bg: #f9f1e2;
-  --neutral-bg: #ecefe9;
-  --chart-grid: #e3e7e1;
+  --profit: #0d6a45;
+  --profit-bg: #e3f2eb;
+  --loss: #a32929;
+  --loss-bg: #f9e6e6;
+  --warn: #855209;
+  --warn-bg: #f8efdf;
+  --neutral-bg: #eaece8;
+  --chart-grid: #e1e6df;
   --chart-line: #135c40;
-  --chart-baseline: #8f9991;
+  --chart-base: #8d978f;
   --focus: #0e5a3e;
 
   --font-ui: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -38,8 +37,8 @@
   --space-10: 40px;
 
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
-  --container-max: 1280px;
+  --container-max: 1120px;
 }

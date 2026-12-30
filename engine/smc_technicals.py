@@ -132,7 +132,7 @@ def _validate_levels(
     risk = (entry - raw_sl) if direction == "LONG" else (raw_sl - entry)
     if risk <= 0:
         return None
-    min_risk = max(0.35 * atr_val, entry * (0.0045 if market == "NSE" else 0.0035))
+    min_risk = max(0.35 * atr_val, entry * (0.0060 if market == "NSE" else 0.0035))
     max_risk = max(2.5 * atr_val, entry * 0.025)
     if risk < min_risk or risk > max_risk:
         return None

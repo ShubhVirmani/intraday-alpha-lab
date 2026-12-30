@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "intraday-alpha-bot"
           git config user.email "intraday-alpha-bot@users.noreply.github.com"
-          git add data/ reports/ playbook/ config/universe_nse.json config/universe_us.json dashboard/index.html
+          git add data/ reports/ playbook/ config/universe_nse.json config/universe_us.json dashboard/
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else

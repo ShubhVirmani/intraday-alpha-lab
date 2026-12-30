@@ -367,12 +367,17 @@ def _simulate_day_chronological(
 
 
 def _recompute_stats(ledger: Dict[str, Any]) -> None:
-    """Recompute equity curve, drawdown, market_stats, setup_stats, and regime_stats."""
-    start_eq = float(ledger["starting_capital_inr"])
+    """Recompute independent ₹50k equity curves for NSE & US plus combined totals."""
+    rules = _load_json(ROOT / "config" / "rules.json")
     trades = ledger["trades"]
+    combined_start = 0.0
+    combined_eq = 0.0
+    combined_gross_eq = 0.0
 
-    # Market stats
+    # Independent per-market ₹50,000 stats and equity curve
     for mkt in ("NSE", "US"):
+        m_start = float(rules["markets"][mkt].get("starting_capital_inr", 50000.0))
+        combined_start += m_start
         mt = [t for t in trades if t["market"] == mkt]
         filled = [t for t in mt if t["status"] in ("WIN", "LOSS", "BREAKEVEN")]
         no_fills = len(mt) - len(filled)
@@ -387,7 +392,39 @@ def _recompute_stats(ledger: Dict[str, Any]) -> None:
         pf = round(win_sum / loss_abs, 2) if loss_abs > 0 else (9.99 if win_sum > 0 else 0.0)
         avg_r = round(sum(float(t["r_multiple_net"]) for t in filled) / len(filled), 2) if filled else 0.0
         wr = round(len(wins) / len(filled) * 100.0, 1) if filled else 0.0
+
+        m_by_date: Dict[str, float] = {}
+        for t in filled:
+            m_by_date[t["date"]] = m_by_date.get(t["date"], 0.0) + float(t["net_pnl_inr"])
+        m_eq = m_start
+        m_peak = m_start
+        m_max_dd = 0.0
+        m_max_dd_pct = 0.0
+        for d in sorted(m_by_date.keys()):
+            m_eq += m_by_date[d]
+            if m_eq > m_peak:
+                m_peak = m_eq
+            dd = m_peak - m_eq
+            ddp = (dd / m_peak * 100.0) if m_peak > 0 else 0.0
+            m_max_dd = max(m_max_dd, dd)
+            m_max_dd_pct = max(m_max_dd_pct, ddp)
+        m_gross_eq = m_start + gross_sum
+        cur_dd_pct = ((m_peak - m_eq) / m_peak * 100.0) if m_peak > 0 else 0.0
+        dd_trigger = float(rules.get("drawdown_throttle_trigger_pct", 8.0))
+        dd_reset = float(rules.get("drawdown_throttle_reset_pct", 4.0))
+        prev_thr = bool((ledger.get("market_stats") or {}).get(mkt, {}).get("drawdown_throttled", False))
+        m_thr = True if cur_dd_pct >= dd_trigger else (False if cur_dd_pct < dd_reset else prev_thr)
+
+        combined_eq += m_eq
+        combined_gross_eq += m_gross_eq
         ledger["market_stats"][mkt] = {
+            "starting_capital_inr": round(m_start, 2),
+            "current_equity_inr": round(m_eq, 2),
+            "current_gross_equity_inr": round(m_gross_eq, 2),
+            "peak_equity_inr": round(m_peak, 2),
+            "max_drawdown_inr": round(m_max_dd, 2),
+            "max_drawdown_pct": round(m_max_dd_pct, 2),
+            "drawdown_throttled": m_thr,
             "trades": len(filled),
             "no_fills": no_fills,
             "wins": len(wins),
@@ -429,7 +466,7 @@ def _recompute_stats(ledger: Dict[str, Any]) -> None:
     ledger["setup_stats"] = _group_stats("setup_type")
     ledger["regime_stats"] = _group_stats("regime")
 
-    # Daily equity curve & drawdown
+    # Combined NSE+US daily equity curve & drawdown (from ₹100,000 combined base)
     by_date: Dict[str, Dict[str, float]] = {}
     for t in trades:
         d = t["date"]
@@ -439,9 +476,9 @@ def _recompute_stats(ledger: Dict[str, Any]) -> None:
             by_date[d]["net"] += float(t["net_pnl_inr"])
             by_date[d]["count"] += 1
 
-    eq = start_eq
-    gross_eq = start_eq
-    peak = start_eq
+    eq = combined_start
+    gross_eq = combined_start
+    peak = combined_start
     max_dd_inr = 0.0
     max_dd_pct = 0.0
     curve: List[Dict[str, Any]] = []
@@ -465,8 +502,9 @@ def _recompute_stats(ledger: Dict[str, Any]) -> None:
             "trades": int(by_date[d]["count"]),
         })
 
-    ledger["current_equity_inr"] = round(eq, 2)
-    ledger["current_gross_equity_inr"] = round(gross_eq, 2)
+    ledger["starting_capital_inr"] = round(combined_start, 2)
+    ledger["current_equity_inr"] = round(combined_eq, 2)
+    ledger["current_gross_equity_inr"] = round(combined_gross_eq, 2)
     ledger["peak_equity_inr"] = round(peak, 2)
     ledger["max_drawdown_inr"] = round(max_dd_inr, 2)
     ledger["max_drawdown_pct"] = round(max_dd_pct, 2)

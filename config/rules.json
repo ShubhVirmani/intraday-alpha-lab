@@ -1,26 +1,28 @@
 {
   "starting_capital_inr": 50000.0,
-  "base_risk_per_trade_pct": 1.0,
-  "choppy_regime_risk_pct": 0.75,
-  "counter_trend_us_risk_pct": 0.5,
-  "drawdown_throttle_trigger_pct": 5.0,
-  "drawdown_throttle_reset_pct": 2.5,
-  "drawdown_throttled_risk_pct": 0.5,
-  "daily_max_loss_pct": 3.0,
+  "base_risk_per_trade_pct": 2.0,
+  "choppy_regime_risk_pct": 1.5,
+  "counter_trend_us_risk_pct": 1.0,
+  "drawdown_throttle_trigger_pct": 8.0,
+  "drawdown_throttle_reset_pct": 4.0,
+  "drawdown_throttled_risk_pct": 1.0,
+  "daily_max_loss_pct": 5.0,
   "min_risk_reward": 2.0,
   "picks_per_market": 5,
   "max_same_sector_picks": 2,
+  "max_same_direction_nse": 3,
   "fallback_usdinr": 84.5,
   "exit_rule": {
-    "t1_r_multiple": 1.5,
+    "t1_r_multiple": 2.0,
     "t1_exit_fraction": 0.5,
-    "t2_r_multiple": 2.5,
+    "t2_r_multiple": 3.0,
     "move_sl_to_be_after_t1": true,
     "single_share_full_t2": true
   },
   "markets": {
     "NSE": {
       "name": "India NSE",
+      "starting_capital_inr": 50000.0,
       "currency": "INR",
       "currency_symbol": "₹",
       "timezone": "Asia/Kolkata",
@@ -48,6 +50,7 @@
     },
     "US": {
       "name": "US Equities",
+      "starting_capital_inr": 50000.0,
       "currency": "USD",
       "currency_symbol": "$",
       "timezone": "America/New_York",
@@ -81,6 +84,33 @@
         "sec_finra_sell_pct": 0.00003,
         "slippage_per_side_pct": 0.0003
       }
+    }
+  },
+  "fno": {
+    "starting_capital_inr": 50000.0,
+    "target_risk_per_trade_inr": 1000.0,
+    "base_risk_per_trade_pct": 2.0,
+    "daily_max_loss_pct": 5.0,
+    "max_picks_per_day": 3,
+    "max_concurrent_premium_pct": 90.0,
+    "max_single_trade_premium_inr": 35000.0,
+    "min_risk_reward": 2.0,
+    "t1_r_multiple": 2.0,
+    "t2_r_multiple": 3.0,
+    "single_lot_be_trigger_r": 1.5,
+    "single_lot_target_r": 2.5,
+    "risk_free_rate": 0.065,
+    "scan_time": "09:25",
+    "entry_cutoff": "14:00",
+    "square_off": "15:15",
+    "market_close": "15:30",
+    "charges": {
+      "brokerage_flat_per_order_inr": 20.0,
+      "stt_sell_pct": 0.001,
+      "exchange_sebi_pct": 0.0003513,
+      "stamp_buy_pct": 0.00003,
+      "gst_pct": 0.18,
+      "slippage_per_side_pct": 0.004
     }
   }
 }

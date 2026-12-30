@@ -1,0 +1,1 @@
+pick_id,date,contract,underlying,option_type,strike,expiry,lot_size,lots,qty_units,setup_type,regime,pricing_model,status,entry_time,entry_fill,stop_loss,target_1,target_2,t1_hit,exit_time,exit_fill,exit_reason,gross_pnl_inr,charges_inr,slippage_inr,net_pnl_inr,risk_inr,r_multiple_net,notes

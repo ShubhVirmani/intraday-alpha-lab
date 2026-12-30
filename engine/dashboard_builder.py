@@ -1,10 +1,9 @@
-"""Compiles ledger, playbook, picks, and preview data into standalone dashboard/index.html."""
+"""Compiles ledger, playbook, picks, and live status into standalone dashboard/data.js."""
 
 from __future__ import annotations
 
 import datetime as dt
 import json
-import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -32,11 +31,15 @@ def _latest_live_picks(market: str) -> Optional[Dict[str, Any]]:
     return _load_json(files[0]) if files else None
 
 
-def _latest_audits(limit: int = 4) -> List[Dict[str, Any]]:
+def _latest_audits(limit: int = 6) -> List[Dict[str, Any]]:
     audits_dir = ROOT / "data" / "audits"
     if not audits_dir.exists():
         return []
-    files = sorted(audits_dir.glob("*.json"), key=lambda p: p.name, reverse=True)[:limit]
+    files = sorted(
+        [p for p in audits_dir.glob("*.json") if p.name != "latest_smoke_test.json"],
+        key=lambda p: p.name,
+        reverse=True,
+    )[:limit]
     out = []
     for f in files:
         d = _load_json(f)
@@ -46,7 +49,7 @@ def _latest_audits(limit: int = 4) -> List[Dict[str, Any]]:
 
 
 def build_dashboard(smoke_summary: Optional[Dict[str, Any]] = None) -> Path:
-    """Embed compiled JSON payload into dashboard/index.html for offline file:// viewing."""
+    """Write compiled JSON payload to dashboard/data.js (zero HTML regex splicing)."""
     ledger = _load_json(ROOT / "data" / "ledger.json") or {}
     lessons = _load_json(ROOT / "playbook" / "lessons.json") or {}
     rules = _load_json(ROOT / "config" / "rules.json") or {}
@@ -82,19 +85,21 @@ def build_dashboard(smoke_summary: Optional[Dict[str, Any]] = None) -> Path:
             "NSE": _load_json(ROOT / "data" / "live_status_NSE.json"),
             "US": _load_json(ROOT / "data" / "live_status_US.json"),
         },
+        "fno": {
+            "rules": rules.get("fno", {}),
+            "ledger": _load_json(ROOT / "data" / "ledger_fno.json") or {},
+            "lessons": _load_json(ROOT / "playbook" / "lessons_fno.json") or {},
+            "latest_live_picks": _latest_live_picks("FNO"),
+            "preview_picks": _load_json(ROOT / "data" / "picks" / "preview_FNO.json"),
+            "live_status": _load_json(ROOT / "data" / "live_status_FNO.json"),
+        },
         "recent_audits": _latest_audits(6),
         "smoke_test": smoke_summary,
     }
 
-    html_path = ROOT / "dashboard" / "index.html"
-    html = html_path.read_text(encoding="utf-8")
-    data_js = json.dumps(payload, ensure_ascii=False).replace("</script>", "<\\/script>")
-    block = f'<script id="alpha-lab-data">\nwindow.__ALPHA_LAB_DATA__ = {data_js};\n</script>'
-
-    pattern = re.compile(r'<script id="alpha-lab-data">.*?</script>', re.DOTALL)
-    if pattern.search(html):
-        new_html = pattern.sub(lambda _m: block, html)
-    else:
-        new_html = html.replace("</body>", block + "\n</body>")
-    html_path.write_text(new_html, encoding="utf-8")
-    return html_path
+    out_path = ROOT / "dashboard" / "data.js"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    # Escape closing script tags safely in case JSON ever contains literal "</script>"
+    data_json = json.dumps(payload, ensure_ascii=False).replace("</script>", "<\\/script>")
+    out_path.write_text(f"window.__ALPHA_LAB_DATA__ = {data_json};\n", encoding="utf-8")
+    return out_path

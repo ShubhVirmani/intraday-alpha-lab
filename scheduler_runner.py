@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from engine.auditor import audit_market
 from engine.dashboard_builder import build_dashboard
+from engine.fno_engine import audit_fno, monitor_fno, scan_fno
 from engine.market_data import YahooClient, market_now, parse_hhmm
 from engine.monitor import monitor_market
 from engine.scanner import load_json, refresh_fundamentals_for_market, scan_market
@@ -114,14 +115,20 @@ def run_nse_morning() -> None:
     res = scan_market("NSE", preview=False, slice_to_scan_time=True, save_files=True)
     if res.get("already_exists"):
         log(f"nse_morning idempotent skip: {res['date']} NSE picks already exist")
-        return
-    if res.get("skipped"):
+    elif res.get("skipped"):
         log(f"nse_morning skipped ({res['date']}): {res.get('reason')}")
-        return
-    log(
-        f"nse_morning OK ({res['date']}): regime={res['breadth']['regime']} "
-        f"selected={res['stats']['selected']}"
-    )
+    else:
+        log(
+            f"nse_morning OK ({res['date']}): regime={res['breadth']['regime']} "
+            f"selected={res['stats']['selected']}"
+        )
+    fno_res = scan_fno(preview=False, slice_to_scan_time=True, save_files=True)
+    if fno_res.get("already_exists"):
+        log(f"fno_morning idempotent skip: {fno_res['date']} FNO picks already exist")
+    elif fno_res.get("skipped"):
+        log(f"fno_morning skipped: {fno_res.get('reason')}")
+    else:
+        log(f"fno_morning OK ({fno_res['date']}): selected={len(fno_res.get('picks', []))} vix={fno_res.get('india_vix')}")
     build_dashboard()
 
 
@@ -151,12 +158,17 @@ def run_nse_monitor() -> None:
     res = monitor_market("NSE")
     if res.get("skipped"):
         log(f"nse_monitor skipped: {res.get('reason')}")
-        return
-    log(
-        f"nse_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
-        f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
-        f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
-    )
+    else:
+        log(
+            f"nse_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
+            f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
+            f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
+        )
+    fno_res = monitor_fno()
+    if fno_res.get("skipped"):
+        log(f"fno_monitor skipped: {fno_res.get('reason')}")
+    else:
+        log(f"fno_monitor OK ({fno_res['date']} {fno_res['updated_hhmm']}): total_pnl={fno_res['total_pnl_inr']:+.2f}")
     build_dashboard()
 
 
@@ -193,6 +205,33 @@ def run_pending_audits(markets: List[str]) -> None:
                 f"net_inr={res['session_net_pnl_inr']:+.2f} eq={res['equity_after_inr']:.2f} "
                 f"rule_changes={len(res.get('rule_changes', []))}"
             )
+    # Check any pending F&O sessions whenever NSE audits run
+    if "NSE" in markets:
+        fno_ledger = load_json(ROOT / "data" / "ledger_fno.json")
+        fno_audited = set(fno_ledger.get("audited_pick_ids", []))
+        now_nse = market_now("NSE")
+        today_nse = now_nse.strftime("%Y-%m-%d")
+        picks_dir = ROOT / "data" / "picks"
+        for f in sorted(picks_dir.glob("*_FNO.json")):
+            if f.name.startswith("preview_"):
+                continue
+            try:
+                p_data = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            pd = str(p_data.get("date") or "")
+            if not pd or pd > today_nse or (pd == today_nse and (now_nse.hour, now_nse.minute) < (15, 30)):
+                continue
+            pids = {p["pick_id"] for p in p_data.get("picks", []) if "pick_id" in p}
+            if pids and not pids.issubset(fno_audited):
+                fres = audit_fno(target_date=pd, dry_run=False, client=client)
+                if not fres.get("skipped"):
+                    audited_any = True
+                    log(
+                        f"audit (FNO {pd}) OK: filled={fres['filled_count']} "
+                        f"({fres['wins']}W/{fres['losses']}L) net_inr={fres['session_net_pnl_inr']:+.2f} "
+                        f"eq={fres['equity_after_inr']:.2f}"
+                    )
     if audited_any:
         build_dashboard()
 
