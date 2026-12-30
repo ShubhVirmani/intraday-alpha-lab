@@ -1,16 +1,16 @@
 {
   "market": "US",
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T12:01:19-05:00",
-  "updated_hhmm": "12:01",
+  "updated_at": "2026-12-30T12:31:14-05:00",
+  "updated_hhmm": "12:31",
   "timezone": "America/New_York",
   "regime": "STRONG_BEAR",
   "breadth": {
     "market": "US",
     "date": "2026-12-30",
     "regime": "STRONG_BEAR",
-    "primary_index_change_pct": -0.6,
-    "vix": 16.4,
+    "primary_index_change_pct": -0.64,
+    "vix": 16.27,
     "total_checked": 50,
     "advancers": 6,
     "decliners": 44,
@@ -18,38 +18,38 @@
     "above_vwap_pct": 6.0,
     "indices": {
       "^GSPC": {
-        "price": 7348.81,
+        "price": 7346.2,
         "prev_close": 7393.38,
-        "change_pct": -0.6
+        "change_pct": -0.64
       },
       "^NDX": {
-        "price": 27620.73,
+        "price": 27611.9,
         "prev_close": 27755.99,
-        "change_pct": -0.49
+        "change_pct": -0.52
       },
       "^RUT": {
-        "price": 2647.87,
+        "price": 2646.2,
         "prev_close": 2686.11,
-        "change_pct": -1.42
+        "change_pct": -1.49
       },
       "^VIX": {
-        "price": 16.4,
+        "price": 16.27,
         "prev_close": 15.55,
-        "change_pct": 5.47
+        "change_pct": 4.63
       }
     },
     "sector_performance": {
       "Technology": -0.15,
       "Healthcare": -0.46,
-      "Energy": -0.66,
-      "Financials": -0.68,
-      "Consumer Staples": -0.72,
-      "Consumer Discretionary": -0.74,
-      "Real Estate": -0.92,
-      "Industrials": -0.93,
-      "Materials": -0.99,
-      "Utilities": -1.16,
-      "Communication": -1.18
+      "Energy": -0.69,
+      "Consumer Discretionary": -0.78,
+      "Financials": -0.78,
+      "Real Estate": -0.88,
+      "Consumer Staples": -0.93,
+      "Industrials": -0.95,
+      "Materials": -1.08,
+      "Communication": -1.15,
+      "Utilities": -1.21
     },
     "leading_sectors": [
       "Technology",
@@ -58,15 +58,15 @@
     ],
     "lagging_sectors": [
       "Materials",
-      "Utilities",
-      "Communication"
+      "Communication",
+      "Utilities"
     ]
   },
   "cancelled_this_run": 0,
   "added_this_run": 0,
-  "total_realized_inr": -65.22,
+  "total_realized_inr": -67.02,
   "total_unrealized_inr": 0.0,
-  "total_pnl_inr": -65.22,
+  "total_pnl_inr": -67.02,
   "picks": [
     {
       "pick_id": "2026-12-30_US_PLTR_1",
@@ -74,7 +74,7 @@
       "direction": "LONG",
       "setup_type": "RS_LEADER_BREAKOUT",
       "currency": "USD",
-      "current_price": 212.3,
+      "current_price": 212.58,
       "entry_price": 212.88,
       "stop_loss": 211.79,
       "active_sl": 212.88,
@@ -103,7 +103,7 @@
       "direction": "LONG",
       "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
       "currency": "USD",
-      "current_price": 350.81,
+      "current_price": 351.05,
       "entry_price": 354.34,
       "stop_loss": 352.87,
       "active_sl": 352.87,
@@ -132,7 +132,7 @@
       "direction": "LONG",
       "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
       "currency": "USD",
-      "current_price": 340.29,
+      "current_price": 340.0,
       "entry_price": 342.76,
       "stop_loss": 340.89,
       "active_sl": 340.89,
@@ -161,7 +161,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 430.95,
+      "current_price": 429.9,
       "entry_price": 433.18,
       "stop_loss": 430.72,
       "active_sl": 430.72,
@@ -190,7 +190,7 @@
       "direction": "LONG",
       "setup_type": "SMC_OB_RETEST",
       "currency": "USD",
-      "current_price": 273.17,
+      "current_price": 273.21,
       "entry_price": 274.22,
       "stop_loss": 273.21,
       "active_sl": 273.21,
@@ -199,7 +199,7 @@
       "qty": 0.1477,
       "qty_open": 0.0,
       "live_status": "CLOSED_SL",
-      "entry_fill": 273.87,
+      "entry_fill": 274.0,
       "entry_time": "10:02",
       "t1_hit": false,
       "t1_time": "",
@@ -207,9 +207,9 @@
       "exit_time": "11:24",
       "exit_reason": "SL_HIT",
       "moved_to_t1_without_fill": false,
-      "realized_pnl_inr": -11.51,
+      "realized_pnl_inr": -13.31,
       "unrealized_pnl_inr": 0.0,
-      "total_pnl_inr": -11.51,
+      "total_pnl_inr": -13.31,
       "fill_start_time": "10:01",
       "cancelled_at": null
     }
