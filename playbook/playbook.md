@@ -70,3 +70,10 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 - PROMOTED `DTS_RECLAIM_MA20` (US OOS **`+0.600R`, PF `3.87`, WR `64.3%`, n=14**; NSE OOS `+0.013R`, PF `1.02`, n=5).
 - PROMOTED `DTS_BREAKOUT_20D` (**NSE ONLY**: NSE OOS **`+0.147R`, PF `1.32`, WR `50.0%`, n=20**; excluded on US where OOS was `-0.324R`, PF `0.43`).
 - KEPT raw `DTS_ORB_15M`, `DTS_BULL_FLAG`, and `DTS_OVERSOLD_BOUNCE` in separate ₹50,000 DTS test book only (NSE ORB `-0.243R` OOS, US ORB `-0.065R` OOS).
+
+### 2026-12-30 — Playbook `v2.2.0`
+- Adjusted weight for `LIQUIDITY_SWEEP_REVERSAL`: 1.00 -> 0.92 (n=5, avg R=-0.53, WR=40.0%)
+
+### 2026-12-30 — EQUITY Accountability Review
+- QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
+- ACTIVATED DEFENSIVE MODE (EQUITY): red_streak=2, dd=3.91% -> max picks 3, +8 min score
