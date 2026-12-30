@@ -1,55 +1,55 @@
 {
   "market": "US",
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T12:31:14-05:00",
-  "updated_hhmm": "12:31",
+  "updated_at": "2026-12-30T13:01:18-05:00",
+  "updated_hhmm": "13:01",
   "timezone": "America/New_York",
   "regime": "STRONG_BEAR",
   "breadth": {
     "market": "US",
     "date": "2026-12-30",
     "regime": "STRONG_BEAR",
-    "primary_index_change_pct": -0.64,
-    "vix": 16.27,
+    "primary_index_change_pct": -0.78,
+    "vix": 16.55,
     "total_checked": 50,
-    "advancers": 6,
-    "decliners": 44,
-    "adv_pct": 12.0,
-    "above_vwap_pct": 6.0,
+    "advancers": 5,
+    "decliners": 45,
+    "adv_pct": 10.0,
+    "above_vwap_pct": 4.0,
     "indices": {
       "^GSPC": {
-        "price": 7346.2,
+        "price": 7335.99,
         "prev_close": 7393.38,
-        "change_pct": -0.64
+        "change_pct": -0.78
       },
       "^NDX": {
-        "price": 27611.9,
+        "price": 27546.48,
         "prev_close": 27755.99,
-        "change_pct": -0.52
+        "change_pct": -0.75
       },
       "^RUT": {
-        "price": 2646.2,
+        "price": 2644.91,
         "prev_close": 2686.11,
-        "change_pct": -1.49
+        "change_pct": -1.53
       },
       "^VIX": {
-        "price": 16.27,
+        "price": 16.55,
         "prev_close": 15.55,
-        "change_pct": 4.63
+        "change_pct": 6.43
       }
     },
     "sector_performance": {
-      "Technology": -0.15,
+      "Technology": -0.45,
       "Healthcare": -0.46,
-      "Energy": -0.69,
-      "Consumer Discretionary": -0.78,
-      "Financials": -0.78,
-      "Real Estate": -0.88,
+      "Energy": -0.63,
+      "Financials": -0.81,
+      "Real Estate": -0.87,
+      "Consumer Discretionary": -0.88,
       "Consumer Staples": -0.93,
-      "Industrials": -0.95,
-      "Materials": -1.08,
-      "Communication": -1.15,
-      "Utilities": -1.21
+      "Industrials": -1.0,
+      "Materials": -1.06,
+      "Utilities": -1.16,
+      "Communication": -1.31
     },
     "leading_sectors": [
       "Technology",
@@ -58,8 +58,8 @@
     ],
     "lagging_sectors": [
       "Materials",
-      "Communication",
-      "Utilities"
+      "Utilities",
+      "Communication"
     ]
   },
   "cancelled_this_run": 0,
@@ -74,7 +74,7 @@
       "direction": "LONG",
       "setup_type": "RS_LEADER_BREAKOUT",
       "currency": "USD",
-      "current_price": 212.58,
+      "current_price": 211.0,
       "entry_price": 212.88,
       "stop_loss": 211.79,
       "active_sl": 212.88,
@@ -103,7 +103,7 @@
       "direction": "LONG",
       "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
       "currency": "USD",
-      "current_price": 351.05,
+      "current_price": 350.92,
       "entry_price": 354.34,
       "stop_loss": 352.87,
       "active_sl": 352.87,
@@ -132,7 +132,7 @@
       "direction": "LONG",
       "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
       "currency": "USD",
-      "current_price": 340.0,
+      "current_price": 339.29,
       "entry_price": 342.76,
       "stop_loss": 340.89,
       "active_sl": 340.89,
@@ -161,7 +161,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 429.9,
+      "current_price": 430.1,
       "entry_price": 433.18,
       "stop_loss": 430.72,
       "active_sl": 430.72,
@@ -190,7 +190,7 @@
       "direction": "LONG",
       "setup_type": "SMC_OB_RETEST",
       "currency": "USD",
-      "current_price": 273.21,
+      "current_price": 272.18,
       "entry_price": 274.22,
       "stop_loss": 273.21,
       "active_sl": 273.21,
