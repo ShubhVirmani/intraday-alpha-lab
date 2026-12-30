@@ -403,6 +403,82 @@
           "publisher": "Zacks"
         }
       ]
+    },
+    {
+      "symbol": "AMZN",
+      "direction": "LONG",
+      "setup_type": "SMC_OB_RETEST",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 274.22,
+      "stop_loss": 273.21,
+      "target_1": 276.23,
+      "target_2": 277.24,
+      "risk_per_share": 1.0051,
+      "rr_ratio": 3.0,
+      "confluence_score": 50.4,
+      "raw_score": 63.0,
+      "setup_weight": 0.8,
+      "atr_5m": 0.5002,
+      "vwap": 274.06,
+      "ema20_5m": 273.84,
+      "rsi_5m": 54.1,
+      "rvol": 0.09,
+      "pdh": 274.63,
+      "pdl": 272.37,
+      "orh": 274.85,
+      "orl": 273.34,
+      "htf_bias": "BULL",
+      "rs_diff": -0.05,
+      "gap_pct": 0.08,
+      "reasons": [
+        "Bullish Order Block retest (273.34-274.22)",
+        "HTF bias aligned (BULL)",
+        "Headwind: buying into STRONG_BEAR"
+      ],
+      "fundamental_score": 90.0,
+      "fundamental_reasons": [
+        "Healthy margin 16.9%",
+        "High ROE 27.4%",
+        "Growth positive (4.5%)",
+        "Reasonable P/E 25.1x",
+        "Low leverage (D/E 50%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Amazon.com Inc.",
+      "sector": "Consumer Discretionary",
+      "sector_status": "NEUTRAL",
+      "rank_score": 60.4,
+      "qty": 0.1477,
+      "risk_pct": 1.0,
+      "risk_inr": 13.97,
+      "risk_local": 0.1492,
+      "notional_local": 40.5,
+      "notional_inr": 3794.05,
+      "leverage_used": 0.08,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-30_US_AMZN_5",
+      "date": "2026-12-30",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.675,
+      "regime": "STRONG_BEAR",
+      "fill_start_time": "10:01",
+      "added_by_monitor": true,
+      "catalyst_notes": "Added during mid-session monitor at 10:01",
+      "catalyst_headlines": [
+        {
+          "title": "Trainers Earn $47,160. NFL Stars Earn Millions. Will AI Split Office Pay Too?",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Nvidia Is Down 41%. Still Hold It For Heirs?",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026",
+          "publisher": "Motley Fool"
+        }
+      ]
     }
   ]
 }
