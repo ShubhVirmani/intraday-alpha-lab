@@ -1,0 +1,408 @@
+{
+  "market": "US",
+  "date": "2026-12-30",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-30T09:40:50-05:00",
+  "timezone": "America/New_York",
+  "scan_time": "09:40",
+  "fill_start_time": "09:40",
+  "entry_cutoff": "14:30",
+  "square_off": "15:45",
+  "playbook_version": "2.0.0",
+  "equity_base_inr": 49948.41,
+  "usdinr": 93.675,
+  "usdinr_live": true,
+  "breadth": {
+    "market": "US",
+    "date": "2026-12-30",
+    "regime": "ROTATIONAL",
+    "primary_index_change_pct": 0.04,
+    "vix": 15.63,
+    "total_checked": 50,
+    "advancers": 26,
+    "decliners": 24,
+    "adv_pct": 52.0,
+    "above_vwap_pct": 58.0,
+    "indices": {
+      "^GSPC": {
+        "price": 7396.55,
+        "prev_close": 7393.38,
+        "change_pct": 0.04
+      },
+      "^NDX": {
+        "price": 27800.61,
+        "prev_close": 27755.99,
+        "change_pct": 0.16
+      },
+      "^RUT": {
+        "price": 2686.33,
+        "prev_close": 2686.33,
+        "change_pct": 0.0
+      },
+      "^VIX": {
+        "price": 15.63,
+        "prev_close": 15.55,
+        "change_pct": 0.51
+      }
+    },
+    "sector_performance": {
+      "Energy": 1.3,
+      "Healthcare": 0.29,
+      "Materials": 0.17,
+      "Technology": -0.01,
+      "Financials": -0.01,
+      "Utilities": -0.09,
+      "Consumer Staples": -0.13,
+      "Consumer Discretionary": -0.14,
+      "Industrials": -0.18,
+      "Real Estate": -0.69,
+      "Communication": -0.74
+    },
+    "leading_sectors": [
+      "Energy",
+      "Healthcare",
+      "Materials"
+    ],
+    "lagging_sectors": [
+      "Industrials",
+      "Real Estate",
+      "Communication"
+    ]
+  },
+  "stats": {
+    "universe_size": 50,
+    "tickers_with_data": 50,
+    "passed_fundamentals": 45,
+    "rejected_fundamentals": 5,
+    "valid_setups": 4,
+    "selected": 4
+  },
+  "rejected_fundamentals": [
+    {
+      "symbol": "HD",
+      "reasons": [
+        "Excessive leverage (D/E 342%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "ORCL",
+      "reasons": [
+        "Excessive leverage (D/E 230%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "PANW",
+      "reasons": [
+        "Weak ROE (2.4%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "CRWD",
+      "reasons": [
+        "Weak ROE (2.3%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "DE",
+      "reasons": [
+        "Excessive leverage (D/E 220%)"
+      ],
+      "score": 30.0
+    }
+  ],
+  "picks": [
+    {
+      "symbol": "PLTR",
+      "direction": "LONG",
+      "setup_type": "RS_LEADER_BREAKOUT",
+      "entry_type": "STOP_BREAKOUT",
+      "entry_price": 212.88,
+      "stop_loss": 211.79,
+      "target_1": 215.07,
+      "target_2": 216.17,
+      "risk_per_share": 1.096,
+      "rr_ratio": 3.0,
+      "confluence_score": 82.0,
+      "raw_score": 82.0,
+      "setup_weight": 1.0,
+      "atr_5m": 0.7559,
+      "vwap": 211.16,
+      "ema20_5m": 208.81,
+      "rsi_5m": 86.2,
+      "rvol": 2.07,
+      "pdh": 209.92,
+      "pdl": 206.84,
+      "orh": 212.86,
+      "orl": 209.43,
+      "htf_bias": "BULL",
+      "rs_diff": 1.78,
+      "gap_pct": 0.83,
+      "reasons": [
+        "Relative strength leader (+1.78% vs index) pressing session high",
+        "HTF bias aligned (BULL)",
+        "Strong RVOL 2.07x"
+      ],
+      "fundamental_score": 93.0,
+      "fundamental_reasons": [
+        "Strong margin 50.3%",
+        "High ROE 40.9%",
+        "Growth strong (rev 95.9% / eps 144.4%)",
+        "Rich P/E 81.8x",
+        "Low leverage (D/E 2%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Palantir Technologies",
+      "sector": "Technology",
+      "sector_status": "NEUTRAL",
+      "rank_score": 92.75,
+      "qty": 0.5473,
+      "risk_pct": 2.0,
+      "risk_inr": 55.88,
+      "risk_local": 0.5966,
+      "notional_local": 116.51,
+      "notional_inr": 10914.0,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-30_US_PLTR_1",
+      "date": "2026-12-30",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.675,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Palantir Is Up 17% in 2026 After an “Otherworldly” Quarter: Take Profits, or Buy More?",
+          "publisher": "TIKR"
+        },
+        {
+          "title": "C3.ai Plummeted 52% Over The Last Month: This Boutique Investment Bank Predicts 230% Returns From Here",
+          "publisher": "24/7 Wall St."
+        }
+      ]
+    },
+    {
+      "symbol": "UNH",
+      "direction": "LONG",
+      "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 354.34,
+      "stop_loss": 352.87,
+      "target_1": 357.29,
+      "target_2": 358.77,
+      "risk_per_share": 1.4741,
+      "rr_ratio": 3.0,
+      "confluence_score": 67.0,
+      "raw_score": 67.0,
+      "setup_weight": 1.0,
+      "atr_5m": 0.5175,
+      "vwap": 354.16,
+      "ema20_5m": 354.34,
+      "rsi_5m": 53.5,
+      "rvol": 0.31,
+      "pdh": 356.08,
+      "pdl": 353.01,
+      "orh": 354.87,
+      "orl": 353.0,
+      "htf_bias": "NEUTRAL",
+      "rs_diff": 0.14,
+      "gap_pct": -0.24,
+      "reasons": [
+        "Bullish liquidity sweep of PDL (353.00) with reclaim",
+        "Leading sector"
+      ],
+      "fundamental_score": 73.0,
+      "fundamental_reasons": [
+        "Thin margin 3.5%",
+        "Healthy ROE 15.8%",
+        "Growth strong (rev -0.4% / eps 76.1%)",
+        "Reasonable P/E 14.8x",
+        "Moderate leverage (D/E 70%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "UnitedHealth Group",
+      "sector": "Healthcare",
+      "sector_status": "LEADER",
+      "rank_score": 72.75,
+      "qty": 0.3288,
+      "risk_pct": 2.0,
+      "risk_inr": 45.28,
+      "risk_local": 0.4833,
+      "notional_local": 116.51,
+      "notional_inr": 10913.79,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-30_US_UNH_2",
+      "date": "2026-12-30",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.675,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Why UnitedHealth's Calmer Year Could Still Set New Lows",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Mark Cuban Makes 10 Demands to Fix Healthcare and No. 1 Says Treat Insurance Giants Like AT&T: 'Break Them Up Fully'",
+          "publisher": "Benzinga"
+        },
+        {
+          "title": "Jim Cramer makes striking call on beaten-down health stock down 44%",
+          "publisher": "TheStreet"
+        }
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "direction": "LONG",
+      "setup_type": "LIQUIDITY_SWEEP_REVERSAL",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 342.76,
+      "stop_loss": 340.89,
+      "target_1": 346.51,
+      "target_2": 348.38,
+      "risk_per_share": 1.8716,
+      "rr_ratio": 3.0,
+      "confluence_score": 60.0,
+      "raw_score": 60.0,
+      "setup_weight": 1.0,
+      "atr_5m": 0.4686,
+      "vwap": 341.88,
+      "ema20_5m": 343.08,
+      "rsi_5m": 47.5,
+      "rvol": 0.6,
+      "pdh": 345.18,
+      "pdl": 341.63,
+      "orh": 342.82,
+      "orl": 341.01,
+      "htf_bias": "NEUTRAL",
+      "rs_diff": -0.18,
+      "gap_pct": -0.28,
+      "reasons": [
+        "Bullish liquidity sweep of PDL (341.01) with reclaim"
+      ],
+      "fundamental_score": 88.0,
+      "fundamental_reasons": [
+        "Strong margin 27.6%",
+        "High ROE 142.3%",
+        "Growth positive (12.9%)",
+        "Quality growth P/E 32.7x",
+        "Moderate leverage (D/E 84%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Apple Inc.",
+      "sector": "Technology",
+      "sector_status": "NEUTRAL",
+      "rank_score": 69.5,
+      "qty": 0.3399,
+      "risk_pct": 2.0,
+      "risk_inr": 59.54,
+      "risk_local": 0.6356,
+      "notional_local": 116.5,
+      "notional_inr": 10913.52,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-30_US_AAPL_3",
+      "date": "2026-12-30",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.675,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026",
+          "publisher": "Motley Fool"
+        },
+        {
+          "title": "Opinion: AI Will Create Companies “Bigger Than Apple, Bigger Than NVIDIA.” Today’s Giants Aren’t Guaranteed to Stay on Top",
+          "publisher": "TIKR"
+        },
+        {
+          "title": "Wall St set for higher open as AI sector recovers ahead of Fed minutes",
+          "publisher": "Reuters"
+        }
+      ]
+    },
+    {
+      "symbol": "ISRG",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 433.18,
+      "stop_loss": 430.72,
+      "target_1": 438.1,
+      "target_2": 440.56,
+      "risk_per_share": 2.459,
+      "rr_ratio": 3.0,
+      "confluence_score": 60.0,
+      "raw_score": 75.0,
+      "setup_weight": 0.8,
+      "atr_5m": 0.8421,
+      "vwap": 433.75,
+      "ema20_5m": 432.45,
+      "rsi_5m": 61.7,
+      "rvol": 0.91,
+      "pdh": 438.0,
+      "pdl": 431.11,
+      "orh": 435.84,
+      "orl": 432.54,
+      "htf_bias": "BULL",
+      "rs_diff": 0.15,
+      "gap_pct": 0.3,
+      "reasons": [
+        "Institutional pullback near VWAP 433.75 (RSI 61.7)",
+        "HTF bias aligned (BULL)",
+        "Leading sector"
+      ],
+      "fundamental_score": 81.0,
+      "fundamental_reasons": [
+        "Strong margin 25.5%",
+        "Healthy ROE 17.9%",
+        "Growth positive (-0.9%)",
+        "Quality growth P/E 35.1x"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Intuitive Surgical",
+      "sector": "Healthcare",
+      "sector_status": "LEADER",
+      "rank_score": 67.75,
+      "qty": 0.269,
+      "risk_pct": 2.0,
+      "risk_inr": 61.99,
+      "risk_local": 0.6617,
+      "notional_local": 116.53,
+      "notional_inr": 10915.52,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-30_US_ISRG_4",
+      "date": "2026-12-30",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.675,
+      "regime": "ROTATIONAL",
+      "catalyst_notes": "",
+      "catalyst_headlines": [
+        {
+          "title": "Why Intuitive Surgical Is Choosing Volume Over Price",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Own Boston Scientific For Growth? Plan On Waiting",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "ISRG Faces ASC Competition: Can Its Ecosystem Protect Market Leadership?",
+          "publisher": "Zacks"
+        }
+      ]
+    }
+  ]
+}
