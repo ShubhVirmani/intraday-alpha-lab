@@ -20,6 +20,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: intraday-alpha-lab-loop
@@ -62,18 +64,23 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else
-            git commit -m "chore(${JOB_NAME}): update intraday lab data and dashboard"
+            git commit -m "chore(${JOB_NAME}): update intraday lab data and dashboard [skip netlify]"
             git pull --rebase origin main
             git push origin main
           fi
 
-      - name: Deploy dashboard to Netlify (if secrets configured)
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-        run: |
-          if [ -n "$NETLIFY_AUTH_TOKEN" ] && [ -n "$NETLIFY_SITE_ID" ]; then
-            npx --yes netlify-cli deploy --prod --dir=dashboard --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN"
-          else
-            echo "Netlify secrets not set; skipping CLI deploy (Netlify Git link handles auto-deploys)."
-          fi
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dashboard
+
+  deploy-pages:
+    needs: run-loop
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

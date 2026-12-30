@@ -598,11 +598,40 @@
 
   renderAll();
 
-  const canPoll = window.location.protocol === "http:" || window.location.protocol === "https:";
+  const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+  const isNetlify = window.location.hostname.indexOf("netlify.app") >= 0;
   const liveBtn = document.getElementById("live-btn");
 
+  function reloadDataJs() {
+    if (!isHttp || !state.liveOn || document.hidden) return;
+    const old = document.getElementById("hot-data-js");
+    if (old) old.remove();
+    const s = document.createElement("script");
+    s.id = "hot-data-js";
+    s.src = "data.js?t=" + Date.now();
+    s.onload = () => {
+      if (window.__ALPHA_LAB_DATA__) {
+        const next = window.__ALPHA_LAB_DATA__;
+        Object.assign(data, next);
+        Object.assign(eqLedger, next.ledger || {});
+        Object.assign(eqLessons, next.lessons || {});
+        Object.assign(fno, next.fno || {});
+        Object.assign(fnoLedger, (next.fno && next.fno.ledger) || {});
+        Object.assign(fnoLessons, (next.fno && next.fno.lessons) || {});
+        if (next.built_at) document.getElementById("updated-at").textContent = "Updated " + next.built_at;
+        renderAll();
+      }
+    };
+    document.body.appendChild(s);
+  }
+
   async function pollQuotes() {
-    if (!canPoll || !state.liveOn || document.hidden || state.tab === "FNO") return;
+    if (!isHttp || !state.liveOn || document.hidden) return;
+    if (!isNetlify) {
+      reloadDataJs();
+      return;
+    }
+    if (state.tab === "FNO") return;
     const syms = getActiveSymbols();
     if (!syms.length) return;
     try {
@@ -619,16 +648,19 @@
     }
   }
 
-  if (canPoll && liveBtn) {
+  if (isHttp && liveBtn) {
     liveBtn.hidden = false;
+    const labelOn = isNetlify ? "Live prices: On" : "Auto-refresh: On";
+    const labelOff = isNetlify ? "Live prices: Off" : "Auto-refresh: Off";
+    liveBtn.textContent = labelOn;
     liveBtn.addEventListener("click", () => {
       state.liveOn = !state.liveOn;
       liveBtn.setAttribute("aria-pressed", String(state.liveOn));
-      liveBtn.textContent = state.liveOn ? "Live prices: On" : "Live prices: Off";
+      liveBtn.textContent = state.liveOn ? labelOn : labelOff;
       if (state.liveOn) pollQuotes();
     });
-    pollQuotes();
-    setInterval(pollQuotes, 30000);
+    if (isNetlify) pollQuotes();
+    setInterval(pollQuotes, isNetlify ? 30000 : 60000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && state.liveOn) pollQuotes();
     });
