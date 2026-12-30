@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from engine.auditor import audit_market
 from engine.dashboard_builder import build_dashboard
+from engine.dts_engine import audit_dts, monitor_dts
 from engine.fno_engine import audit_fno, monitor_fno, scan_fno
 from engine.market_data import YahooClient, market_now, parse_hhmm
 from engine.monitor import monitor_market
@@ -170,6 +171,13 @@ def run_nse_monitor() -> None:
         log(f"fno_monitor skipped: {fno_res.get('reason')}")
     else:
         log(f"fno_monitor OK ({fno_res['date']} {fno_res['updated_hhmm']}): total_pnl={fno_res['total_pnl_inr']:+.2f}")
+    now_nse = market_now("NSE")
+    if (now_nse.hour, now_nse.minute) >= (9, 35):
+        dts_res = monitor_dts("NSE")
+        if dts_res.get("skipped"):
+            log(f"dts_nse_monitor skipped: {dts_res.get('reason')}")
+        else:
+            log(f"dts_nse_monitor OK ({dts_res['date']} {dts_res['updated_hhmm']}): total_pnl={dts_res['total_pnl_inr']:+.2f}")
     build_dashboard()
 
 
@@ -177,12 +185,19 @@ def run_us_monitor() -> None:
     res = monitor_market("US")
     if res.get("skipped"):
         log(f"us_monitor skipped: {res.get('reason')}")
-        return
-    log(
-        f"us_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
-        f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
-        f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
-    )
+    else:
+        log(
+            f"us_monitor OK ({res['date']} {res['updated_hhmm']}): regime={res['regime']} "
+            f"cancelled={res['cancelled_this_run']} added={res['added_this_run']} "
+            f"realized={res['total_realized_inr']:+.2f} unrealized={res['total_unrealized_inr']:+.2f}"
+        )
+    now_us = market_now("US")
+    if (now_us.hour, now_us.minute) >= (9, 50):
+        dts_res = monitor_dts("US")
+        if dts_res.get("skipped"):
+            log(f"dts_us_monitor skipped: {dts_res.get('reason')}")
+        else:
+            log(f"dts_us_monitor OK ({dts_res['date']} {dts_res['updated_hhmm']}): total_pnl={dts_res['total_pnl_inr']:+.2f}")
     build_dashboard()
 
 
@@ -232,6 +247,34 @@ def run_pending_audits(markets: List[str]) -> None:
                         f"audit (FNO {pd}) OK: filled={fres['filled_count']} "
                         f"({fres['wins']}W/{fres['losses']}L) net_inr={fres['session_net_pnl_inr']:+.2f} "
                         f"eq={fres['equity_after_inr']:.2f}"
+                    )
+    # Check any pending Day-Trader Skill (DTS) sessions for requested markets
+    dts_ledger = load_json(ROOT / "data" / "ledger_dts.json")
+    dts_audited = set(dts_ledger.get("audited_pick_ids", []))
+    picks_dir = ROOT / "data" / "picks"
+    for m in markets:
+        now_m = market_now(m)
+        today_m = now_m.strftime("%Y-%m-%d")
+        close_hm = (15, 30) if m == "NSE" else (16, 0)
+        for f in sorted(picks_dir.glob(f"*_DTS_{m}.json")):
+            if f.name.startswith("preview_"):
+                continue
+            try:
+                p_data = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            pd = str(p_data.get("date") or "")
+            if not pd or pd > today_m or (pd == today_m and (now_m.hour, now_m.minute) < close_hm):
+                continue
+            pids = {p["pick_id"] for p in p_data.get("picks", []) if "pick_id" in p}
+            if pids and not pids.issubset(dts_audited):
+                dres = audit_dts(m, target_date=pd, dry_run=False, client=client)
+                if not dres.get("skipped"):
+                    audited_any = True
+                    log(
+                        f"audit (DTS {m} {pd}) OK: filled={dres['filled_count']} "
+                        f"({dres['wins']}W/{dres['losses']}L) net_inr={dres['session_net_pnl_inr']:+.2f} "
+                        f"eq={dres['equity_after_inr']:.2f}"
                     )
     if audited_any:
         build_dashboard()

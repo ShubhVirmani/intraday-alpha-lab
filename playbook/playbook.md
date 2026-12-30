@@ -63,3 +63,10 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 - BANNED VWAP_TREND_PULLBACK in HIGH_VOL_CHOP (US lab avg -0.37R, n=57)
 - BANNED FVG_MITIGATION in HIGH_VOL_CHOP (US lab avg -0.69R, n=36)
 - F&O QUARANTINED FNO_FAILED_BREAKOUT_TRAP: IS -1.09R & OOS -1.08R (n=6)
+
+### 2026-12-30 — `day-trader-skill` 60d Benchmark & Selective Adoption (`v2.1.0`)
+- ADOPTED **Soft Time Machine Gate**: combined OOS `-0.165R` (PF `0.71`, n=325) -> `-0.142R` (PF `0.77`, n=176). Nuance: strong on US (`-0.200R -> -0.073R`, PF `0.87`), weaker on NSE (`-0.130R -> -0.218R`, PF `0.67`).
+- ADOPTED **News Hazard Filter** in main scanner & monitor (blocks `halt`, `bankruptcy`, `delist`, `F&O ban` headlines).
+- PROMOTED `DTS_RECLAIM_MA20` (US OOS **`+0.600R`, PF `3.87`, WR `64.3%`, n=14**; NSE OOS `+0.013R`, PF `1.02`, n=5).
+- PROMOTED `DTS_BREAKOUT_20D` (**NSE ONLY**: NSE OOS **`+0.147R`, PF `1.32`, WR `50.0%`, n=20**; excluded on US where OOS was `-0.324R`, PF `0.43`).
+- KEPT raw `DTS_ORB_15M`, `DTS_BULL_FLAG`, and `DTS_OVERSOLD_BOUNCE` in separate ₹50,000 DTS test book only (NSE ORB `-0.243R` OOS, US ORB `-0.065R` OOS).

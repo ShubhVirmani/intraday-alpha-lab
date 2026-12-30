@@ -112,5 +112,19 @@
       "gst_pct": 0.18,
       "slippage_per_side_pct": 0.004
     }
+  },
+  "dts": {
+    "starting_capital_inr": 50000.0,
+    "target_risk_per_trade_inr": 1000.0,
+    "base_risk_per_trade_pct": 2.0,
+    "daily_max_loss_pct": 5.0,
+    "max_picks_per_market": 3,
+    "max_total_picks_per_day": 5,
+    "or_minutes": 15,
+    "min_risk_reward": 2.0,
+    "target_r_multiple": 2.0,
+    "timemachine_replays": 2000,
+    "timemachine_seed": 19,
+    "markets": ["NSE", "US"]
   }
 }

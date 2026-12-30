@@ -13,8 +13,10 @@ from engine.market_data import (
     is_market_holiday_or_weekend,
     market_now,
 )
+from engine.news_filter import analyze_headlines
 from engine.risk_manager import calculate_position_size
 from engine.smc_technicals import detect_best_setup
+from engine.time_machine import run_time_machine
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -115,7 +117,9 @@ def _render_picks_markdown(payload: Dict[str, Any]) -> str:
                 f"{h['title']} ({h['publisher']})" if h.get("publisher") else h["title"]
                 for h in headlines
             )
-            lines.append(f"- **Recent Headlines:** {hl_str}")
+            lines.append(f"- **Recent Headlines ({p.get('news_hazard', 'CLEAR')}):** {hl_str}")
+        if p.get("tm_verdict"):
+            lines.append(f"- **Time Machine Odds:** Avg {p.get('tm_avg_r', 0):+.3f}R — {p['tm_verdict']}")
         lines.append("")
 
     return "\n".join(lines) + "\n"
@@ -335,6 +339,10 @@ def scan_market(
     selected: List[Dict[str, Any]] = []
     sector_counts: Dict[str, int] = {}
     dir_counts: Dict[str, int] = {}
+    tm_gate_mode = str(lessons.get("time_machine_gate_mode", "ADVISORY_ONLY")).upper()
+    use_tm_gate = bool(lessons.get("use_time_machine_gate", False)) and tm_gate_mode in ("SOFT", "STRICT")
+    skipped_by_news = 0
+    skipped_by_tm = 0
 
     for s in raw_setups:
         if len(selected) >= max_picks:
@@ -343,6 +351,56 @@ def scan_market(
             continue
         if dir_counts.get(s["direction"], 0) >= max_same_dir:
             continue
+
+        # Free headline hazard filter (live scans only; skip during offline backtest cache)
+        headlines: List[Dict[str, str]] = []
+        news_eval = {"tags": [], "hazard_level": "CLEAR", "hazard_reasons": []}
+        if use_cached_data is None and save_files:
+            headlines = client.fetch_news(s["symbol"], count=4)
+            news_eval = analyze_headlines(headlines)
+            if news_eval["hazard_level"] == "BLOCK":
+                skipped_by_news += 1
+                continue
+
+        # Time Machine telemetry (and optional hard gate if proven OOS by 60d benchmark)
+        tm_info: Dict[str, Any] = {}
+        if use_cached_data is None and save_files:
+            bars_60d, _ = client.fetch_chart(s["symbol"], interval="5m", range_str="60d", market=market)
+            tm = run_time_machine(
+                bars_5m=bars_60d,
+                market=market,
+                plan_date=eff_date,
+                entry_hhmm=scan_time,
+                entry=s["entry_price"],
+                stop=s["stop_loss"],
+                target=s["target_1"],
+                side=s["direction"],
+                or_minutes=15,
+                stop_rule="pct",
+                replays=1000,
+                seed=19,
+                window=2,
+                flat_by=m_rules["square_off"],
+                run_history_orb=False,
+            )
+            if tm.get("ok"):
+                mc = tm["mc"]
+                tm_info = {
+                    "tm_avg_r": mc["avg_r"],
+                    "tm_p_target": mc["p_target"],
+                    "tm_p_stop": mc["p_stop"],
+                    "tm_p_green": mc["p_green"],
+                    "tm_verdict": mc["verdict"],
+                    "tm_pool_sessions": tm["pool_sessions"],
+                }
+                if use_tm_gate:
+                    if tm_gate_mode == "STRICT" and mc["avg_r"] < 0.0:
+                        skipped_by_tm += 1
+                        continue
+                    if tm_gate_mode == "SOFT" and (mc["verdict"].startswith("Strongly toward the stop") or mc["avg_r"] < -0.05):
+                        skipped_by_tm += 1
+                        continue
+
         sizing = calculate_position_size(
             equity_inr=equity_inr,
             peak_equity_inr=peak_inr,
@@ -365,6 +423,7 @@ def scan_market(
         pick_id = f"{eff_date}_{market}_{s['symbol'].replace('.NS', '')}_{len(selected)+1}"
         pick = dict(s)
         pick.update(sizing)
+        pick.update(tm_info)
         pick["pick_id"] = pick_id
         pick["date"] = eff_date
         pick["market"] = market
@@ -372,9 +431,10 @@ def scan_market(
         pick["usdinr"] = round(usdinr, 4)
         pick["regime"] = breadth["regime"]
         pick["catalyst_notes"] = ""
-        pick["catalyst_headlines"] = (
-            client.fetch_news(s["symbol"], count=3) if (use_cached_data is None and save_files) else []
-        )
+        pick["catalyst_headlines"] = headlines
+        pick["news_tags"] = news_eval["tags"]
+        pick["news_hazard"] = news_eval["hazard_level"]
+        pick["news_reasons"] = news_eval["hazard_reasons"]
         selected.append(pick)
 
     now_hhmm = now_dt.strftime("%H:%M")
@@ -403,6 +463,8 @@ def scan_market(
             "rejected_fundamentals": len(rejected_fund),
             "valid_setups": len(raw_setups),
             "selected": len(selected),
+            "skipped_by_news": skipped_by_news,
+            "skipped_by_tm": skipped_by_tm,
         },
         "rejected_fundamentals": rejected_fund[:10],
         "picks": selected,

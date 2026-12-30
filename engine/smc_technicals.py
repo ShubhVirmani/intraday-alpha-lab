@@ -543,6 +543,34 @@ def detect_all_setups(
                     [f"Failed breakdown trap below PDL {pdl:.2f} with lower wick reclaim"],
                 )
 
+    # 10. DTS_RECLAIM_MA20 (promoted from day-trader-skill 60d benchmark: US OOS +0.600R PF 3.87)
+    d_closes = [float(b["close"]) for b in prev_daily]
+    if len(d_closes) >= 21 and len(session_bars) >= 3:
+        ma20 = sum(d_closes[-20:]) / 20.0
+        ma20_prev = sum(d_closes[-21:-1]) / 20.0
+        if d_closes[-2] < ma20_prev and d_closes[-1] > ma20 and price > orh:
+            or3 = session_bars[: min(3, len(session_bars))]
+            or3_mid = (max(b["high"] for b in or3) + min(b["low"] for b in or3)) / 2.0
+            stop_px = min(or3_mid, price - 1.2 * atr_5m)
+            _add_candidate(
+                "DTS_RECLAIM_MA20", "LONG", "STOP_BREAKOUT",
+                price, stop_px, pdh if pdh > price else None, 62.0,
+                [f"Promoted DTS setup: daily MA20 reclaim ({ma20:.2f}) holding above ORH {orh:.2f}"],
+            )
+
+    # 11. DTS_BREAKOUT_20D (promoted for NSE only: NSE OOS +0.147R PF 1.32; US OOS -0.324R excluded)
+    if market == "NSE" and len(d_closes) >= 21 and len(session_bars) >= 3:
+        hi20 = max(d_closes[-21:-1])
+        if d_closes[-1] > hi20 and price > max(prev_close, orh):
+            or3 = session_bars[: min(3, len(session_bars))]
+            or3_mid = (max(b["high"] for b in or3) + min(b["low"] for b in or3)) / 2.0
+            stop_px = min(or3_mid, price - 1.2 * atr_5m)
+            _add_candidate(
+                "DTS_BREAKOUT_20D", "LONG", "STOP_BREAKOUT",
+                price, stop_px, None, 60.0,
+                [f"Promoted DTS setup: 20-day closing breakout ({hi20:.2f}) above ORH {orh:.2f}"],
+            )
+
     candidates.sort(key=lambda c: c["confluence_score"], reverse=True)
     return candidates
 

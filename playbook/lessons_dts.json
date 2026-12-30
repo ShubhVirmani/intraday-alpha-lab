@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "last_updated": null,
+  "use_timemachine_gate": true,
+  "setup_weights": {
+    "DTS_ORB_15M": 1.0,
+    "DTS_BREAKOUT_20D": 1.0,
+    "DTS_BULL_FLAG": 1.0,
+    "DTS_RECLAIM_MA20": 1.0,
+    "DTS_OVERSOLD_BOUNCE": 1.0
+  },
+  "changelog": [
+    {
+      "date": "2026-12-30",
+      "rule": "init_dts_book",
+      "detail": "Initialized separate ₹50,000 Day-Trader Skill experimental book (15m ORB completed-bar close + 4 daily setups + Time Machine gate + News hazard filter + 2R bracket)."
+    }
+  ]
+}

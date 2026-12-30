@@ -17,5 +17,18 @@
       "BANNED FVG_MITIGATION in HIGH_VOL_CHOP (US lab avg -0.69R, n=36)",
       "F&O QUARANTINED FNO_FAILED_BREAKOUT_TRAP: IS -1.09R & OOS -1.08R (n=6)"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "timestamp": "2026-12-30T23:58:00",
+    "book": "ALL",
+    "summary": "60-day day-trader-skill benchmark (NSE 60d, US 60d) & v2.1.0 selective adoption",
+    "actions": [
+      "ADOPTED Soft Time Machine Gate in main engine: combined OOS -0.165R (PF 0.71, n=325) -> -0.142R (PF 0.77, n=176). Market split: US -0.200R -> -0.073R (PF 0.87), NSE -0.130R -> -0.218R (PF 0.67).",
+      "ADOPTED News Hazard Filter (blocks halt/bankruptcy/delist/F&O ban headlines) in scanner & monitor.",
+      "PROMOTED DTS_RECLAIM_MA20 to main engine (US OOS +0.600R, PF 3.87, WR 64.3%, n=14; NSE OOS +0.013R, PF 1.02, n=5).",
+      "PROMOTED DTS_BREAKOUT_20D to main engine for NSE ONLY (NSE OOS +0.147R, PF 1.32, WR 50.0%, n=20; excluded on US where OOS was -0.324R, PF 0.43).",
+      "REJECTED raw 15m ORB, Bull Flag, and Oversold Bounce from main engine (kept in separate ₹50k DTS test book only): NSE ORB -0.243R OOS, US ORB -0.065R OOS."
+    ]
   }
 ]

@@ -93,6 +93,24 @@ def build_dashboard(smoke_summary: Optional[Dict[str, Any]] = None) -> Path:
             "preview_picks": _load_json(ROOT / "data" / "picks" / "preview_FNO.json"),
             "live_status": _load_json(ROOT / "data" / "live_status_FNO.json"),
         },
+        "dts": {
+            "rules": rules.get("dts", {}),
+            "ledger": _load_json(ROOT / "data" / "ledger_dts.json") or {},
+            "lessons": _load_json(ROOT / "playbook" / "lessons_dts.json") or {},
+            "latest_live_picks": {
+                "NSE": _latest_live_picks("DTS_NSE"),
+                "US": _latest_live_picks("DTS_US"),
+            },
+            "preview_picks": {
+                "NSE": _load_json(ROOT / "data" / "picks" / "preview_DTS_NSE.json"),
+                "US": _load_json(ROOT / "data" / "picks" / "preview_DTS_US.json"),
+            },
+            "live_status": {
+                "NSE": _load_json(ROOT / "data" / "live_status_DTS_NSE.json"),
+                "US": _load_json(ROOT / "data" / "live_status_DTS_US.json"),
+            },
+            "benchmark": _load_json(ROOT / "data" / "dts_benchmark_report.json"),
+        },
         "recent_audits": _latest_audits(6),
         "strategy_lab": _load_json(ROOT / "data" / "strategy_lab_report.json"),
         "accountability_log": _load_json(ROOT / "data" / "accountability_log.json") or [],

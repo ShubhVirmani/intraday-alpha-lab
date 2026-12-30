@@ -5,10 +5,14 @@
   const fno = data.fno || {};
   const fnoLedger = fno.ledger || {};
   const fnoLessons = fno.lessons || {};
+  const dts = data.dts || {};
+  const dtsLedger = dts.ledger || {};
+  const dtsLessons = dts.lessons || {};
 
   const NSE_START = 50000;
   const US_START = 50000;
   const FNO_START = Number(fnoLedger.starting_capital_inr || (fno.rules && fno.rules.starting_capital_inr) || 50000);
+  const DTS_START = Number(dtsLedger.starting_capital_inr || (dts.rules && dts.rules.starting_capital_inr) || 50000);
 
   const state = {
     tab: "ALL",
@@ -44,6 +48,11 @@
     FAILED_BREAKOUT_TRAP: "Failed breakout trap",
     FNO_FAILED_BREAKOUT_TRAP: "Failed breakout trap (options)",
     FNO_INSIDE_BAR_EXPANSION: "Inside bar coil (options)",
+    DTS_ORB_15M: "15m ORB (DTS)",
+    DTS_BREAKOUT_20D: "20d breakout (DTS)",
+    DTS_BULL_FLAG: "Bull flag (DTS)",
+    DTS_RECLAIM_MA20: "MA20 reclaim (DTS)",
+    DTS_OVERSOLD_BOUNCE: "Oversold bounce (DTS)",
   };
 
   const STATUS_LABELS = {
@@ -85,6 +94,7 @@
     if (state.tab === "NSE") return NSE_START;
     if (state.tab === "US") return US_START;
     if (state.tab === "FNO") return FNO_START;
+    if (state.tab === "DTS") return DTS_START;
     return NSE_START + US_START + FNO_START;
   }
 
@@ -95,6 +105,9 @@
   }
 
   function visibleTrades() {
+    if (state.tab === "DTS") {
+      return (dtsLedger.trades || []).map((t) => Object.assign({ _book: "DTS " + t.market }, t));
+    }
     const all = allNormalizedTrades();
     if (state.tab === "ALL") return all;
     return all.filter((t) => t._book === state.tab);
@@ -162,10 +175,11 @@
       : "No audited day yet";
 
     const balLabel = {
-      ALL: "Combined balance",
+      ALL: "Combined main balance",
       NSE: "India NSE balance",
       US: "US stocks balance",
       FNO: "Indian F&O balance",
+      DTS: "Day-Trader Skill balance",
     }[state.tab];
 
     const totalCls = totalPnl > 0 ? "pos" : (totalPnl < 0 ? "neg" : "");
@@ -446,12 +460,93 @@
     );
   }
 
+  function buildDtsBlock(m) {
+    const live = (dts.latest_live_picks || {})[m];
+    const prev = (dts.preview_picks || {})[m];
+    const payload = live && live.picks && live.picks.length ? live : prev;
+    if (!payload || !payload.picks || !payload.picks.length) return "";
+
+    const isPreview = Boolean(payload.is_preview);
+    const lsRaw = (dts.live_status || {})[m];
+    const ls = lsRaw && lsRaw.date === payload.date ? lsRaw : null;
+    const lsMap = {};
+    if (ls && ls.picks) {
+      ls.picks.forEach((item) => {
+        lsMap[item.pick_id] = item;
+      });
+    }
+
+    const cards = payload.picks
+      .map((p) => {
+        const lpick = lsMap[p.pick_id] || null;
+        const rawStatus = lpick ? lpick.live_status : "PENDING";
+        const stLabel = statusLabel(rawStatus, isPreview);
+        const stCls = isPreview ? "" : statusClass(rawStatus);
+        const priceVal = lpick ? lpick.current_price : p.entry_price;
+        const tmText = p.tm_avg_r != null
+          ? "Time Machine: " + (p.tm_avg_r >= 0 ? "+" : "") + Number(p.tm_avg_r).toFixed(2) + "R"
+          : "Time Machine: N/A";
+        const newsTag = p.news_hazard && p.news_hazard !== "CLEAR" ? "News: " + p.news_hazard : "News: Clear";
+        let pnlHtml = '<span class="updated-note">Long only (2R bracket)</span>';
+        if (lpick && rawStatus !== "PENDING") {
+          const pv = Number(lpick.net_pnl_inr || 0);
+          pnlHtml = '<span class="live-pnl ' + (pv > 0 ? "pos" : (pv < 0 ? "neg" : "")) + '">' + esc(inr(pv, true)) + "</span>";
+        }
+        return (
+          '<article class="pick-card">' +
+          '<div class="pick-top">' +
+          "<div>" +
+          '<div class="pick-symbol">' + esc(cleanSymbol(p.symbol)) + "</div>" +
+          '<div class="pick-company">' + esc(p.name || p.sector || "") + "</div>" +
+          "</div>" +
+          '<div class="badge-row">' +
+          '<span class="badge badge-buy">Buy</span>' +
+          '<span class="badge ' + stCls + '">' + esc(stLabel) + "</span>" +
+          "</div>" +
+          "</div>" +
+          '<div class="live-strip">' +
+          '<span class="live-price">' + esc(localPrice(priceVal, p.currency)) + "</span>" +
+          pnlHtml +
+          "</div>" +
+          '<div class="levels-grid">' +
+          '<div><div class="level-label">Entry</div><div class="level-val">' + esc(localPrice(p.entry_price, p.currency)) + "</div></div>" +
+          '<div><div class="level-label">Stop</div><div class="level-val">' + esc(localPrice(p.stop_loss, p.currency)) + "</div></div>" +
+          '<div><div class="level-label">Target (2R)</div><div class="level-val">' + esc(localPrice(p.target_1, p.currency)) + "</div></div>" +
+          '<div><div class="level-label">Risk</div><div class="level-val">' + esc(inr(p.risk_inr, false)) + "</div></div>" +
+          "</div>" +
+          '<div class="pick-foot">' +
+          esc(STRATEGY_LABELS[p.setup_type] || p.setup_type) +
+          ", " + esc(tmText) + ", " + esc(newsTag) +
+          "</div>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const headText =
+      (isPreview ? "Preview watchlist" : "Live DTS picks") +
+      ", " + niceDate(payload.date) +
+      ", TM skipped " + Number(payload.skipped_by_tm || 0) +
+      ", News skipped " + Number(payload.skipped_by_news || 0);
+    return (
+      '<div class="market-block">' +
+      '<div class="market-header"><h3>Day-Trader Skill ' + esc(m === "NSE" ? "India NSE" : "US stocks") + '</h3><span class="section-meta">' + esc(headText) + "</span></div>" +
+      '<div class="pick-grid">' + cards + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderPicks() {
     const box = document.getElementById("picks-container");
     const blocks = [];
-    if (state.tab === "ALL" || state.tab === "NSE") blocks.push(buildEquityBlock("NSE"));
-    if (state.tab === "ALL" || state.tab === "US") blocks.push(buildEquityBlock("US"));
-    if (state.tab === "ALL" || state.tab === "FNO") blocks.push(buildFnoBlock());
+    if (state.tab === "DTS") {
+      blocks.push(buildDtsBlock("NSE"));
+      blocks.push(buildDtsBlock("US"));
+    } else {
+      if (state.tab === "ALL" || state.tab === "NSE") blocks.push(buildEquityBlock("NSE"));
+      if (state.tab === "ALL" || state.tab === "US") blocks.push(buildEquityBlock("US"));
+      if (state.tab === "ALL" || state.tab === "FNO") blocks.push(buildFnoBlock());
+    }
     const clean = blocks.filter(Boolean);
 
     if (!clean.length) {
@@ -463,7 +558,9 @@
     document.getElementById("picks-meta").textContent =
       state.tab === "FNO"
         ? "Option premiums modeled via Black-Scholes on live spot + India VIX"
-        : (state.liveTime ? "Live stock prices checked at " + state.liveTime : "Refreshes automatically during market hours");
+        : (state.tab === "DTS"
+          ? "Separate ₹50,000 test book running jakeschincariol/day-trader-skill rules"
+          : (state.liveTime ? "Live stock prices checked at " + state.liveTime : "Refreshes automatically during market hours"));
   }
 
   function renderHistory() {
@@ -535,6 +632,46 @@
   }
 
   function renderBrain() {
+    if (state.tab === "DTS") {
+      const bench = dts.benchmark || {};
+      const nseDts = (bench.nse && bench.nse.dts_strategies) || {};
+      const usDts = (bench.us && bench.us.dts_strategies) || {};
+      document.getElementById("brain-meta").textContent =
+        "DTS Playbook v" + (dtsLessons.version || "1.0.0") + " (separate ₹50k test)";
+      const allDtsKeys = Object.keys(Object.assign({}, nseDts, usDts, dtsLessons.setup_weights || {}));
+      const dtsStats = dtsLedger.setup_stats || {};
+      document.getElementById("strategy-tbody").innerHTML = allDtsKeys
+        .map((k) => {
+          const st = dtsStats[k] || { net_pnl_inr: 0 };
+          const w = (dtsLessons.setup_weights && dtsLessons.setup_weights[k] != null) ? Number(dtsLessons.setup_weights[k]) : 1.0;
+          const oosN = nseDts[k] && nseDts[k].oos ? Number(nseDts[k].oos.avg_r).toFixed(2) + "R" : null;
+          const oosU = usDts[k] && usDts[k].oos ? Number(usDts[k].oos.avg_r).toFixed(2) + "R" : null;
+          const oosLabel = [oosN ? "IN " + oosN : "", oosU ? "US " + oosU : ""].filter(Boolean).join(" / ") || "Pending";
+          const cls = st.net_pnl_inr > 0 ? "pos" : (st.net_pnl_inr < 0 ? "neg" : "");
+          return (
+            "<tr>" +
+            "<td>" + esc(STRATEGY_LABELS[k] || k) + "</td>" +
+            '<td><span class="badge">DTS Test</span></td>' +
+            '<td class="num">' + esc(oosLabel) + "</td>" +
+            '<td class="num ' + cls + '">' + esc(inr(st.net_pnl_inr, true)) + "</td>" +
+            '<td class="num">' + w.toFixed(2) + "</td>" +
+            '<td class="num">1.00x</td>' +
+            "</tr>"
+          );
+        })
+        .join("");
+
+      const dItems = [];
+      (bench.adoption_decisions || []).forEach((d) => dItems.push("<li>" + esc(d) + "</li>"));
+      if (!dItems.length) {
+        ((dtsLessons.changelog || []).slice().reverse()).forEach((c) => dItems.push("<li>" + esc(c.date) + ": " + esc(c.detail) + "</li>"));
+      }
+      document.getElementById("changelog-list").innerHTML = dItems.length
+        ? dItems.join("")
+        : "<li>Benchmark running.</li>";
+      return;
+    }
+
     const isFno = state.tab === "FNO";
     const lessons = isFno ? fnoLessons : eqLessons;
     const led = isFno ? fnoLedger : eqLedger;
@@ -597,10 +734,11 @@
 
   function renderAll() {
     const subs = {
-      ALL: "Three independent ₹50,000 books: India NSE, US stocks, and Indian F&O (~₹1,000 SL, 1:2+ R:R)",
+      ALL: "Three independent ₹50,000 main books: India NSE, US stocks, and Indian F&O (~₹1,000 SL, 1:2+ R:R)",
       NSE: "India NSE book: ₹50,000 capital, ~₹1,000 SL, 1:2+ R:R, max 3 same-direction picks",
       US: "US stocks book: ₹50,000 capital, 1x cash long-only, 1:2+ R:R",
       FNO: "Indian F&O book: ₹50,000 capital, CE/PE option buying, ~₹1,000 SL, 1:2+ R:R",
+      DTS: "Separate ₹50,000 test book: jakeschincariol/day-trader-skill (15m ORB, Time Machine, News filter, 2R bracket)",
     };
     document.getElementById("book-subtitle").textContent = subs[state.tab];
     renderHero();
@@ -653,6 +791,9 @@
         Object.assign(fno, next.fno || {});
         Object.assign(fnoLedger, (next.fno && next.fno.ledger) || {});
         Object.assign(fnoLessons, (next.fno && next.fno.lessons) || {});
+        Object.assign(dts, next.dts || {});
+        Object.assign(dtsLedger, (next.dts && next.dts.ledger) || {});
+        Object.assign(dtsLessons, (next.dts && next.dts.lessons) || {});
         if (next.built_at) document.getElementById("updated-at").textContent = "Updated " + next.built_at;
         renderAll();
       }

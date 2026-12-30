@@ -127,15 +127,22 @@ class YahooClient:
         market: str = "US",
         include_pre_post: bool = False,
     ) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
-        """Fetch OHLCV candles and meta dictionary from Yahoo v8 chart endpoint."""
+        """Fetch OHLCV candles and meta dictionary from Yahoo v8 chart endpoint.
+
+        Tries query2 first, falling back to query1 on transient failures/429s.
+        """
         enc = quote(symbol, safe="")
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}"
         params = {
             "interval": interval,
             "range": range_str,
             "includePrePost": "true" if include_pre_post else "false",
         }
-        data = self._get_json(url, params=params)
+        data: Optional[Dict[str, Any]] = None
+        for host in ("query2.finance.yahoo.com", "query1.finance.yahoo.com"):
+            url = f"https://{host}/v8/finance/chart/{enc}"
+            data = self._get_json(url, params=params, retries=1)
+            if data and ((data.get("chart") or {}).get("result")):
+                break
         if not data:
             return [], {}
         chart = data.get("chart") or {}
@@ -282,6 +289,28 @@ class YahooClient:
             if title:
                 out.append({"title": title, "publisher": publisher})
         return out
+
+
+def filter_complete_grid_bars(
+    candles: List[Dict[str, Any]],
+    interval_sec: int = 300,
+    now_ts_utc: Optional[float] = None,
+) -> List[Dict[str, Any]]:
+    """Keep only bars aligned to the exact interval grid and already closed.
+
+    Drops Yahoo's off-grid live tick (e.g. 10:49:45) and any still-forming bar.
+    """
+    out: List[Dict[str, Any]] = []
+    for c in candles:
+        ts = int(c.get("ts", -1))
+        if ts < 0:
+            continue
+        if interval_sec > 0 and (ts % interval_sec) != 0:
+            continue
+        if now_ts_utc is not None and (ts + interval_sec) > now_ts_utc:
+            continue
+        out.append(c)
+    return out
 
 
 def compute_session_vwap(candles: List[Dict[str, Any]]) -> Optional[float]:

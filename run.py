@@ -22,6 +22,8 @@ if str(ROOT) not in sys.path:
 
 from engine.auditor import audit_market
 from engine.dashboard_builder import build_dashboard
+from engine.dts_benchmark import run_dts_benchmark
+from engine.dts_engine import audit_dts, scan_dts
 from engine.fno_engine import audit_fno, scan_fno
 from engine.market_data import YahooClient
 from engine.scanner import load_json, refresh_fundamentals_for_market, save_json, scan_market
@@ -33,8 +35,8 @@ def _markets_arg(val: str) -> List[str]:
     if v == "BOTH":
         return ["NSE", "US"]
     if v == "ALL":
-        return ["NSE", "US", "FNO"]
-    if v in ("NSE", "US", "FNO"):
+        return ["NSE", "US", "FNO", "DTS"]
+    if v in ("NSE", "US", "FNO", "DTS"):
         return [v]
     raise SystemExit(f"Unsupported market: {val}")
 
@@ -97,6 +99,14 @@ def cmd_scan(args: argparse.Namespace) -> None:
             for i, p in enumerate(res.get("picks", []), 1):
                 print(f"  {i}. {p['contract']} Lots:{p['lots']} E:₹{p['entry_price']:.2f} SL:₹{p['stop_loss']:.2f} T1:₹{p['target_1']:.2f} T2:₹{p['target_2']:.2f} Risk:₹{p['risk_inr']:.0f} Prem:₹{p['premium_deployed_inr']:.0f}")
             continue
+        if m == "DTS":
+            for dm in ("NSE", "US"):
+                res = scan_dts(dm, target_date=args.date, preview=args.force_preview, client=client, save_files=True)
+                print(f"[DTS {dm}] {res.get('date')} skipped={res.get('skipped')} picks={len(res.get('picks', []))} tm_skip={res.get('skipped_by_tm', 0)} news_skip={res.get('skipped_by_news', 0)}")
+                for i, p in enumerate(res.get("picks", []), 1):
+                    curr = "₹" if dm == "NSE" else "$"
+                    print(f"  {i}. {p['symbol']:13s} {p['setup_type']:20s} E:{curr}{p['entry_price']:.2f} SL:{curr}{p['stop_loss']:.2f} T:{curr}{p['target_1']:.2f} Risk:₹{p['risk_inr']:.0f} TM:{p.get('tm_avg_r')}")
+            continue
         res = scan_market(
             market=m,
             target_date=args.date,
@@ -114,6 +124,11 @@ def cmd_audit(args: argparse.Namespace) -> None:
         if m == "FNO":
             res = audit_fno(target_date=args.date, dry_run=args.dry_run, client=client)
             print(f"[FNO AUDIT] {res.get('date')} skipped={res.get('skipped')} net=₹{res.get('session_net_pnl_inr', 0):+.2f} eq=₹{res.get('equity_after_inr', 50000):.2f}")
+            continue
+        if m == "DTS":
+            for dm in ("NSE", "US"):
+                res = audit_dts(dm, target_date=args.date, dry_run=args.dry_run, client=client)
+                print(f"[DTS {dm} AUDIT] {res.get('date')} skipped={res.get('skipped')} net=₹{res.get('session_net_pnl_inr', 0):+.2f} eq=₹{res.get('equity_after_inr', 50000):.2f}")
             continue
         res = audit_market(
             market=m,
@@ -167,6 +182,31 @@ def cmd_smoke_test(args: argparse.Namespace) -> None:
             fno_led = load_json(ROOT / "data" / "ledger_fno.json")
             print(f"F&O ledger integrity check -> Equity: ₹{fno_led['current_equity_inr']:,.2f} | Live trades: {len(fno_led['trades'])}")
             smoke_out["markets"]["FNO"] = aud
+            continue
+        if m == "DTS":
+            print("\nRunning Day-Trader Skill (DTS ₹50k) zero-lookahead smoke test...")
+            dts_smoke = {}
+            for dm in ("NSE", "US"):
+                idx_sym = "^NSEI" if dm == "NSE" else "^GSPC"
+                idx_5m, _ = client.fetch_chart(idx_sym, interval="5m", range_str="5d", market=dm)
+                counts = {}
+                for b in idx_5m:
+                    counts[b["date"]] = counts.get(b["date"], 0) + 1
+                if not counts:
+                    print(f"[DTS {dm}] No intraday index data.")
+                    continue
+                target_date = max(d for d, c in counts.items() if c >= 25)
+                picks = scan_dts(dm, target_date=target_date, preview=True, client=client, save_files=True)
+                curr = "₹" if dm == "NSE" else "$"
+                print(f"=== DTS {dm} PREVIEW SCAN — {target_date} | {len(picks.get('picks', []))} picks (cands={picks.get('candidates_found',0)}, tm_skip={picks.get('skipped_by_tm',0)}, news_skip={picks.get('skipped_by_news',0)}) ===")
+                for i, p in enumerate(picks.get("picks", []), 1):
+                    print(f"  {i}. {p['symbol']:13s} {p['setup_type']:20s} E:{curr}{p['entry_price']:.2f} SL:{curr}{p['stop_loss']:.2f} T:{curr}{p['target_1']:.2f} Risk:₹{p['risk_inr']:.0f} TM:{p.get('tm_avg_r')} News:{p.get('news_hazard')}")
+                aud = audit_dts(dm, target_date=target_date, dry_run=True, picks_override=picks, client=client)
+                print(f"=== DTS {dm} DRY-RUN AUDIT — {target_date} ({aud.get('candle_interval')}) | Filled:{aud.get('filled_count',0)} ({aud.get('wins',0)}W/{aud.get('losses',0)}L) Net:₹{aud.get('session_net_pnl_inr',0):+.2f} ===")
+                dts_smoke[dm] = aud
+            dts_led = load_json(ROOT / "data" / "ledger_dts.json")
+            print(f"DTS ledger integrity check -> Equity: ₹{dts_led['current_equity_inr']:,.2f} | Live trades: {len(dts_led['trades'])}")
+            smoke_out["markets"]["DTS"] = dts_smoke
             continue
         m_rules = rules["markets"][m]
         uni = load_json(ROOT / "config" / f"universe_{m.lower()}.json")
@@ -301,6 +341,30 @@ def cmd_evolve(_args: argparse.Namespace) -> None:
         print(" - No strategy threshold crossed.")
 
 
+def cmd_dts_benchmark(_args: argparse.Namespace) -> None:
+    print("Running 60-day Day-Trader Skill walk-forward benchmark (NSE + US)...")
+    rep = run_dts_benchmark()
+    for label, sec in (("NSE", rep["nse"]), ("US", rep["us"])):
+        print(f"\n=== DTS {label} ({sec.get('date_range', 'N/A')} | {sec.get('is_days', 0)} IS / {sec.get('oos_days', 0)} OOS days) ===")
+        for st, d in sorted((sec.get("dts_strategies") or {}).items(), key=lambda kv: kv[1]["oos"]["avg_r"], reverse=True):
+            print(
+                f"  {st:22s} IS:{d['is']['trades']:3d}({d['is']['avg_r']:+.3f}R) "
+                f"OOS:{d['oos']['trades']:3d}({d['oos']['avg_r']:+.3f}R, PF {d['oos']['profit_factor']:.2f}, WR {d['oos']['win_rate_pct']:.1f}%)"
+            )
+        ab = sec.get("tm_ab_main_v2_oos") or {}
+        print(f"  [TM A/B Main v2.0.0 OOS | tm_eval={ab.get('tm_evaluated',0)}]")
+        for vl, vk in (("Control", "control"), ("Soft TM", "soft_tm_gate"), ("Strict TM", "strict_tm_gate")):
+            m = ab.get(vk) or {}
+            print(f"    {vl:10s}: n={m.get('trades',0):3d} WR={m.get('win_rate_pct',0):5.1f}% AvgR={m.get('avg_r',0):+.3f}R TotalR={m.get('total_r',0):+.2f}R PF={m.get('profit_factor',0):.2f}")
+    print("\n=== Combined NSE+US Time Machine A/B (OOS) ===")
+    for vl, vk in (("Control", "control"), ("Soft TM", "soft_tm_gate"), ("Strict TM", "strict_tm_gate")):
+        m = (rep.get("combined_tm_ab_oos") or {}).get(vk) or {}
+        print(f"  {vl:10s}: n={m.get('trades',0):3d} WR={m.get('win_rate_pct',0):5.1f}% AvgR={m.get('avg_r',0):+.3f}R TotalR={m.get('total_r',0):+.2f}R PF={m.get('profit_factor',0):.2f}")
+    print("\n=== Adoption Decisions ===")
+    for dec in rep.get("adoption_decisions", []):
+        print(" -", dec)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Intraday Alpha Lab CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -330,6 +394,9 @@ def main() -> None:
 
     p_ev = sub.add_parser("evolve")
     p_ev.set_defaults(func=cmd_evolve)
+
+    p_db = sub.add_parser("dts-benchmark")
+    p_db.set_defaults(func=cmd_dts_benchmark)
 
     args = parser.parse_args()
     args.func(args)

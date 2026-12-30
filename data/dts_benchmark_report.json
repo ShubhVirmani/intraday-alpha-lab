@@ -1,0 +1,531 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T23:57:52",
+  "nse": {
+    "market": "NSE",
+    "days_total": 60,
+    "is_days": 39,
+    "oos_days": 21,
+    "date_range": "2026-10-01 to 2026-12-30",
+    "dts_strategies": {
+      "DTS_BREAKOUT_20D": {
+        "is": {
+          "trades": 92,
+          "wins": 43,
+          "losses": 48,
+          "win_rate_pct": 46.7,
+          "avg_r": -0.018,
+          "total_r": -1.63,
+          "profit_factor": 0.96
+        },
+        "oos": {
+          "trades": 20,
+          "wins": 10,
+          "losses": 10,
+          "win_rate_pct": 50.0,
+          "avg_r": 0.147,
+          "total_r": 2.95,
+          "profit_factor": 1.32
+        },
+        "combined": {
+          "trades": 112,
+          "wins": 53,
+          "losses": 58,
+          "win_rate_pct": 47.3,
+          "avg_r": 0.012,
+          "total_r": 1.31,
+          "profit_factor": 1.02
+        }
+      },
+      "DTS_BULL_FLAG": {
+        "is": {
+          "trades": 54,
+          "wins": 26,
+          "losses": 28,
+          "win_rate_pct": 48.1,
+          "avg_r": 0.13,
+          "total_r": 7.01,
+          "profit_factor": 1.25
+        },
+        "oos": {
+          "trades": 6,
+          "wins": 1,
+          "losses": 5,
+          "win_rate_pct": 16.7,
+          "avg_r": -0.67,
+          "total_r": -4.02,
+          "profit_factor": 0.21
+        },
+        "combined": {
+          "trades": 60,
+          "wins": 27,
+          "losses": 33,
+          "win_rate_pct": 45.0,
+          "avg_r": 0.05,
+          "total_r": 3.0,
+          "profit_factor": 1.09
+        }
+      },
+      "DTS_ORB_15M_ORLOW": {
+        "is": {
+          "trades": 442,
+          "wins": 202,
+          "losses": 234,
+          "win_rate_pct": 45.7,
+          "avg_r": -0.069,
+          "total_r": -30.42,
+          "profit_factor": 0.84
+        },
+        "oos": {
+          "trades": 172,
+          "wins": 60,
+          "losses": 105,
+          "win_rate_pct": 34.9,
+          "avg_r": -0.241,
+          "total_r": -41.4,
+          "profit_factor": 0.53
+        },
+        "combined": {
+          "trades": 614,
+          "wins": 262,
+          "losses": 339,
+          "win_rate_pct": 42.7,
+          "avg_r": -0.117,
+          "total_r": -71.82,
+          "profit_factor": 0.74
+        }
+      },
+      "DTS_ORB_15M_ORMID": {
+        "is": {
+          "trades": 457,
+          "wins": 203,
+          "losses": 249,
+          "win_rate_pct": 44.4,
+          "avg_r": -0.046,
+          "total_r": -20.86,
+          "profit_factor": 0.91
+        },
+        "oos": {
+          "trades": 173,
+          "wins": 61,
+          "losses": 107,
+          "win_rate_pct": 35.3,
+          "avg_r": -0.243,
+          "total_r": -42.02,
+          "profit_factor": 0.58
+        },
+        "combined": {
+          "trades": 630,
+          "wins": 264,
+          "losses": 356,
+          "win_rate_pct": 41.9,
+          "avg_r": -0.1,
+          "total_r": -62.88,
+          "profit_factor": 0.81
+        }
+      },
+      "DTS_ORB_15M_ORMID_TM": {
+        "is": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": 0.0,
+          "avg_r": 0.0,
+          "total_r": 0.0,
+          "profit_factor": 0.0
+        },
+        "oos": {
+          "trades": 87,
+          "wins": 28,
+          "losses": 57,
+          "win_rate_pct": 32.2,
+          "avg_r": -0.315,
+          "total_r": -27.41,
+          "profit_factor": 0.52
+        },
+        "combined": {
+          "trades": 87,
+          "wins": 28,
+          "losses": 57,
+          "win_rate_pct": 32.2,
+          "avg_r": -0.315,
+          "total_r": -27.41,
+          "profit_factor": 0.52
+        }
+      },
+      "DTS_OVERSOLD_BOUNCE": {
+        "is": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "win_rate_pct": 36.4,
+          "avg_r": -0.208,
+          "total_r": -2.29,
+          "profit_factor": 0.62
+        },
+        "oos": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": 0.0,
+          "avg_r": 0.0,
+          "total_r": 0.0,
+          "profit_factor": 0.0
+        },
+        "combined": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "win_rate_pct": 36.4,
+          "avg_r": -0.208,
+          "total_r": -2.29,
+          "profit_factor": 0.62
+        }
+      },
+      "DTS_RECLAIM_MA20": {
+        "is": {
+          "trades": 23,
+          "wins": 7,
+          "losses": 16,
+          "win_rate_pct": 30.4,
+          "avg_r": -0.44,
+          "total_r": -10.12,
+          "profit_factor": 0.41
+        },
+        "oos": {
+          "trades": 5,
+          "wins": 2,
+          "losses": 3,
+          "win_rate_pct": 40.0,
+          "avg_r": 0.013,
+          "total_r": 0.06,
+          "profit_factor": 1.02
+        },
+        "combined": {
+          "trades": 28,
+          "wins": 9,
+          "losses": 19,
+          "win_rate_pct": 32.1,
+          "avg_r": -0.359,
+          "total_r": -10.06,
+          "profit_factor": 0.52
+        }
+      }
+    },
+    "tm_ab_main_v2_oos": {
+      "tm_evaluated": 164,
+      "control": {
+        "trades": 164,
+        "wins": 66,
+        "losses": 95,
+        "win_rate_pct": 40.2,
+        "avg_r": -0.13,
+        "total_r": -21.3,
+        "profit_factor": 0.76
+      },
+      "soft_tm_gate": {
+        "trades": 84,
+        "wins": 28,
+        "losses": 55,
+        "win_rate_pct": 33.3,
+        "avg_r": -0.218,
+        "total_r": -18.35,
+        "profit_factor": 0.67
+      },
+      "strict_tm_gate": {
+        "trades": 85,
+        "wins": 31,
+        "losses": 54,
+        "win_rate_pct": 36.5,
+        "avg_r": -0.213,
+        "total_r": -18.1,
+        "profit_factor": 0.67
+      }
+    }
+  },
+  "us": {
+    "market": "US",
+    "days_total": 60,
+    "is_days": 39,
+    "oos_days": 21,
+    "date_range": "2026-10-06 to 2026-12-30",
+    "dts_strategies": {
+      "DTS_BREAKOUT_20D": {
+        "is": {
+          "trades": 37,
+          "wins": 9,
+          "losses": 28,
+          "win_rate_pct": 24.3,
+          "avg_r": -0.35,
+          "total_r": -12.96,
+          "profit_factor": 0.46
+        },
+        "oos": {
+          "trades": 26,
+          "wins": 7,
+          "losses": 19,
+          "win_rate_pct": 26.9,
+          "avg_r": -0.324,
+          "total_r": -8.44,
+          "profit_factor": 0.43
+        },
+        "combined": {
+          "trades": 63,
+          "wins": 16,
+          "losses": 47,
+          "win_rate_pct": 25.4,
+          "avg_r": -0.34,
+          "total_r": -21.4,
+          "profit_factor": 0.45
+        }
+      },
+      "DTS_BULL_FLAG": {
+        "is": {
+          "trades": 7,
+          "wins": 2,
+          "losses": 5,
+          "win_rate_pct": 28.6,
+          "avg_r": -0.071,
+          "total_r": -0.49,
+          "profit_factor": 0.86
+        },
+        "oos": {
+          "trades": 6,
+          "wins": 3,
+          "losses": 3,
+          "win_rate_pct": 50.0,
+          "avg_r": 0.046,
+          "total_r": 0.28,
+          "profit_factor": 1.09
+        },
+        "combined": {
+          "trades": 13,
+          "wins": 5,
+          "losses": 8,
+          "win_rate_pct": 38.5,
+          "avg_r": -0.017,
+          "total_r": -0.22,
+          "profit_factor": 0.97
+        }
+      },
+      "DTS_ORB_15M_ORLOW": {
+        "is": {
+          "trades": 327,
+          "wins": 134,
+          "losses": 185,
+          "win_rate_pct": 41.0,
+          "avg_r": -0.093,
+          "total_r": -30.45,
+          "profit_factor": 0.75
+        },
+        "oos": {
+          "trades": 182,
+          "wins": 81,
+          "losses": 95,
+          "win_rate_pct": 44.5,
+          "avg_r": -0.081,
+          "total_r": -14.76,
+          "profit_factor": 0.75
+        },
+        "combined": {
+          "trades": 509,
+          "wins": 215,
+          "losses": 280,
+          "win_rate_pct": 42.2,
+          "avg_r": -0.089,
+          "total_r": -45.21,
+          "profit_factor": 0.75
+        }
+      },
+      "DTS_ORB_15M_ORMID": {
+        "is": {
+          "trades": 403,
+          "wins": 155,
+          "losses": 244,
+          "win_rate_pct": 38.5,
+          "avg_r": -0.102,
+          "total_r": -41.1,
+          "profit_factor": 0.81
+        },
+        "oos": {
+          "trades": 216,
+          "wins": 94,
+          "losses": 120,
+          "win_rate_pct": 43.5,
+          "avg_r": -0.065,
+          "total_r": -14.04,
+          "profit_factor": 0.87
+        },
+        "combined": {
+          "trades": 619,
+          "wins": 249,
+          "losses": 364,
+          "win_rate_pct": 40.2,
+          "avg_r": -0.089,
+          "total_r": -55.14,
+          "profit_factor": 0.83
+        }
+      },
+      "DTS_ORB_15M_ORMID_TM": {
+        "is": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "win_rate_pct": 0.0,
+          "avg_r": 0.0,
+          "total_r": 0.0,
+          "profit_factor": 0.0
+        },
+        "oos": {
+          "trades": 83,
+          "wins": 36,
+          "losses": 46,
+          "win_rate_pct": 43.4,
+          "avg_r": -0.055,
+          "total_r": -4.54,
+          "profit_factor": 0.89
+        },
+        "combined": {
+          "trades": 83,
+          "wins": 36,
+          "losses": 46,
+          "win_rate_pct": 43.4,
+          "avg_r": -0.055,
+          "total_r": -4.54,
+          "profit_factor": 0.89
+        }
+      },
+      "DTS_OVERSOLD_BOUNCE": {
+        "is": {
+          "trades": 11,
+          "wins": 6,
+          "losses": 5,
+          "win_rate_pct": 54.5,
+          "avg_r": -0.004,
+          "total_r": -0.05,
+          "profit_factor": 0.99
+        },
+        "oos": {
+          "trades": 8,
+          "wins": 3,
+          "losses": 5,
+          "win_rate_pct": 37.5,
+          "avg_r": -0.061,
+          "total_r": -0.49,
+          "profit_factor": 0.89
+        },
+        "combined": {
+          "trades": 19,
+          "wins": 9,
+          "losses": 10,
+          "win_rate_pct": 47.4,
+          "avg_r": -0.028,
+          "total_r": -0.53,
+          "profit_factor": 0.94
+        }
+      },
+      "DTS_RECLAIM_MA20": {
+        "is": {
+          "trades": 17,
+          "wins": 9,
+          "losses": 8,
+          "win_rate_pct": 52.9,
+          "avg_r": 0.094,
+          "total_r": 1.59,
+          "profit_factor": 1.28
+        },
+        "oos": {
+          "trades": 14,
+          "wins": 9,
+          "losses": 5,
+          "win_rate_pct": 64.3,
+          "avg_r": 0.6,
+          "total_r": 8.4,
+          "profit_factor": 3.87
+        },
+        "combined": {
+          "trades": 31,
+          "wins": 18,
+          "losses": 13,
+          "win_rate_pct": 58.1,
+          "avg_r": 0.322,
+          "total_r": 9.99,
+          "profit_factor": 2.15
+        }
+      }
+    },
+    "tm_ab_main_v2_oos": {
+      "tm_evaluated": 161,
+      "control": {
+        "trades": 161,
+        "wins": 60,
+        "losses": 101,
+        "win_rate_pct": 37.3,
+        "avg_r": -0.2,
+        "total_r": -32.23,
+        "profit_factor": 0.67
+      },
+      "soft_tm_gate": {
+        "trades": 92,
+        "wins": 40,
+        "losses": 52,
+        "win_rate_pct": 43.5,
+        "avg_r": -0.073,
+        "total_r": -6.73,
+        "profit_factor": 0.87
+      },
+      "strict_tm_gate": {
+        "trades": 81,
+        "wins": 35,
+        "losses": 46,
+        "win_rate_pct": 43.2,
+        "avg_r": -0.099,
+        "total_r": -8.05,
+        "profit_factor": 0.82
+      }
+    }
+  },
+  "combined_tm_ab_oos": {
+    "control": {
+      "trades": 325,
+      "wins": 126,
+      "losses": 196,
+      "win_rate_pct": 38.8,
+      "avg_r": -0.165,
+      "total_r": -53.53,
+      "profit_factor": 0.71
+    },
+    "soft_tm_gate": {
+      "trades": 176,
+      "wins": 68,
+      "losses": 107,
+      "win_rate_pct": 38.6,
+      "avg_r": -0.142,
+      "total_r": -25.08,
+      "profit_factor": 0.77
+    },
+    "strict_tm_gate": {
+      "trades": 166,
+      "wins": 66,
+      "losses": 100,
+      "win_rate_pct": 39.8,
+      "avg_r": -0.158,
+      "total_r": -26.15,
+      "profit_factor": 0.74
+    }
+  },
+  "promoted_setups": [
+    "DTS_BREAKOUT_20D",
+    "DTS_RECLAIM_MA20"
+  ],
+  "tm_gate_winner": "SOFT",
+  "adoption_decisions": [
+    "ADOPT Soft Time Machine Gate: OOS -0.165R (PF 0.71) -> -0.142R (PF 0.77), 176/325 trades kept",
+    "KEEP DTS_ORB_15M_ORMID in separate DTS book only (did not meet OOS >= +0.05R & PF >= 1.10, n>=5)",
+    "KEEP DTS_ORB_15M_ORLOW in separate DTS book only (did not meet OOS >= +0.05R & PF >= 1.10, n>=5)",
+    "PROMOTE DTS_BREAKOUT_20D candidate: NSE +0.147R PF 1.32 n=20",
+    "KEEP DTS_BULL_FLAG in separate DTS book only (did not meet OOS >= +0.05R & PF >= 1.10, n>=5)",
+    "PROMOTE DTS_RECLAIM_MA20 candidate: US +0.600R PF 3.87 n=14",
+    "KEEP DTS_OVERSOLD_BOUNCE in separate DTS book only (did not meet OOS >= +0.05R & PF >= 1.10, n>=5)"
+  ]
+}

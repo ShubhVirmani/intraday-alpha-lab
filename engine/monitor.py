@@ -19,6 +19,7 @@ from engine.market_data import (
     is_market_holiday_or_weekend,
     market_now,
 )
+from engine.news_filter import analyze_headlines
 from engine.risk_manager import calculate_leg_pnl_and_charges, calculate_position_size
 from engine.scanner import _render_picks_markdown, load_json, save_json, scan_market
 from engine.smc_technicals import detect_best_setup
@@ -413,6 +414,10 @@ def monitor_market(market: str, client: Optional[YahooClient] = None) -> Dict[st
                     break
                 if sector_counts.get(s["sector"], 0) >= max_per_sector:
                     continue
+                headlines = client.fetch_news(s["symbol"], count=4)
+                news_eval = analyze_headlines(headlines)
+                if news_eval["hazard_level"] == "BLOCK":
+                    continue
                 sizing = calculate_position_size(
                     equity_inr=equity_inr,
                     peak_equity_inr=peak_inr,
@@ -443,7 +448,10 @@ def monitor_market(market: str, client: Optional[YahooClient] = None) -> Dict[st
                 new_pick["fill_start_time"] = now_hhmm
                 new_pick["added_by_monitor"] = True
                 new_pick["catalyst_notes"] = f"Added during mid-session monitor at {now_hhmm}"
-                new_pick["catalyst_headlines"] = client.fetch_news(s["symbol"], count=3)
+                new_pick["catalyst_headlines"] = headlines
+                new_pick["news_tags"] = news_eval["tags"]
+                new_pick["news_hazard"] = news_eval["hazard_level"]
+                new_pick["news_reasons"] = news_eval["hazard_reasons"]
                 picks_payload["picks"].append(new_pick)
                 live_picks.append({
                     "pick_id": pick_id,
