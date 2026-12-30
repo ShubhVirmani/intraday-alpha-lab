@@ -38,6 +38,12 @@
     FNO_ORB_EXPANSION: "Opening breakout (options)",
     FNO_SWEEP_DISPLACEMENT: "Liquidity sweep (options)",
     FNO_VWAP_MOMENTUM: "VWAP momentum (options)",
+    RS_LEADER_BREAKOUT: "RS leader breakout",
+    INSIDE_BAR_EXPANSION: "Inside bar coil",
+    GAP_AND_GO_RETEST: "Gap and go retest",
+    FAILED_BREAKOUT_TRAP: "Failed breakout trap",
+    FNO_FAILED_BREAKOUT_TRAP: "Failed breakout trap (options)",
+    FNO_INSIDE_BAR_EXPANSION: "Inside bar coil (options)",
   };
 
   const STATUS_LABELS = {
@@ -532,32 +538,61 @@
     const isFno = state.tab === "FNO";
     const lessons = isFno ? fnoLessons : eqLessons;
     const led = isFno ? fnoLedger : eqLedger;
-    document.getElementById("brain-meta").textContent = (isFno ? "F&O " : "Stocks ") + "Playbook v" + (lessons.version || "1.0.0");
+    const lab = data.strategy_lab || {};
+    const labSection = isFno
+      ? ((lab.fno && lab.fno.strategies) || {})
+      : (state.tab === "NSE" ? ((lab.nse && lab.nse.strategies) || {}) : ((lab.us && lab.us.strategies) || {}));
+    const statuses = lessons.strategy_statuses || {};
+    const rMults = lessons.setup_risk_multipliers || {};
+    const defLabel = lessons.defensive_mode ? " (defensive mode)" : "";
+    document.getElementById("brain-meta").textContent =
+      (isFno ? "F&O " : "Stocks ") + "Playbook v" + (lessons.version || "2.0.0") + defLabel;
+
     const weights = lessons.setup_weights || {};
     const stats = led.setup_stats || {};
-    const keys = Object.keys(Object.assign({}, weights, stats));
+    const keys = Object.keys(Object.assign({}, weights, stats, statuses));
 
     document.getElementById("strategy-tbody").innerHTML = keys
       .map((k) => {
         const st = stats[k] || { trades: 0, win_rate_pct: 0, net_pnl_inr: 0 };
-        const w = weights[k] != null ? Number(weights[k]).toFixed(2) : "1.00";
+        const w = weights[k] != null ? Number(weights[k]) : 1.0;
+        const rm = rMults[k] != null ? Number(rMults[k]) : 1.0;
+        const rawStatus = statuses[k] || (w <= 0.05 ? "QUARANTINED" : (w >= 1.3 ? "DOUBLED_DOWN" : "ACTIVE"));
+        const badgeText = rawStatus === "DOUBLED_DOWN" ? "Doubled down" : (rawStatus === "QUARANTINED" ? "Quarantined" : "Active");
+        const badgeCls = rawStatus === "DOUBLED_DOWN" ? "badge-win" : (rawStatus === "QUARANTINED" ? "badge-loss" : "");
+        const labOos = labSection[k] && labSection[k].oos ? Number(labSection[k].oos.avg_r).toFixed(2) + "R" : "N/A";
         const cls = st.net_pnl_inr > 0 ? "pos" : (st.net_pnl_inr < 0 ? "neg" : "");
         return (
           "<tr>" +
           "<td>" + esc(STRATEGY_LABELS[k] || k) + "</td>" +
-          '<td class="num">' + esc(st.trades) + "</td>" +
-          '<td class="num">' + Number(st.win_rate_pct || 0).toFixed(1) + "%</td>" +
+          '<td><span class="badge ' + badgeCls + '">' + badgeText + "</span></td>" +
+          '<td class="num">' + esc(labOos) + "</td>" +
           '<td class="num ' + cls + '">' + esc(inr(st.net_pnl_inr, true)) + "</td>" +
-          '<td class="num">' + w + "</td>" +
+          '<td class="num">' + w.toFixed(2) + "</td>" +
+          '<td class="num">' + rm.toFixed(2) + "x</td>" +
           "</tr>"
         );
       })
       .join("");
 
-    const cl = (lessons.changelog || []).slice().reverse();
-    document.getElementById("changelog-list").innerHTML = cl.length
-      ? cl.map((c) => "<li>" + esc(c.date) + ": " + esc(c.detail) + "</li>").join("")
-      : "<li>No automatic rule changes yet. Rules adjust after " + esc(lessons.min_samples_for_rule_change || 5) + " filled trades per strategy.</li>";
+    const banned = lessons.banned_setup_regimes || [];
+    const accLog = (data.accountability_log || []).slice().reverse().slice(0, 6);
+    const items = [];
+    if (banned.length) {
+      items.push("<li><strong>Regime bans:</strong> " + esc(banned.map((b) => (STRATEGY_LABELS[b[0]] || b[0]) + " in " + b[1]).join(", ")) + "</li>");
+    }
+    if (accLog.length) {
+      accLog.forEach((e) => {
+        const detail = (e.actions || []).slice(0, 3).join("; ");
+        items.push("<li><strong>" + esc(e.date) + " (" + esc(e.book) + "):</strong> " + esc(e.summary) + (detail ? " | " + esc(detail) : "") + "</li>");
+      });
+    } else {
+      const cl = (lessons.changelog || []).slice().reverse();
+      cl.forEach((c) => items.push("<li>" + esc(c.date) + ": " + esc(c.detail) + "</li>"));
+    }
+    document.getElementById("changelog-list").innerHTML = items.length
+      ? items.join("")
+      : "<li>No automatic rule changes yet.</li>";
   }
 
   function renderAll() {

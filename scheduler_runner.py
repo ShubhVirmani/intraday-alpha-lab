@@ -26,6 +26,7 @@ from engine.fno_engine import audit_fno, monitor_fno, scan_fno
 from engine.market_data import YahooClient, market_now, parse_hhmm
 from engine.monitor import monitor_market
 from engine.scanner import load_json, refresh_fundamentals_for_market, scan_market
+from engine.strategy_lab import run_walk_forward_evolution
 
 LOG_DIR = ROOT / "logs"
 LOG_FILE = LOG_DIR / "scheduler.log"
@@ -244,6 +245,22 @@ def run_weekly_fundamentals() -> None:
             f"weekly_fundamentals ({m}) OK: updated={stats['updated']} "
             f"failed={stats['failed']} total={stats['total']}"
         )
+    rep = run_walk_forward_evolution(apply_updates=True)
+    log(
+        f"weekly_evolution OK: equity_actions={len(rep.get('actions', []))} "
+        f"nse_days={rep['nse'].get('days_total',0)} us_days={rep['us'].get('days_total',0)} "
+        f"fno_days={rep['fno'].get('days_total',0)}"
+    )
+    build_dashboard()
+
+
+def run_evolve() -> None:
+    rep = run_walk_forward_evolution(apply_updates=True)
+    log(
+        f"evolve OK: actions={len(rep.get('actions', []))} "
+        f"nse_days={rep['nse'].get('days_total',0)} us_days={rep['us'].get('days_total',0)} "
+        f"fno_days={rep['fno'].get('days_total',0)}"
+    )
     build_dashboard()
 
 
@@ -260,6 +277,7 @@ def main() -> int:
             "us_monitor",
             "us_audit",
             "weekly_fundamentals",
+            "evolve",
             "catchup",
         ],
     )
@@ -283,6 +301,8 @@ def main() -> int:
             run_pending_audits(["US"])
         elif args.job == "weekly_fundamentals":
             run_weekly_fundamentals()
+        elif args.job == "evolve":
+            run_evolve()
         elif args.job == "catchup":
             run_pending_audits(["NSE", "US"])
         log(f"=== DONE job={args.job} ===")

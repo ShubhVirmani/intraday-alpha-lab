@@ -1,11 +1,33 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "setup_weights": {
-    "FNO_ORB_EXPANSION": 1.0,
+    "FNO_ORB_EXPANSION": 0.8,
     "FNO_SWEEP_DISPLACEMENT": 1.0,
-    "FNO_VWAP_MOMENTUM": 1.0
+    "FNO_VWAP_MOMENTUM": 0.8,
+    "FNO_FAILED_BREAKOUT_TRAP": 0.0,
+    "FNO_INSIDE_BAR_EXPANSION": 1.0
   },
   "min_samples_for_rule_change": 5,
-  "last_updated": null,
-  "changelog": []
+  "last_updated": "2026-12-30T18:29:53",
+  "changelog": [
+    {
+      "date": "2026-12-30",
+      "rule": "walk_forward_evolution",
+      "detail": "v2.0.0 60d F&O lab calibrated: 0 doubled down, 1 quarantined"
+    }
+  ],
+  "setup_risk_multipliers": {
+    "FNO_FAILED_BREAKOUT_TRAP": 0.5,
+    "FNO_INSIDE_BAR_EXPANSION": 1.0,
+    "FNO_ORB_EXPANSION": 0.8,
+    "FNO_SWEEP_DISPLACEMENT": 1.0,
+    "FNO_VWAP_MOMENTUM": 0.8
+  },
+  "strategy_statuses": {
+    "FNO_FAILED_BREAKOUT_TRAP": "QUARANTINED",
+    "FNO_INSIDE_BAR_EXPANSION": "ACTIVE",
+    "FNO_ORB_EXPANSION": "ACTIVE",
+    "FNO_SWEEP_DISPLACEMENT": "ACTIVE",
+    "FNO_VWAP_MOMENTUM": "ACTIVE"
+  }
 }

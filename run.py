@@ -25,6 +25,7 @@ from engine.dashboard_builder import build_dashboard
 from engine.fno_engine import audit_fno, scan_fno
 from engine.market_data import YahooClient
 from engine.scanner import load_json, refresh_fundamentals_for_market, save_json, scan_market
+from engine.strategy_lab import run_walk_forward_evolution
 
 
 def _markets_arg(val: str) -> List[str]:
@@ -282,6 +283,24 @@ def cmd_build_dashboard(_args: argparse.Namespace) -> None:
     print(f"Dashboard rebuilt: {path}")
 
 
+def cmd_evolve(_args: argparse.Namespace) -> None:
+    print("Running 60-day walk-forward strategy evolution (NSE + US + Indian F&O)...")
+    rep = run_walk_forward_evolution(apply_updates=True)
+    for label, sec in (("NSE", rep["nse"]), ("US", rep["us"]), ("FNO", rep["fno"])):
+        print(f"\n=== {label} ({sec.get('date_range', 'N/A')} | {sec.get('is_days', 0)} IS / {sec.get('oos_days', 0)} OOS days) ===")
+        for st, d in sorted((sec.get("strategies") or {}).items(), key=lambda kv: kv[1]["oos"]["avg_r"], reverse=True):
+            print(
+                f"  {st:25s} IS:{d['is']['trades']:3d}({d['is']['avg_r']:+.2f}R) "
+                f"OOS:{d['oos']['trades']:3d}({d['oos']['avg_r']:+.2f}R, PF {d['oos']['profit_factor']:.2f}) "
+                f"Comb:{d['combined']['avg_r']:+.2f}R"
+            )
+    print("\n=== Autonomous Decisions Applied ===")
+    for a in rep.get("actions", []):
+        print(" -", a)
+    if not rep.get("actions"):
+        print(" - No strategy threshold crossed.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Intraday Alpha Lab CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -308,6 +327,9 @@ def main() -> None:
 
     p_dash = sub.add_parser("build-dashboard")
     p_dash.set_defaults(func=cmd_build_dashboard)
+
+    p_ev = sub.add_parser("evolve")
+    p_ev.set_defaults(func=cmd_evolve)
 
     args = parser.parse_args()
     args.func(args)

@@ -49,13 +49,15 @@ def calculate_position_size(
     usdinr: float,
     rules: Dict[str, Any],
     remaining_notional_inr: float,
+    risk_multiplier: float = 1.0,
 ) -> Dict[str, Any]:
     """Calculate exact position quantity, INR risk, notional value, and leverage used."""
     m_rules = rules["markets"][market]
     risk_pct, new_throttled = compute_active_risk_pct(
         equity_inr, peak_equity_inr, drawdown_throttled, market, direction, regime, rules
     )
-    risk_budget_inr = equity_inr * (risk_pct / 100.0)
+    clamped_mult = max(0.5, min(1.35, float(risk_multiplier)))
+    risk_budget_inr = equity_inr * (risk_pct / 100.0) * clamped_mult
     fx = usdinr if market == "US" else 1.0
     risk_per_share_local = abs(entry - sl)
     if risk_per_share_local <= 0 or entry <= 0 or fx <= 0:

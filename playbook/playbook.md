@@ -50,3 +50,16 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 
 ## 7. Lessons & Rule Evolution Log
 *(Automatically updated after live post-market audits when statistical thresholds are met.)*
+
+### 2026-12-30 — Autonomous 60d Walk-Forward Evolution (`v2.x`)
+- QUARANTINED FVG_MITIGATION: IS -0.20R & OOS -0.38R (n=137)
+- QUARANTINED INSIDE_BAR_EXPANSION: IS -0.31R & OOS -0.47R (n=31)
+- BANNED GAP_AND_GO_RETEST in ROTATIONAL (NSE lab avg -0.85R, n=9)
+- BANNED GAP_AND_GO_RETEST in STRONG_BULL (NSE lab avg -0.42R, n=26)
+- BANNED INSIDE_BAR_EXPANSION in STRONG_BULL (US lab avg -0.46R, n=9)
+- BANNED LIQUIDITY_SWEEP_REVERSAL in STRONG_BEAR (US lab avg -0.40R, n=27)
+- BANNED SMC_OB_RETEST in ROTATIONAL (US lab avg -0.39R, n=20)
+- BANNED ORB_BREAKOUT in ROTATIONAL (US lab avg -0.37R, n=64)
+- BANNED VWAP_TREND_PULLBACK in HIGH_VOL_CHOP (US lab avg -0.37R, n=57)
+- BANNED FVG_MITIGATION in HIGH_VOL_CHOP (US lab avg -0.69R, n=36)
+- F&O QUARANTINED FNO_FAILED_BREAKOUT_TRAP: IS -1.09R & OOS -1.08R (n=6)

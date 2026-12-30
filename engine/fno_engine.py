@@ -144,18 +144,19 @@ def _bar_option_ohlc(bar: Dict[str, Any], strike: float, r: float, sigma: float,
     return {"open": o, "high": max(o, h, c), "low": min(o, l, c), "close": c}
 
 
-def _detect_fno_signal(
+def _detect_all_fno_signals(
     daily_bars: List[Dict[str, Any]],
     intra_bars: List[Dict[str, Any]],
     target_date: str,
     setup_weights: Dict[str, float],
-) -> Optional[Dict[str, Any]]:
-    """Detect high-momentum expansion setups suitable for intraday option buying (CE/PE)."""
+    ignore_quarantine: bool = False,
+) -> List[Dict[str, Any]]:
+    """Detect all 5 high-momentum option-buying signals (skipping dead low-ATR chop)."""
     prev_daily = [b for b in daily_bars if b["date"] < target_date]
     sess = [b for b in intra_bars if b["date"] == target_date]
     prev_intra = [b for b in intra_bars if b["date"] < target_date]
     if len(prev_daily) < 5 or not sess:
-        return None
+        return []
 
     last_bar = sess[-1]
     spot = last_bar["close"]
@@ -168,7 +169,10 @@ def _detect_fno_signal(
     recent_5m = (prev_intra[-30:] + sess)[-35:]
     atr_5m = atr(recent_5m, 14)
     if atr_5m <= 0:
-        return None
+        return []
+    # Theta protection: skip dead flat tape (< 0.10% 5m ATR)
+    if (atr_5m / spot) < 0.0010 and not ignore_quarantine:
+        return []
 
     vwap = session_vwap_series(sess)[-1]
     closes = [b["close"] for b in recent_5m]
@@ -182,6 +186,9 @@ def _detect_fno_signal(
     cands: List[Dict[str, Any]] = []
 
     def _add(setup_type: str, opt_type: str, trigger_spot: float, base_score: float, reason: str) -> None:
+        w = float(setup_weights.get(setup_type, 1.0))
+        if not ignore_quarantine and w <= 0.05:
+            return
         score = base_score
         reasons = [reason]
         if (opt_type == "CE" and htf_bias == "BULL") or (opt_type == "PE" and htf_bias == "BEAR"):
@@ -189,7 +196,6 @@ def _detect_fno_signal(
             reasons.append(f"HTF {htf_bias} aligned")
         elif htf_bias != "NEUTRAL":
             score -= 8
-        w = float(setup_weights.get(setup_type, 1.0))
         cands.append({
             "setup_type": setup_type,
             "option_type": opt_type,
@@ -201,28 +207,55 @@ def _detect_fno_signal(
             "reasons": reasons,
         })
 
-    # 1. FNO_ORB_EXPANSION (strong break of 10-min ORH/ORL aligned with VWAP)
+    # 1. FNO_ORB_EXPANSION
     if spot >= orh * 0.999 and spot >= vwap and rsi_v >= 52:
-        _add("FNO_ORB_EXPANSION", "CE", max(orh, spot), 62.0, f"Bullish ORB breakout above {orh:.1f} (VWAP {vwap:.1f})")
+        _add("FNO_ORB_EXPANSION", "CE", max(orh, spot), 62.0, f"Bullish ORB breakout above {orh:.1f}")
     if spot <= orl * 1.001 and spot <= vwap and rsi_v <= 48:
-        _add("FNO_ORB_EXPANSION", "PE", min(orl, spot), 62.0, f"Bearish ORB breakdown below {orl:.1f} (VWAP {vwap:.1f})")
+        _add("FNO_ORB_EXPANSION", "PE", min(orl, spot), 62.0, f"Bearish ORB breakdown below {orl:.1f}")
 
-    # 2. FNO_SWEEP_DISPLACEMENT (liquidity sweep of PDL/PDH/ORL/ORH and reclaim)
+    # 2. FNO_SWEEP_DISPLACEMENT
     if low_sess < pdl and spot > pdl and last_bar["close"] > last_bar["open"]:
         _add("FNO_SWEEP_DISPLACEMENT", "CE", spot, 64.0, f"Bullish sweep of PDL {pdl:.1f} with reclaim")
     if high_sess > pdh and spot < pdh and last_bar["close"] < last_bar["open"]:
         _add("FNO_SWEEP_DISPLACEMENT", "PE", spot, 64.0, f"Bearish sweep of PDH {pdh:.1f} with rejection")
 
-    # 3. FNO_VWAP_MOMENTUM (clean trend away from VWAP + EMA20)
+    # 3. FNO_VWAP_MOMENTUM
     if spot > vwap and spot > e20 and 50 <= rsi_v <= 72:
         _add("FNO_VWAP_MOMENTUM", "CE", spot, 56.0, f"Bullish VWAP/EMA20 momentum (RSI {rsi_v:.1f})")
     if spot < vwap and spot < e20 and 28 <= rsi_v <= 50:
         _add("FNO_VWAP_MOMENTUM", "PE", spot, 56.0, f"Bearish VWAP/EMA20 momentum (RSI {rsi_v:.1f})")
 
-    if not cands:
-        return None
+    # 4. FNO_FAILED_BREAKOUT_TRAP
+    br = last_bar["high"] - last_bar["low"]
+    if br > 0:
+        uwick = last_bar["high"] - max(last_bar["open"], last_bar["close"])
+        lwick = min(last_bar["open"], last_bar["close"]) - last_bar["low"]
+        if last_bar["high"] > pdh and last_bar["close"] < pdh and uwick >= 0.35 * br:
+            _add("FNO_FAILED_BREAKOUT_TRAP", "PE", spot, 63.0, f"Failed breakout above PDH {pdh:.1f}")
+        if last_bar["low"] < pdl and last_bar["close"] > pdl and lwick >= 0.35 * br:
+            _add("FNO_FAILED_BREAKOUT_TRAP", "CE", spot, 63.0, f"Failed breakdown below PDL {pdl:.1f}")
+
+    # 5. FNO_INSIDE_BAR_EXPANSION
+    if len(recent_5m) >= 3:
+        ib, mb = recent_5m[-1], recent_5m[-2]
+        if ib["high"] <= mb["high"] and ib["low"] >= mb["low"] and (mb["high"] - mb["low"]) <= 1.8 * atr_5m:
+            if spot >= vwap:
+                _add("FNO_INSIDE_BAR_EXPANSION", "CE", mb["high"], 59.0, f"Inside-bar upside coil break above {mb['high']:.1f}")
+            else:
+                _add("FNO_INSIDE_BAR_EXPANSION", "PE", mb["low"], 59.0, f"Inside-bar downside coil break below {mb['low']:.1f}")
+
     cands.sort(key=lambda x: x["score"], reverse=True)
-    return cands[0]
+    return cands
+
+
+def _detect_fno_signal(
+    daily_bars: List[Dict[str, Any]],
+    intra_bars: List[Dict[str, Any]],
+    target_date: str,
+    setup_weights: Dict[str, float],
+) -> Optional[Dict[str, Any]]:
+    cands = _detect_all_fno_signals(daily_bars, intra_bars, target_date, setup_weights, ignore_quarantine=False)
+    return cands[0] if cands else None
 
 
 def _render_fno_picks_md(payload: Dict[str, Any]) -> str:
@@ -356,16 +389,19 @@ def scan_fno(
         if entry_prem < 15.0 or one_lot_prem > max_single_prem:
             continue
 
-        # Size lots so SL targets ~₹1,000 risk while staying within premium budget
+        # Size lots so SL targets ~₹1,000 * setup risk_multiplier while staying within premium budget
+        r_mult_cfg = float((lessons_fno.get("setup_risk_multipliers") or {}).get(sig["setup_type"], 1.0))
+        r_mult_cfg = max(0.5, min(1.35, r_mult_cfg))
+        eff_target_risk = target_risk * r_mult_cfg
         lots = 1
         qty_units = lots * lot_size
-        raw_sl_pts = target_risk / qty_units
+        raw_sl_pts = eff_target_risk / qty_units
         # Keep stop realistic (14% to 35% of option premium)
         sl_pts = max(entry_prem * 0.14, min(entry_prem * 0.35, raw_sl_pts))
-        if (entry_prem * 0.35 * qty_units) < target_risk * 0.60 and (one_lot_prem * 2) <= max_single_prem:
+        if (entry_prem * 0.35 * qty_units) < eff_target_risk * 0.60 and (one_lot_prem * 2) <= max_single_prem:
             lots = 2
             qty_units = lots * lot_size
-            sl_pts = max(entry_prem * 0.14, min(entry_prem * 0.35, target_risk / qty_units))
+            sl_pts = max(entry_prem * 0.14, min(entry_prem * 0.35, eff_target_risk / qty_units))
 
         sl_prem = round(max(0.5, entry_prem - sl_pts), 2)
         actual_sl_pts = entry_prem - sl_prem
@@ -410,6 +446,8 @@ def scan_fno(
     # Prefer indices first when scores are close, respect max_picks & premium cap
     raw_picks.sort(key=lambda x: (x["score"] + (4.0 if x["is_index"] else 0.0)), reverse=True)
     max_picks = int(fno_rules.get("max_picks_per_day", 3))
+    if lessons_fno.get("defensive_mode"):
+        max_picks = min(max_picks, int(lessons_fno.get("max_picks_override", 2)))
     selected: List[Dict[str, Any]] = []
     for p in raw_picks:
         if len(selected) >= max_picks:
@@ -872,6 +910,8 @@ def audit_fno(
         eq_after = float(ledger["current_equity_inr"])
         _save_json(ROOT / "data" / "ledger_fno.json", ledger)
         _write_fno_csv(ledger)
+        from engine.strategist import evaluate_and_evolve
+        evaluate_and_evolve("FNO")
 
     audit_payload = {
         "market": "FNO",

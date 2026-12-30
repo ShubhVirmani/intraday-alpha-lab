@@ -17,6 +17,7 @@ on:
           - us_monitor
           - us_audit
           - weekly_fundamentals
+          - evolve
 
 permissions:
   contents: write

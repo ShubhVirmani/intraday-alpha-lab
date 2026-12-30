@@ -265,6 +265,10 @@ def scan_market(
     raw_setups: List[Dict[str, Any]] = []
     rejected_fund: List[Dict[str, Any]] = []
     min_confluence = float(lessons["adaptive_params"].get("min_confluence_score", 55))
+    if lessons.get("defensive_mode"):
+        min_confluence += 8.0
+    banned_pairs = lessons.get("banned_setup_regimes", [])
+    risk_mults = lessons.get("setup_risk_multipliers", {})
 
     for item in universe["tickers"]:
         sym = item["symbol"]
@@ -296,11 +300,13 @@ def scan_market(
             min_rr=float(rules["min_risk_reward"]),
             breadth_regime=breadth["regime"],
             sector_status=sec_status,
+            index_chg_pct=float(breadth.get("primary_index_change_pct", 0.0)),
+            banned_setup_regimes=banned_pairs,
         )
         if not setup:
             continue
 
-        # Blend a modest fundamental bonus into ranking score
+        # Blend a modest fundamental bonus into ranking score; strict A+ threshold (no -5 leniency)
         setup["fundamental_score"] = f_score
         setup["fundamental_reasons"] = f_reasons
         setup["fundamental_source"] = f_source
@@ -308,7 +314,7 @@ def scan_market(
         setup["sector"] = sec
         setup["sector_status"] = sec_status
         setup["rank_score"] = round(setup["confluence_score"] + (f_score - 50.0) * 0.25, 2)
-        if setup["confluence_score"] >= min_confluence - 5:
+        if setup["confluence_score"] >= min_confluence:
             raw_setups.append(setup)
 
     raw_setups.sort(key=lambda x: x["rank_score"], reverse=True)
@@ -321,6 +327,8 @@ def scan_market(
     dd_throttled = bool(m_stats.get("drawdown_throttled", False))
     remaining_notional = equity_inr * float(m_rules["max_total_notional_multiplier"])
     max_picks = int(rules.get("picks_per_market", 5))
+    if lessons.get("defensive_mode"):
+        max_picks = min(max_picks, int(lessons.get("max_picks_override", 3)))
     max_per_sector = int(rules.get("max_same_sector_picks", 2))
     max_same_dir = int(rules.get("max_same_direction_nse", max_picks)) if market == "NSE" else max_picks
 
@@ -347,6 +355,7 @@ def scan_market(
             usdinr=usdinr,
             rules=rules,
             remaining_notional_inr=remaining_notional,
+            risk_multiplier=float(risk_mults.get(s["setup_type"], 1.0)),
         )
         if sizing["qty"] <= 0:
             continue

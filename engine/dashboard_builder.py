@@ -94,6 +94,8 @@ def build_dashboard(smoke_summary: Optional[Dict[str, Any]] = None) -> Path:
             "live_status": _load_json(ROOT / "data" / "live_status_FNO.json"),
         },
         "recent_audits": _latest_audits(6),
+        "strategy_lab": _load_json(ROOT / "data" / "strategy_lab_report.json"),
+        "accountability_log": _load_json(ROOT / "data" / "accountability_log.json") or [],
         "smoke_test": smoke_summary,
     }
 

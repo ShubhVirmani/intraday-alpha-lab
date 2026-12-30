@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T18:29:53",
+  "nse": {
+    "market": "NSE",
+    "days_total": 60,
+    "is_days": 39,
+    "oos_days": 21,
+    "date_range": "2026-10-01 to 2026-12-30",
+    "strategies": {
+      "FVG_MITIGATION": {
+        "is": {
+          "trades": 37,
+          "wins": 14,
+          "losses": 22,
+          "win_rate_pct": 37.8,
+          "avg_r": -0.012,
+          "total_r": -0.46,
+          "profit_factor": 0.97
+        },
+        "oos": {
+          "trades": 14,
+          "wins": 7,
+          "losses": 7,
+          "win_rate_pct": 50.0,
+          "avg_r": -0.252,
+          "total_r": -3.52,
+          "profit_factor": 0.57
+        },
+        "combined": {
+          "trades": 51,
+          "wins": 21,
+          "losses": 29,
+          "win_rate_pct": 41.2,
+          "avg_r": -0.078,
+          "total_r": -3.98,
+          "profit_factor": 0.84
+        }
+      },
+      "GAP_AND_GO_RETEST": {
+        "is": {
+          "trades": 42,
+          "wins": 10,
+          "losses": 31,
+          "win_rate_pct": 23.8,
+          "avg_r": -0.515,
+          "total_r": -21.63,
+          "profit_factor": 0.26
+        },
+        "oos": {
+          "trades": 7,
+          "wins": 5,
+          "losses": 2,
+          "win_rate_pct": 71.4,
+          "avg_r": 0.522,
+          "total_r": 3.66,
+          "profit_factor": 3.03
+        },
+        "combined": {
+          "trades": 49,
+          "wins": 15,
+          "losses": 33,
+          "win_rate_pct": 30.6,
+          "avg_r": -0.367,
+          "total_r": -17.98,
+          "profit_factor": 0.42
+        }
+      },
+      "INSIDE_BAR_EXPANSION": {
+        "is": {
+          "trades": 10,
+          "wins": 4,
+          "losses": 6,
+          "win_rate_pct": 40.0,
+          "avg_r": -0.347,
+          "total_r": -3.47,
+          "profit_factor": 0.53
+        },
+        "oos": {
+          "trades": 1,
+          "wins": 0,
+          "losses": 1,
+          "win_rate_pct": 0.0,
+          "avg_r": -1.236,
+          "total_r": -1.24,
+          "profit_factor": 0.0
+        },
+        "combined": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "win_rate_pct": 36.4,
+          "avg_r": -0.428,
+          "total_r": -4.71,
+          "profit_factor": 0.46
+        }
+      },
+      "LIQUIDITY_SWEEP_REVERSAL": {
+        "is": {
+          "trades": 77,
+          "wins": 37,
+          "losses": 40,
+          "win_rate_pct": 48.1,
+          "avg_r": 0.052,
+          "total_r": 3.97,
+          "profit_factor": 1.1
+        },
+        "oos": {
+          "trades": 39,
+          "wins": 22,
+          "losses": 17,
+          "win_rate_pct": 56.4,
+          "avg_r": 0.062,
+          "total_r": 2.4,
+          "profit_factor": 1.16
+        },
+        "combined": {
+          "trades": 116,
+          "wins": 59,
+          "losses": 57,
+          "win_rate_pct": 50.9,
+          "avg_r": 0.055,
+          "total_r": 6.37,
+          "profit_factor": 1.12
+        }
+      },
+      "ORB_BREAKOUT": {
+        "is": {
+          "trades": 65,
+          "wins": 27,
+          "losses": 38,
+          "win_rate_pct": 41.5,
+          "avg_r": -0.038,
+          "total_r": -2.48,
+          "profit_factor": 0.94
+        },
+        "oos": {
+          "trades": 24,
+          "wins": 7,
+          "losses": 17,
+          "win_rate_pct": 29.2,
+          "avg_r": -0.251,
+          "total_r": -6.02,
+          "profit_factor": 0.59
+        },
+        "combined": {
+          "trades": 89,
+          "wins": 34,
+          "losses": 55,
+          "win_rate_pct": 38.2,
+          "avg_r": -0.095,
+          "total_r": -8.5,
+          "profit_factor": 0.85
+        }
+      },
+      "RS_LEADER_BREAKOUT": {
+        "is": {
+          "trades": 11,
+          "wins": 3,
+          "losses": 8,
+          "win_rate_pct": 27.3,
+          "avg_r": -0.433,
+          "total_r": -4.76,
+          "profit_factor": 0.51
+        },
+        "oos": {
+          "trades": 1,
+          "wins": 1,
+          "losses": 0,
+          "win_rate_pct": 100.0,
+          "avg_r": 2.24,
+          "total_r": 2.24,
+          "profit_factor": 9.99
+        },
+        "combined": {
+          "trades": 12,
+          "wins": 4,
+          "losses": 8,
+          "win_rate_pct": 33.3,
+          "avg_r": -0.21,
+          "total_r": -2.52,
+          "profit_factor": 0.74
+        }
+      },
+      "SMC_OB_RETEST": {
+        "is": {
+          "trades": 22,
+          "wins": 9,
+          "losses": 13,
+          "win_rate_pct": 40.9,
+          "avg_r": 0.056,
+          "total_r": 1.22,
+          "profit_factor": 1.12
+        },
+        "oos": {
+          "trades": 21,
+          "wins": 6,
+          "losses": 15,
+          "win_rate_pct": 28.6,
+          "avg_r": -0.29,
+          "total_r": -6.09,
+          "profit_factor": 0.44
+        },
+        "combined": {
+          "trades": 43,
+          "wins": 15,
+          "losses": 28,
+          "win_rate_pct": 34.9,
+          "avg_r": -0.113,
+          "total_r": -4.87,
+          "profit_factor": 0.77
+        }
+      },
+      "VWAP_TREND_PULLBACK": {
+        "is": {
+          "trades": 300,
+          "wins": 126,
+          "losses": 169,
+          "win_rate_pct": 42.0,
+          "avg_r": -0.133,
+          "total_r": -40.01,
+          "profit_factor": 0.75
+        },
+        "oos": {
+          "trades": 139,
+          "wins": 53,
+          "losses": 82,
+          "win_rate_pct": 38.1,
+          "avg_r": -0.162,
+          "total_r": -22.58,
+          "profit_factor": 0.71
+        },
+        "combined": {
+          "trades": 439,
+          "wins": 179,
+          "losses": 251,
+          "win_rate_pct": 40.8,
+          "avg_r": -0.143,
+          "total_r": -62.59,
+          "profit_factor": 0.74
+        }
+      }
+    },
+    "weak_setup_regimes": [
+      {
+        "setup": "GAP_AND_GO_RETEST",
+        "regime": "ROTATIONAL",
+        "trades": 9,
+        "avg_r": -0.854
+      },
+      {
+        "setup": "GAP_AND_GO_RETEST",
+        "regime": "STRONG_BULL",
+        "trades": 26,
+        "avg_r": -0.421
+      }
+    ]
+  },
+  "us": {
+    "market": "US",
+    "days_total": 60,
+    "is_days": 39,
+    "oos_days": 21,
+    "date_range": "2026-10-05 to 2026-12-29",
+    "strategies": {
+      "FAILED_BREAKOUT_TRAP": {
+        "is": {
+          "trades": 8,
+          "wins": 3,
+          "losses": 5,
+          "win_rate_pct": 37.5,
+          "avg_r": -0.127,
+          "total_r": -1.02,
+          "profit_factor": 0.81
+        },
+        "oos": {
+          "trades": 3,
+          "wins": 1,
+          "losses": 2,
+          "win_rate_pct": 33.3,
+          "avg_r": -0.415,
+          "total_r": -1.25,
+          "profit_factor": 0.43
+        },
+        "combined": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "win_rate_pct": 36.4,
+          "avg_r": -0.206,
+          "total_r": -2.26,
+          "profit_factor": 0.7
+        }
+      },
+      "FVG_MITIGATION": {
+        "is": {
+          "trades": 45,
+          "wins": 15,
+          "losses": 30,
+          "win_rate_pct": 33.3,
+          "avg_r": -0.353,
+          "total_r": -15.88,
+          "profit_factor": 0.44
+        },
+        "oos": {
+          "trades": 41,
+          "wins": 11,
+          "losses": 29,
+          "win_rate_pct": 26.8,
+          "avg_r": -0.426,
+          "total_r": -17.46,
+          "profit_factor": 0.43
+        },
+        "combined": {
+          "trades": 86,
+          "wins": 26,
+          "losses": 59,
+          "win_rate_pct": 30.2,
+          "avg_r": -0.388,
+          "total_r": -33.34,
+          "profit_factor": 0.43
+        }
+      },
+      "GAP_AND_GO_RETEST": {
+        "is": {
+          "trades": 60,
+          "wins": 29,
+          "losses": 31,
+          "win_rate_pct": 48.3,
+          "avg_r": 0.117,
+          "total_r": 7.04,
+          "profit_factor": 1.27
+        },
+        "oos": {
+          "trades": 37,
+          "wins": 14,
+          "losses": 23,
+          "win_rate_pct": 37.8,
+          "avg_r": -0.058,
+          "total_r": -2.15,
+          "profit_factor": 0.89
+        },
+        "combined": {
+          "trades": 97,
+          "wins": 43,
+          "losses": 54,
+          "win_rate_pct": 44.3,
+          "avg_r": 0.05,
+          "total_r": 4.89,
+          "profit_factor": 1.11
+        }
+      },
+      "INSIDE_BAR_EXPANSION": {
+        "is": {
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "win_rate_pct": 31.2,
+          "avg_r": -0.285,
+          "total_r": -4.56,
+          "profit_factor": 0.55
+        },
+        "oos": {
+          "trades": 4,
+          "wins": 1,
+          "losses": 3,
+          "win_rate_pct": 25.0,
+          "avg_r": -0.281,
+          "total_r": -1.12,
+          "profit_factor": 0.18
+        },
+        "combined": {
+          "trades": 20,
+          "wins": 6,
+          "losses": 14,
+          "win_rate_pct": 30.0,
+          "avg_r": -0.284,
+          "total_r": -5.68,
+          "profit_factor": 0.5
+        }
+      },
+      "LIQUIDITY_SWEEP_REVERSAL": {
+        "is": {
+          "trades": 111,
+          "wins": 43,
+          "losses": 68,
+          "win_rate_pct": 38.7,
+          "avg_r": -0.173,
+          "total_r": -19.21,
+          "profit_factor": 0.7
+        },
+        "oos": {
+          "trades": 62,
+          "wins": 23,
+          "losses": 39,
+          "win_rate_pct": 37.1,
+          "avg_r": -0.247,
+          "total_r": -15.29,
+          "profit_factor": 0.57
+        },
+        "combined": {
+          "trades": 173,
+          "wins": 66,
+          "losses": 107,
+          "win_rate_pct": 38.2,
+          "avg_r": -0.199,
+          "total_r": -34.5,
+          "profit_factor": 0.65
+        }
+      },
+      "ORB_BREAKOUT": {
+        "is": {
+          "trades": 143,
+          "wins": 53,
+          "losses": 88,
+          "win_rate_pct": 37.1,
+          "avg_r": -0.105,
+          "total_r": -15.01,
+          "profit_factor": 0.83
+        },
+        "oos": {
+          "trades": 90,
+          "wins": 29,
+          "losses": 61,
+          "win_rate_pct": 32.2,
+          "avg_r": -0.249,
+          "total_r": -22.37,
+          "profit_factor": 0.65
+        },
+        "combined": {
+          "trades": 233,
+          "wins": 82,
+          "losses": 149,
+          "win_rate_pct": 35.2,
+          "avg_r": -0.16,
+          "total_r": -37.38,
+          "profit_factor": 0.76
+        }
+      },
+      "RS_LEADER_BREAKOUT": {
+        "is": {
+          "trades": 73,
+          "wins": 27,
+          "losses": 46,
+          "win_rate_pct": 37.0,
+          "avg_r": -0.057,
+          "total_r": -4.14,
+          "profit_factor": 0.92
+        },
+        "oos": {
+          "trades": 41,
+          "wins": 14,
+          "losses": 27,
+          "win_rate_pct": 34.1,
+          "avg_r": -0.055,
+          "total_r": -2.24,
+          "profit_factor": 0.92
+        },
+        "combined": {
+          "trades": 114,
+          "wins": 41,
+          "losses": 73,
+          "win_rate_pct": 36.0,
+          "avg_r": -0.056,
+          "total_r": -6.38,
+          "profit_factor": 0.92
+        }
+      },
+      "SMC_OB_RETEST": {
+        "is": {
+          "trades": 29,
+          "wins": 12,
+          "losses": 17,
+          "win_rate_pct": 41.4,
+          "avg_r": -0.19,
+          "total_r": -5.51,
+          "profit_factor": 0.63
+        },
+        "oos": {
+          "trades": 11,
+          "wins": 4,
+          "losses": 7,
+          "win_rate_pct": 36.4,
+          "avg_r": -0.127,
+          "total_r": -1.4,
+          "profit_factor": 0.76
+        },
+        "combined": {
+          "trades": 40,
+          "wins": 16,
+          "losses": 24,
+          "win_rate_pct": 40.0,
+          "avg_r": -0.173,
+          "total_r": -6.91,
+          "profit_factor": 0.67
+        }
+      },
+      "VWAP_TREND_PULLBACK": {
+        "is": {
+          "trades": 119,
+          "wins": 59,
+          "losses": 58,
+          "win_rate_pct": 49.6,
+          "avg_r": 0.011,
+          "total_r": 1.34,
+          "profit_factor": 1.03
+        },
+        "oos": {
+          "trades": 57,
+          "wins": 19,
+          "losses": 38,
+          "win_rate_pct": 33.3,
+          "avg_r": -0.267,
+          "total_r": -15.25,
+          "profit_factor": 0.53
+        },
+        "combined": {
+          "trades": 176,
+          "wins": 78,
+          "losses": 96,
+          "win_rate_pct": 44.3,
+          "avg_r": -0.079,
+          "total_r": -13.9,
+          "profit_factor": 0.83
+        }
+      }
+    },
+    "weak_setup_regimes": [
+      {
+        "setup": "INSIDE_BAR_EXPANSION",
+        "regime": "STRONG_BULL",
+        "trades": 9,
+        "avg_r": -0.457
+      },
+      {
+        "setup": "LIQUIDITY_SWEEP_REVERSAL",
+        "regime": "STRONG_BEAR",
+        "trades": 27,
+        "avg_r": -0.403
+      },
+      {
+        "setup": "SMC_OB_RETEST",
+        "regime": "ROTATIONAL",
+        "trades": 20,
+        "avg_r": -0.387
+      },
+      {
+        "setup": "ORB_BREAKOUT",
+        "regime": "ROTATIONAL",
+        "trades": 64,
+        "avg_r": -0.37
+      },
+      {
+        "setup": "VWAP_TREND_PULLBACK",
+        "regime": "HIGH_VOL_CHOP",
+        "trades": 57,
+        "avg_r": -0.369
+      },
+      {
+        "setup": "FVG_MITIGATION",
+        "regime": "HIGH_VOL_CHOP",
+        "trades": 36,
+        "avg_r": -0.686
+      }
+    ]
+  },
+  "fno": {
+    "market": "FNO",
+    "days_total": 60,
+    "is_days": 39,
+    "oos_days": 21,
+    "date_range": "2026-10-01 to 2026-12-30",
+    "strategies": {
+      "FNO_FAILED_BREAKOUT_TRAP": {
+        "is": {
+          "trades": 4,
+          "wins": 0,
+          "losses": 4,
+          "win_rate_pct": 0.0,
+          "avg_r": -1.095,
+          "total_r": -4.38,
+          "profit_factor": 0.0
+        },
+        "oos": {
+          "trades": 2,
+          "wins": 0,
+          "losses": 2,
+          "win_rate_pct": 0.0,
+          "avg_r": -1.082,
+          "total_r": -2.16,
+          "profit_factor": 0.0
+        },
+        "combined": {
+          "trades": 6,
+          "wins": 0,
+          "losses": 6,
+          "win_rate_pct": 0.0,
+          "avg_r": -1.091,
+          "total_r": -6.54,
+          "profit_factor": 0.0
+        }
+      },
+      "FNO_INSIDE_BAR_EXPANSION": {
+        "is": {
+          "trades": 23,
+          "wins": 7,
+          "losses": 16,
+          "win_rate_pct": 30.4,
+          "avg_r": -0.077,
+          "total_r": -1.76,
+          "profit_factor": 0.88
+        },
+        "oos": {
+          "trades": 16,
+          "wins": 5,
+          "losses": 11,
+          "win_rate_pct": 31.2,
+          "avg_r": 0.073,
+          "total_r": 1.16,
+          "profit_factor": 1.12
+        },
+        "combined": {
+          "trades": 39,
+          "wins": 12,
+          "losses": 27,
+          "win_rate_pct": 30.8,
+          "avg_r": -0.015,
+          "total_r": -0.6,
+          "profit_factor": 0.98
+        }
+      },
+      "FNO_ORB_EXPANSION": {
+        "is": {
+          "trades": 76,
+          "wins": 23,
+          "losses": 53,
+          "win_rate_pct": 30.3,
+          "avg_r": -0.045,
+          "total_r": -3.44,
+          "profit_factor": 0.92
+        },
+        "oos": {
+          "trades": 41,
+          "wins": 10,
+          "losses": 31,
+          "win_rate_pct": 24.4,
+          "avg_r": -0.213,
+          "total_r": -8.72,
+          "profit_factor": 0.62
+        },
+        "combined": {
+          "trades": 117,
+          "wins": 33,
+          "losses": 84,
+          "win_rate_pct": 28.2,
+          "avg_r": -0.104,
+          "total_r": -12.16,
+          "profit_factor": 0.82
+        }
+      },
+      "FNO_SWEEP_DISPLACEMENT": {
+        "is": {
+          "trades": 27,
+          "wins": 6,
+          "losses": 21,
+          "win_rate_pct": 22.2,
+          "avg_r": -0.339,
+          "total_r": -9.16,
+          "profit_factor": 0.58
+        },
+        "oos": {
+          "trades": 17,
+          "wins": 7,
+          "losses": 10,
+          "win_rate_pct": 41.2,
+          "avg_r": 0.398,
+          "total_r": 6.77,
+          "profit_factor": 2.13
+        },
+        "combined": {
+          "trades": 44,
+          "wins": 13,
+          "losses": 31,
+          "win_rate_pct": 29.5,
+          "avg_r": -0.054,
+          "total_r": -2.4,
+          "profit_factor": 0.91
+        }
+      },
+      "FNO_VWAP_MOMENTUM": {
+        "is": {
+          "trades": 98,
+          "wins": 32,
+          "losses": 66,
+          "win_rate_pct": 32.7,
+          "avg_r": -0.009,
+          "total_r": -0.84,
+          "profit_factor": 0.99
+        },
+        "oos": {
+          "trades": 48,
+          "wins": 9,
+          "losses": 39,
+          "win_rate_pct": 18.8,
+          "avg_r": -0.457,
+          "total_r": -21.93,
+          "profit_factor": 0.42
+        },
+        "combined": {
+          "trades": 146,
+          "wins": 41,
+          "losses": 105,
+          "win_rate_pct": 28.1,
+          "avg_r": -0.156,
+          "total_r": -22.77,
+          "profit_factor": 0.76
+        }
+      }
+    }
+  },
+  "equity_statuses": {
+    "FAILED_BREAKOUT_TRAP": "ACTIVE",
+    "FVG_MITIGATION": "QUARANTINED",
+    "GAP_AND_GO_RETEST": "ACTIVE",
+    "INSIDE_BAR_EXPANSION": "QUARANTINED",
+    "LIQUIDITY_SWEEP_REVERSAL": "ACTIVE",
+    "ORB_BREAKOUT": "ACTIVE",
+    "RS_LEADER_BREAKOUT": "ACTIVE",
+    "SMC_OB_RETEST": "ACTIVE",
+    "VWAP_TREND_PULLBACK": "ACTIVE"
+  },
+  "fno_statuses": {
+    "FNO_FAILED_BREAKOUT_TRAP": "QUARANTINED",
+    "FNO_INSIDE_BAR_EXPANSION": "ACTIVE",
+    "FNO_ORB_EXPANSION": "ACTIVE",
+    "FNO_SWEEP_DISPLACEMENT": "ACTIVE",
+    "FNO_VWAP_MOMENTUM": "ACTIVE"
+  },
+  "actions": [
+    "QUARANTINED FVG_MITIGATION: IS -0.20R & OOS -0.38R (n=137)",
+    "QUARANTINED INSIDE_BAR_EXPANSION: IS -0.31R & OOS -0.47R (n=31)",
+    "BANNED GAP_AND_GO_RETEST in ROTATIONAL (NSE lab avg -0.85R, n=9)",
+    "BANNED GAP_AND_GO_RETEST in STRONG_BULL (NSE lab avg -0.42R, n=26)",
+    "BANNED INSIDE_BAR_EXPANSION in STRONG_BULL (US lab avg -0.46R, n=9)",
+    "BANNED LIQUIDITY_SWEEP_REVERSAL in STRONG_BEAR (US lab avg -0.40R, n=27)",
+    "BANNED SMC_OB_RETEST in ROTATIONAL (US lab avg -0.39R, n=20)",
+    "BANNED ORB_BREAKOUT in ROTATIONAL (US lab avg -0.37R, n=64)",
+    "BANNED VWAP_TREND_PULLBACK in HIGH_VOL_CHOP (US lab avg -0.37R, n=57)",
+    "BANNED FVG_MITIGATION in HIGH_VOL_CHOP (US lab avg -0.69R, n=36)",
+    "F&O QUARANTINED FNO_FAILED_BREAKOUT_TRAP: IS -1.09R & OOS -1.08R (n=6)"
+  ]
+}

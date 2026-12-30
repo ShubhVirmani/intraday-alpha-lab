@@ -715,6 +715,9 @@ def audit_market(
             rule_changes = _update_self_improvement_rules(ledger, lessons, eff_date)
         _save_json(ROOT / "data" / "ledger.json", ledger)
         _write_trades_csv(ledger)
+        if added > 0:
+            from engine.strategist import evaluate_and_evolve
+            rule_changes.extend(evaluate_and_evolve("EQUITY"))
 
     audit_payload = {
         "market": market,
