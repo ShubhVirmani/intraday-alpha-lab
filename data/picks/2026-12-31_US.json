@@ -1,0 +1,121 @@
+{
+  "market": "US",
+  "date": "2026-12-31",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-31T09:40:51-05:00",
+  "timezone": "America/New_York",
+  "scan_time": "09:40",
+  "fill_start_time": "09:40",
+  "entry_cutoff": "14:30",
+  "square_off": "15:45",
+  "playbook_version": "2.3.0",
+  "equity_base_inr": 49883.19,
+  "usdinr": 93.46,
+  "usdinr_live": true,
+  "breadth": {
+    "market": "US",
+    "date": "2026-12-31",
+    "regime": "STRONG_BEAR",
+    "primary_index_change_pct": -0.59,
+    "vix": 17.62,
+    "total_checked": 50,
+    "advancers": 4,
+    "decliners": 46,
+    "adv_pct": 8.0,
+    "above_vwap_pct": 10.0,
+    "indices": {
+      "^GSPC": {
+        "price": 7288.2,
+        "prev_close": 7331.52,
+        "change_pct": -0.59
+      },
+      "^NDX": {
+        "price": 27382.05,
+        "prev_close": 27551.95,
+        "change_pct": -0.62
+      },
+      "^RUT": {
+        "price": 2645.17,
+        "prev_close": 2645.17,
+        "change_pct": 0.0
+      },
+      "^VIX": {
+        "price": 17.62,
+        "prev_close": 16.82,
+        "change_pct": 4.76
+      }
+    },
+    "sector_performance": {
+      "Healthcare": -0.48,
+      "Technology": -0.57,
+      "Energy": -0.7,
+      "Consumer Staples": -0.74,
+      "Consumer Discretionary": -0.79,
+      "Financials": -0.81,
+      "Communication": -0.86,
+      "Industrials": -0.88,
+      "Materials": -0.95,
+      "Real Estate": -1.29,
+      "Utilities": -1.35
+    },
+    "leading_sectors": [
+      "Healthcare",
+      "Technology",
+      "Energy"
+    ],
+    "lagging_sectors": [
+      "Materials",
+      "Real Estate",
+      "Utilities"
+    ]
+  },
+  "stats": {
+    "universe_size": 50,
+    "tickers_with_data": 50,
+    "passed_fundamentals": 45,
+    "rejected_fundamentals": 5,
+    "valid_setups": 0,
+    "selected": 0,
+    "skipped_by_news": 0,
+    "skipped_by_tm": 0
+  },
+  "rejected_fundamentals": [
+    {
+      "symbol": "HD",
+      "reasons": [
+        "Excessive leverage (D/E 342%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "ORCL",
+      "reasons": [
+        "Excessive leverage (D/E 230%)"
+      ],
+      "score": 30.0
+    },
+    {
+      "symbol": "PANW",
+      "reasons": [
+        "Weak ROE (2.4%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "CRWD",
+      "reasons": [
+        "Weak ROE (2.3%)"
+      ],
+      "score": 25.0
+    },
+    {
+      "symbol": "DE",
+      "reasons": [
+        "Excessive leverage (D/E 220%)"
+      ],
+      "score": 30.0
+    }
+  ],
+  "picks": []
+}
