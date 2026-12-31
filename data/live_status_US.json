@@ -1,8 +1,8 @@
 {
   "market": "US",
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T15:01:16-05:00",
-  "updated_hhmm": "15:01",
+  "updated_at": "2026-12-31T15:31:17-05:00",
+  "updated_hhmm": "15:31",
   "timezone": "America/New_York",
   "regime": "STRONG_BEAR",
   "breadth": {
@@ -65,8 +65,8 @@
   "cancelled_this_run": 0,
   "added_this_run": 0,
   "total_realized_inr": -139.71,
-  "total_unrealized_inr": 32.1,
-  "total_pnl_inr": -107.61,
+  "total_unrealized_inr": 31.97,
+  "total_pnl_inr": -107.74,
   "picks": [
     {
       "pick_id": "2026-12-31_US_SPGI_1",
@@ -74,7 +74,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 465.58,
+      "current_price": 465.45,
       "entry_price": 468.51,
       "stop_loss": 466.51,
       "active_sl": 466.51,
@@ -103,7 +103,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 210.02,
+      "current_price": 210.86,
       "entry_price": 213.21,
       "stop_loss": 211.53,
       "active_sl": 211.53,
@@ -132,7 +132,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 622.71,
+      "current_price": 622.7,
       "entry_price": 621.2,
       "stop_loss": 617.71,
       "active_sl": 617.71,
@@ -150,8 +150,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": 32.1,
-      "total_pnl_inr": 32.1,
+      "unrealized_pnl_inr": 31.97,
+      "total_pnl_inr": 31.97,
       "fill_start_time": "10:01",
       "cancelled_at": null
     }
