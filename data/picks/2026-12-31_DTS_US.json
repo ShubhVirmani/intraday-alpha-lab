@@ -1,0 +1,215 @@
+{
+  "book": "DTS",
+  "market": "US",
+  "date": "2026-12-31",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-31T10:01:42-05:00",
+  "timezone": "America/New_York",
+  "entry_cutoff": "14:30",
+  "square_off": "15:55",
+  "equity_base_inr": 50971.08,
+  "usdinr": 93.46,
+  "tm_gate_enabled": true,
+  "tm_replays": 2000,
+  "tm_seed": 19,
+  "candidates_found": 3,
+  "skipped_by_tm": 0,
+  "skipped_by_news": 0,
+  "picks": [
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks",
+      "sector": "Technology",
+      "direction": "LONG",
+      "setup_type": "DTS_BREAKOUT_20D",
+      "entry_type": "STOP_BREAKOUT",
+      "trigger_bar_time": "09:45",
+      "trigger_close_time": "09:50",
+      "or_high": 528.99,
+      "or_low": 521.01,
+      "pct_over_or": 0.27,
+      "has_daily_setup": true,
+      "daily_tags": [
+        "DTS_BREAKOUT_20D"
+      ],
+      "weight": 1.0,
+      "reasons": [
+        "Daily setup DTS_BREAKOUT_20D confirmed by 5m close > 528.99 (+0.27%)",
+        "Stop 524.99, 2.0R target 541.26"
+      ],
+      "entry_price": 530.41,
+      "stop_loss": 524.99,
+      "target_1": 541.26,
+      "target_2": 541.26,
+      "risk_per_share": 5.425,
+      "rr_ratio": 2.0,
+      "stop_rule": "pct",
+      "flat_by": "15:55",
+      "tm_avg_r": 0.144,
+      "tm_p_target": 0.363,
+      "tm_p_stop": 0.6025,
+      "tm_p_green": 0.3895,
+      "tm_verdict": "Close to break-even: at 2.0R needs 33% of hits; got 38% (target first 36.3% vs stop first 60.2%).",
+      "tm_hist_avg_r": null,
+      "tm_pool_sessions": 57,
+      "catalyst_headlines": [
+        {
+          "title": "Did SentinelOne Change As Much As Its Stock?",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Top cybersecurity stocks to watch for 2027: PANW, CRWD and FTNT",
+          "publisher": "Investing.com"
+        },
+        {
+          "title": "What Could Still Send BlackBerry Stock Higher?",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "Google AI Breach Echoes SolarWinds. Here’s What Cybersecurity Stocks Did in the Year After.",
+          "publisher": "24/7 Wall St."
+        }
+      ],
+      "news_tags": [
+        "risk"
+      ],
+      "news_hazard": "WARN",
+      "news_reasons": [
+        "Watch (Breach): Google AI Breach Echoes SolarWinds. Here’s What Cybersecurity Stocks Did in the Year After"
+      ],
+      "rank_score": 24.67,
+      "qty": 0.3085,
+      "risk_inr": 156.27,
+      "notional_inr": 15293.0,
+      "currency": "USD",
+      "pick_id": "2026-12-31_DTS_US_PANW_1",
+      "date": "2026-12-31",
+      "market": "US",
+      "book": "DTS",
+      "usdinr": 93.46,
+      "fill_start_time": "10:01"
+    },
+    {
+      "symbol": "CRWD",
+      "name": "CrowdStrike Holdings",
+      "sector": "Technology",
+      "direction": "LONG",
+      "setup_type": "DTS_BREAKOUT_20D",
+      "entry_type": "STOP_BREAKOUT",
+      "trigger_bar_time": "09:45",
+      "trigger_close_time": "09:50",
+      "or_high": 275.88,
+      "or_low": 270.38,
+      "pct_over_or": 0.19,
+      "has_daily_setup": true,
+      "daily_tags": [
+        "DTS_BREAKOUT_20D"
+      ],
+      "weight": 1.0,
+      "reasons": [
+        "Daily setup DTS_BREAKOUT_20D confirmed by 5m close > 275.88 (+0.19%)",
+        "Stop 273.13, 2.0R target 282.97"
+      ],
+      "entry_price": 276.41,
+      "stop_loss": 273.13,
+      "target_1": 282.97,
+      "target_2": 282.97,
+      "risk_per_share": 3.28,
+      "rr_ratio": 2.0,
+      "stop_rule": "pct",
+      "flat_by": "15:55",
+      "tm_avg_r": 0.037,
+      "tm_p_target": 0.312,
+      "tm_p_stop": 0.624,
+      "tm_p_green": 0.3635,
+      "tm_verdict": "Close to break-even: at 2.0R needs 33% of hits; got 33% (target first 31.2% vs stop first 62.4%).",
+      "tm_hist_avg_r": null,
+      "tm_pool_sessions": 57,
+      "catalyst_headlines": [
+        {
+          "title": "Dan Ives Sees Up to 51% Upside in Microsoft From Here",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Did SentinelOne Change As Much As Its Stock?",
+          "publisher": "Trefis"
+        },
+        {
+          "title": "CrowdStrike vs. Palantir: Cyber Survival vs. Cult Multiple—One Stock Is About to Get Re-Rated",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Top cybersecurity stocks to watch for 2027: PANW, CRWD and FTNT",
+          "publisher": "Investing.com"
+        }
+      ],
+      "news_tags": [],
+      "news_hazard": "CLEAR",
+      "news_reasons": [],
+      "rank_score": 13.89,
+      "qty": 0.5919,
+      "risk_inr": 181.45,
+      "notional_inr": 15290.72,
+      "currency": "USD",
+      "pick_id": "2026-12-31_DTS_US_CRWD_2",
+      "date": "2026-12-31",
+      "market": "US",
+      "book": "DTS",
+      "usdinr": 93.46,
+      "fill_start_time": "10:01"
+    },
+    {
+      "symbol": "NOW",
+      "name": "ServiceNow Inc.",
+      "sector": "Technology",
+      "direction": "LONG",
+      "setup_type": "DTS_RECLAIM_MA20",
+      "entry_type": "STOP_BREAKOUT",
+      "trigger_bar_time": "09:55",
+      "trigger_close_time": "10:00",
+      "or_high": 81.05,
+      "or_low": 80.06,
+      "pct_over_or": 0.0,
+      "has_daily_setup": true,
+      "daily_tags": [
+        "DTS_RECLAIM_MA20"
+      ],
+      "weight": 1.0,
+      "reasons": [
+        "Daily setup DTS_RECLAIM_MA20 confirmed by 5m close > 81.05 (+0.00%)",
+        "Stop 80.55, 2.0R target 82.06"
+      ],
+      "entry_price": 81.05,
+      "stop_loss": 80.55,
+      "target_1": 82.06,
+      "target_2": 82.06,
+      "risk_per_share": 0.504,
+      "rr_ratio": 2.0,
+      "stop_rule": "pct",
+      "flat_by": "15:55",
+      "tm_avg_r": -0.184,
+      "tm_p_target": 0.267,
+      "tm_p_stop": 0.728,
+      "tm_p_green": 0.272,
+      "tm_verdict": "Leans toward the stop: at 2.0R needs 33% of hits; got 27% (target first 26.7% vs stop first 72.8%).",
+      "tm_hist_avg_r": null,
+      "tm_pool_sessions": 57,
+      "catalyst_headlines": [],
+      "news_tags": [],
+      "news_hazard": "CLEAR",
+      "news_reasons": [],
+      "rank_score": -8.4,
+      "qty": 2.0185,
+      "risk_inr": 94.32,
+      "notional_inr": 15290.0,
+      "currency": "USD",
+      "pick_id": "2026-12-31_DTS_US_NOW_3",
+      "date": "2026-12-31",
+      "market": "US",
+      "book": "DTS",
+      "usdinr": 93.46,
+      "fill_start_time": "10:01"
+    }
+  ]
+}

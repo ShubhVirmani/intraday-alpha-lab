@@ -117,5 +117,250 @@
       "score": 30.0
     }
   ],
-  "picks": []
+  "picks": [
+    {
+      "symbol": "SPGI",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 468.51,
+      "stop_loss": 466.51,
+      "target_1": 472.49,
+      "target_2": 473.2,
+      "risk_per_share": 1.9936,
+      "rr_ratio": 2.35,
+      "confluence_score": 54.4,
+      "raw_score": 68.0,
+      "setup_weight": 0.8,
+      "atr_5m": 0.8543,
+      "vwap": 468.0,
+      "ema20_5m": 468.69,
+      "rsi_5m": 49.4,
+      "rvol": 0.13,
+      "pdh": 473.2,
+      "pdl": 467.77,
+      "orh": 468.83,
+      "orl": 467.31,
+      "htf_bias": "BULL",
+      "rs_diff": -0.2,
+      "gap_pct": -0.44,
+      "reasons": [
+        "Institutional pullback near VWAP 468.00 (RSI 49.4)",
+        "HTF bias aligned (BULL)"
+      ],
+      "fundamental_score": 93.0,
+      "fundamental_reasons": [
+        "Strong margin 30.6%",
+        "Strong financial ROE 17.9%",
+        "Growth positive (8.5%)",
+        "Reasonable P/E 23.3x",
+        "Financial balance sheet (D/E exempt)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "S&P Global",
+      "sector": "Financials",
+      "sector_status": "NEUTRAL",
+      "rank_score": 65.15,
+      "qty": 0.2489,
+      "risk_pct": 2.0,
+      "risk_inr": 46.52,
+      "risk_local": 0.4978,
+      "notional_local": 116.61,
+      "notional_inr": 10898.57,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-31_US_SPGI_1",
+      "date": "2026-12-31",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.46,
+      "regime": "ROTATIONAL",
+      "fill_start_time": "10:01",
+      "added_by_monitor": true,
+      "catalyst_notes": "Added during mid-session monitor at 10:01",
+      "catalyst_headlines": [
+        {
+          "title": "5 Dividend Stocks That Usually Kick Off the New Year With a Raise",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "PayPal vs. S&P Global: Which Stock Is a Better Buy for 2027?",
+          "publisher": "Motley Fool"
+        },
+        {
+          "title": "Trinzic and Caris Life Sciences Set to Join S&P SmallCap 600",
+          "publisher": "PR Newswire"
+        },
+        {
+          "title": "FactSet's ASV Rises 7% Y/Y: Can It Drive  FY27 Top Line Growth?",
+          "publisher": "Zacks"
+        }
+      ],
+      "news_tags": [
+        "capital"
+      ],
+      "news_hazard": "CLEAR",
+      "news_reasons": []
+    },
+    {
+      "symbol": "PLTR",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 213.21,
+      "stop_loss": 211.53,
+      "target_1": 216.56,
+      "target_2": 218.24,
+      "risk_per_share": 1.6767,
+      "rr_ratio": 3.0,
+      "confluence_score": 54.4,
+      "raw_score": 68.0,
+      "setup_weight": 0.8,
+      "atr_5m": 0.9597,
+      "vwap": 213.59,
+      "ema20_5m": 212.43,
+      "rsi_5m": 63.9,
+      "rvol": 0.12,
+      "pdh": 216.19,
+      "pdl": 208.2,
+      "orh": 215.2,
+      "orl": 212.66,
+      "htf_bias": "BULL",
+      "rs_diff": 0.2,
+      "gap_pct": 0.65,
+      "reasons": [
+        "Institutional pullback near VWAP 213.59 (RSI 63.9)",
+        "HTF bias aligned (BULL)"
+      ],
+      "fundamental_score": 93.0,
+      "fundamental_reasons": [
+        "Strong margin 50.3%",
+        "High ROE 40.9%",
+        "Growth strong (rev 95.9% / eps 144.4%)",
+        "Rich P/E 81.8x",
+        "Low leverage (D/E 2%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Palantir Technologies",
+      "sector": "Technology",
+      "sector_status": "NEUTRAL",
+      "rank_score": 65.15,
+      "qty": 0.547,
+      "risk_pct": 2.0,
+      "risk_inr": 85.89,
+      "risk_local": 0.919,
+      "notional_local": 116.63,
+      "notional_inr": 10899.85,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-31_US_PLTR_2",
+      "date": "2026-12-31",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.46,
+      "regime": "ROTATIONAL",
+      "fill_start_time": "10:01",
+      "added_by_monitor": true,
+      "catalyst_notes": "Added during mid-session monitor at 10:01",
+      "catalyst_headlines": [
+        {
+          "title": "Palantir Stock Has Nearly Doubled From Its June Low. Time to Take Profits?",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Dan Ives Sees Up to 51% Upside in Microsoft From Here",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "Palantir stock hits record high as its biggest Pentagon contract surges",
+          "publisher": "Yahoo Finance"
+        }
+      ],
+      "news_tags": [],
+      "news_hazard": "CLEAR",
+      "news_reasons": []
+    },
+    {
+      "symbol": "SPOT",
+      "direction": "LONG",
+      "setup_type": "VWAP_TREND_PULLBACK",
+      "entry_type": "LIMIT_PULLBACK",
+      "entry_price": 621.2,
+      "stop_loss": 617.71,
+      "target_1": 628.18,
+      "target_2": 631.67,
+      "risk_per_share": 3.4912,
+      "rr_ratio": 3.0,
+      "confluence_score": 54.4,
+      "raw_score": 68.0,
+      "setup_weight": 0.8,
+      "atr_5m": 1.7361,
+      "vwap": 621.43,
+      "ema20_5m": 620.98,
+      "rsi_5m": 55.0,
+      "rvol": 0.07,
+      "pdh": 626.99,
+      "pdl": 617.21,
+      "orh": 622.02,
+      "orl": 618.75,
+      "htf_bias": "BULL",
+      "rs_diff": -0.23,
+      "gap_pct": -0.45,
+      "reasons": [
+        "Institutional pullback near VWAP 621.43 (RSI 55.0)",
+        "HTF bias aligned (BULL)"
+      ],
+      "fundamental_score": 87.0,
+      "fundamental_reasons": [
+        "Healthy margin 15.7%",
+        "High ROE 35.8%",
+        "Growth positive (-4.1%)",
+        "Quality growth P/E 36.2x",
+        "Low leverage (D/E 5%)"
+      ],
+      "fundamental_source": "YAHOO_LIVE",
+      "name": "Spotify Technology",
+      "sector": "Communication",
+      "sector_status": "LAGGARD",
+      "rank_score": 63.65,
+      "qty": 0.1877,
+      "risk_pct": 2.0,
+      "risk_inr": 61.22,
+      "risk_local": 0.6551,
+      "notional_local": 116.6,
+      "notional_inr": 10897.36,
+      "leverage_used": 0.22,
+      "drawdown_throttled": false,
+      "pick_id": "2026-12-31_US_SPOT_3",
+      "date": "2026-12-31",
+      "market": "US",
+      "currency": "USD",
+      "usdinr": 93.46,
+      "regime": "ROTATIONAL",
+      "fill_start_time": "10:01",
+      "added_by_monitor": true,
+      "catalyst_notes": "Added during mid-session monitor at 10:01",
+      "catalyst_headlines": [
+        {
+          "title": "Spotify Technology (SPOT) is Attracting Investor Attention: Here is What You Should Know",
+          "publisher": "Zacks"
+        },
+        {
+          "title": "11 Big Funds Bought Spotify Last Quarter, While 15 Sold. Who’s Right?",
+          "publisher": "TIKR"
+        },
+        {
+          "title": "Spotify Crossed 300M Subs and Got Punished 26%—Time to Dump Netflix’s $317B Crown for the Cheaper Streamer",
+          "publisher": "24/7 Wall St."
+        },
+        {
+          "title": "If You Put $1,000 Into Peloton at Its 2021 Peak, What’s Left Wouldn’t Cover One Month of Its $49.99 Membership",
+          "publisher": "24/7 Wall St."
+        }
+      ],
+      "news_tags": [],
+      "news_hazard": "CLEAR",
+      "news_reasons": []
+    }
+  ]
 }
