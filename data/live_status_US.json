@@ -1,72 +1,72 @@
 {
   "market": "US",
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T13:31:16-05:00",
-  "updated_hhmm": "13:31",
+  "updated_at": "2026-12-31T14:01:13-05:00",
+  "updated_hhmm": "14:01",
   "timezone": "America/New_York",
   "regime": "STRONG_BEAR",
   "breadth": {
     "market": "US",
     "date": "2026-12-31",
     "regime": "STRONG_BEAR",
-    "primary_index_change_pct": -1.33,
-    "vix": 19.27,
+    "primary_index_change_pct": -0.59,
+    "vix": 17.62,
     "total_checked": 50,
-    "advancers": 0,
-    "decliners": 50,
-    "adv_pct": 0.0,
-    "above_vwap_pct": 14.0,
+    "advancers": 4,
+    "decliners": 46,
+    "adv_pct": 8.0,
+    "above_vwap_pct": 10.0,
     "indices": {
       "^GSPC": {
-        "price": 7234.07,
+        "price": 7288.2,
         "prev_close": 7331.52,
-        "change_pct": -1.33
+        "change_pct": -0.59
       },
       "^NDX": {
-        "price": 27106.86,
+        "price": 27382.05,
         "prev_close": 27551.95,
-        "change_pct": -1.62
+        "change_pct": -0.62
       },
       "^RUT": {
-        "price": 2602.25,
-        "prev_close": 2645.5,
-        "change_pct": -1.63
+        "price": 2645.17,
+        "prev_close": 2645.17,
+        "change_pct": 0.0
       },
       "^VIX": {
-        "price": 19.27,
+        "price": 17.62,
         "prev_close": 16.82,
-        "change_pct": 14.57
+        "change_pct": 4.76
       }
     },
     "sector_performance": {
-      "Energy": -0.04,
-      "Consumer Staples": -0.59,
-      "Healthcare": -0.9,
-      "Materials": -0.97,
-      "Communication": -1.07,
-      "Utilities": -1.09,
-      "Financials": -1.23,
-      "Real Estate": -1.23,
-      "Consumer Discretionary": -1.38,
-      "Industrials": -1.75,
-      "Technology": -1.79
+      "Healthcare": -0.48,
+      "Technology": -0.57,
+      "Energy": -0.7,
+      "Consumer Staples": -0.74,
+      "Consumer Discretionary": -0.79,
+      "Financials": -0.81,
+      "Communication": -0.86,
+      "Industrials": -0.88,
+      "Materials": -0.95,
+      "Real Estate": -1.29,
+      "Utilities": -1.35
     },
     "leading_sectors": [
-      "Energy",
-      "Consumer Staples",
-      "Healthcare"
+      "Healthcare",
+      "Technology",
+      "Energy"
     ],
     "lagging_sectors": [
-      "Consumer Discretionary",
-      "Industrials",
-      "Technology"
+      "Materials",
+      "Real Estate",
+      "Utilities"
     ]
   },
   "cancelled_this_run": 0,
   "added_this_run": 0,
   "total_realized_inr": -139.71,
-  "total_unrealized_inr": -4.21,
-  "total_pnl_inr": -143.92,
+  "total_unrealized_inr": 1.23,
+  "total_pnl_inr": -138.48,
   "picks": [
     {
       "pick_id": "2026-12-31_US_SPGI_1",
@@ -74,7 +74,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 465.14,
+      "current_price": 465.55,
       "entry_price": 468.51,
       "stop_loss": 466.51,
       "active_sl": 466.51,
@@ -103,7 +103,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 208.62,
+      "current_price": 208.68,
       "entry_price": 213.21,
       "stop_loss": 211.53,
       "active_sl": 211.53,
@@ -132,7 +132,7 @@
       "direction": "LONG",
       "setup_type": "VWAP_TREND_PULLBACK",
       "currency": "USD",
-      "current_price": 620.92,
+      "current_price": 620.95,
       "entry_price": 621.2,
       "stop_loss": 617.71,
       "active_sl": 617.71,
@@ -141,7 +141,7 @@
       "qty": 0.1877,
       "qty_open": 0.1877,
       "live_status": "OPEN",
-      "entry_fill": 621.16,
+      "entry_fill": 620.88,
       "entry_time": "10:02",
       "t1_hit": false,
       "t1_time": "",
@@ -150,8 +150,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": -4.21,
-      "total_pnl_inr": -4.21,
+      "unrealized_pnl_inr": 1.23,
+      "total_pnl_inr": 1.23,
       "fill_start_time": "10:01",
       "cancelled_at": null
     }
