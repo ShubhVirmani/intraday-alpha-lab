@@ -1,8 +1,8 @@
 {
   "market": "FNO",
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T12:16:07+05:30",
-  "updated_hhmm": "12:16",
+  "updated_at": "2026-12-31T12:45:58+05:30",
+  "updated_hhmm": "12:45",
   "pricing_model": "BS_MODEL_LIVE_SPOT_VIX",
   "total_pnl_inr": -706.85,
   "picks": [
@@ -22,7 +22,7 @@
       "pricing_model": "BS_MODEL_LIVE_SPOT_VIX",
       "status": "LOSS",
       "live_status": "CLOSED_SL",
-      "current_price": 14.33,
+      "current_price": 4.95,
       "entry_time": "09:26",
       "entry_fill": 24.53,
       "stop_loss": 15.93,
