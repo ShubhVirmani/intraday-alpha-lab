@@ -40,5 +40,14 @@
       "QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)",
       "ACTIVATED DEFENSIVE MODE (EQUITY): red_streak=2, dd=3.91% -> max picks 3, +8 min score"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31T10:15:54",
+    "book": "EQUITY",
+    "summary": "Post-audit accountability review (19 live fills)",
+    "actions": [
+      "QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)"
+    ]
   }
 ]

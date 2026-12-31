@@ -1,1 +1,2 @@
 pick_id,date,contract,underlying,option_type,strike,expiry,lot_size,lots,qty_units,setup_type,regime,pricing_model,status,entry_time,entry_fill,stop_loss,target_1,target_2,t1_hit,exit_time,exit_fill,exit_reason,gross_pnl_inr,charges_inr,slippage_inr,net_pnl_inr,risk_inr,r_multiple_net,notes
+2026-12-31_FNO_NIFTY_1,2026-12-31,NIFTY 31DEC 25050 PE,^NSEI,PE,25050.0,2026-12-31,75,1,75,FNO_VWAP_MOMENTUM,LIVE,BS_MODEL_LIVE_SPOT_VIX,LOSS,09:26,24.53,15.93,41.77,50.37,False,09:29,15.93,SL_HIT,-645.0,49.71,12.14,-706.85,645.0,-1.1,BS-Merton replay (SL_HIT)

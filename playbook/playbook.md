@@ -77,3 +77,9 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 ### 2026-12-30 — EQUITY Accountability Review
 - QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
 - ACTIVATED DEFENSIVE MODE (EQUITY): red_streak=2, dd=3.91% -> max picks 3, +8 min score
+
+### 2026-12-31 — Playbook `v2.3.0`
+- Adjusted weight for `LIQUIDITY_SWEEP_REVERSAL`: 0.00 -> 0.55 (n=5, avg R=-0.53, WR=40.0%)
+
+### 2026-12-31 — EQUITY Accountability Review
+- QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
