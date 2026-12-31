@@ -1,0 +1,50 @@
+{
+  "market": "FNO",
+  "date": "2026-12-31",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-31T09:25:58+05:30",
+  "scan_time": "09:25",
+  "fill_start_time": "09:25",
+  "entry_cutoff": "14:00",
+  "square_off": "15:15",
+  "equity_base_inr": 50000.0,
+  "target_risk_inr": 1000.0,
+  "india_vix": 13.62,
+  "pricing_model": "BS_MODEL_LIVE_SPOT_VIX",
+  "picks": [
+    {
+      "underlying": "^NSEI",
+      "display": "NIFTY",
+      "contract": "NIFTY 31DEC 25050 PE",
+      "option_type": "PE",
+      "strike": 25050.0,
+      "expiry": "2026-12-31",
+      "expiry_type": "weekly",
+      "lot_size": 75,
+      "lots": 1,
+      "qty_units": 75,
+      "sigma": 0.1362,
+      "trigger_spot": 25074.35,
+      "spot_now": 25074.35,
+      "setup_type": "FNO_VWAP_MOMENTUM",
+      "entry_price": 24.57,
+      "stop_loss": 15.97,
+      "target_1": 41.77,
+      "target_2": 50.37,
+      "rr_ratio": 3.0,
+      "premium_deployed_inr": 1842.75,
+      "risk_inr": 645.0,
+      "score": 44.8,
+      "reasons": [
+        "Bearish VWAP/EMA20 momentum (RSI 44.1)"
+      ],
+      "pricing_model": "BS_MODEL_LIVE_SPOT_VIX",
+      "is_index": true,
+      "pick_id": "2026-12-31_FNO_NIFTY_1",
+      "date": "2026-12-31",
+      "market": "FNO",
+      "fill_start_time": "09:25"
+    }
+  ]
+}

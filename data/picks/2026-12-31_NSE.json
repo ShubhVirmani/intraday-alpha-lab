@@ -1,0 +1,96 @@
+{
+  "market": "NSE",
+  "date": "2026-12-31",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2026-12-31T09:25:50+05:30",
+  "timezone": "Asia/Kolkata",
+  "scan_time": "09:25",
+  "fill_start_time": "09:25",
+  "entry_cutoff": "14:00",
+  "square_off": "15:15",
+  "playbook_version": "2.2.0",
+  "equity_base_inr": 48043.43,
+  "usdinr": 93.81,
+  "usdinr_live": true,
+  "breadth": {
+    "market": "NSE",
+    "date": "2026-12-31",
+    "regime": "STRONG_BEAR",
+    "primary_index_change_pct": -0.31,
+    "vix": 13.61,
+    "total_checked": 49,
+    "advancers": 15,
+    "decliners": 34,
+    "adv_pct": 30.6,
+    "above_vwap_pct": 32.7,
+    "indices": {
+      "^NSEI": {
+        "price": 25071.7,
+        "prev_close": 25149.35,
+        "change_pct": -0.31
+      },
+      "^NSEBANK": {
+        "price": 62565.4,
+        "prev_close": 62719.8,
+        "change_pct": -0.25
+      },
+      "^INDIAVIX": {
+        "price": 13.61,
+        "prev_close": 13.39,
+        "change_pct": 1.66
+      }
+    },
+    "sector_performance": {
+      "IT": 0.02,
+      "Financials": -0.31,
+      "Real Estate": -0.32,
+      "Materials": -0.35,
+      "Telecom": -0.71,
+      "Industrials": -0.77,
+      "Utilities": -0.78,
+      "Energy": -1.02,
+      "Auto": -1.15,
+      "Consumer Discretionary": -1.2,
+      "Consumer Staples": -1.22,
+      "Healthcare": -1.43
+    },
+    "leading_sectors": [
+      "IT",
+      "Financials",
+      "Real Estate"
+    ],
+    "lagging_sectors": [
+      "Consumer Discretionary",
+      "Consumer Staples",
+      "Healthcare"
+    ]
+  },
+  "stats": {
+    "universe_size": 50,
+    "tickers_with_data": 49,
+    "passed_fundamentals": 47,
+    "rejected_fundamentals": 2,
+    "valid_setups": 2,
+    "selected": 0,
+    "skipped_by_news": 0,
+    "skipped_by_tm": 2
+  },
+  "rejected_fundamentals": [
+    {
+      "symbol": "INDIGO.NS",
+      "reasons": [
+        "Negative profit margin (-4.4%)"
+      ],
+      "score": 20.0
+    },
+    {
+      "symbol": "TVSMOTOR.NS",
+      "reasons": [
+        "Excessive leverage (D/E 321%)"
+      ],
+      "score": 30.0
+    }
+  ],
+  "picks": []
+}
