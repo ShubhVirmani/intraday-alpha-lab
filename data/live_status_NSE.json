@@ -1,56 +1,56 @@
 {
   "market": "NSE",
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T11:45:51+05:30",
-  "updated_hhmm": "11:45",
+  "updated_at": "2026-12-31T12:15:57+05:30",
+  "updated_hhmm": "12:15",
   "timezone": "Asia/Kolkata",
   "regime": "ROTATIONAL",
   "breadth": {
     "market": "NSE",
     "date": "2026-12-31",
     "regime": "ROTATIONAL",
-    "primary_index_change_pct": -0.22,
-    "vix": 13.56,
+    "primary_index_change_pct": -0.28,
+    "vix": 13.55,
     "total_checked": 49,
-    "advancers": 21,
-    "decliners": 28,
-    "adv_pct": 42.9,
-    "above_vwap_pct": 46.9,
+    "advancers": 19,
+    "decliners": 30,
+    "adv_pct": 38.8,
+    "above_vwap_pct": 40.8,
     "indices": {
       "^NSEI": {
-        "price": 25093.75,
+        "price": 25078.2,
         "prev_close": 25149.35,
-        "change_pct": -0.22
+        "change_pct": -0.28
       },
       "^NSEBANK": {
-        "price": 62355.1,
+        "price": 62386.85,
         "prev_close": 62719.8,
-        "change_pct": -0.58
+        "change_pct": -0.53
       },
       "^INDIAVIX": {
-        "price": 13.56,
+        "price": 13.55,
         "prev_close": 13.39,
-        "change_pct": 1.23
+        "change_pct": 1.18
       }
     },
     "sector_performance": {
-      "Auto": 0.27,
-      "IT": 0.26,
-      "Real Estate": 0.03,
-      "Consumer Discretionary": -0.06,
-      "Materials": -0.09,
-      "Financials": -0.35,
-      "Industrials": -0.46,
-      "Utilities": -0.59,
-      "Telecom": -0.84,
-      "Energy": -0.92,
-      "Consumer Staples": -1.13,
-      "Healthcare": -2.55
+      "IT": 0.15,
+      "Auto": 0.15,
+      "Materials": -0.04,
+      "Real Estate": -0.04,
+      "Consumer Discretionary": -0.23,
+      "Financials": -0.34,
+      "Industrials": -0.56,
+      "Telecom": -0.85,
+      "Utilities": -0.87,
+      "Energy": -1.05,
+      "Consumer Staples": -1.21,
+      "Healthcare": -2.31
     },
     "leading_sectors": [
-      "Auto",
       "IT",
-      "Real Estate"
+      "Auto",
+      "Materials"
     ],
     "lagging_sectors": [
       "Energy",
@@ -61,8 +61,8 @@
   "cancelled_this_run": 0,
   "added_this_run": 0,
   "total_realized_inr": -325.05,
-  "total_unrealized_inr": 6.22,
-  "total_pnl_inr": -318.83,
+  "total_unrealized_inr": -141.38,
+  "total_pnl_inr": -466.43,
   "picks": [
     {
       "pick_id": "2026-12-31_NSE_JSWSTEEL_1",
@@ -70,7 +70,7 @@
       "direction": "LONG",
       "setup_type": "GAP_AND_GO_RETEST",
       "currency": "INR",
-      "current_price": 1298.1,
+      "current_price": 1297.1,
       "entry_price": 1311.36,
       "stop_loss": 1295.87,
       "active_sl": 1295.87,
@@ -99,7 +99,7 @@
       "direction": "LONG",
       "setup_type": "SMC_OB_RETEST",
       "currency": "INR",
-      "current_price": 1085.9,
+      "current_price": 1086.5,
       "entry_price": 1092.3,
       "stop_loss": 1075.66,
       "active_sl": 1075.66,
@@ -117,8 +117,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": -288.0,
-      "total_pnl_inr": -288.0,
+      "unrealized_pnl_inr": -261.0,
+      "total_pnl_inr": -261.0,
       "fill_start_time": "09:45",
       "cancelled_at": null
     },
@@ -128,7 +128,7 @@
       "direction": "SHORT",
       "setup_type": "GAP_AND_GO_RETEST",
       "currency": "INR",
-      "current_price": 1304.0,
+      "current_price": 1311.2,
       "entry_price": 1323.18,
       "stop_loss": 1333.38,
       "active_sl": 1323.18,
@@ -146,8 +146,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 328.22,
-      "unrealized_pnl_inr": 364.42,
-      "total_pnl_inr": 692.64,
+      "unrealized_pnl_inr": 227.62,
+      "total_pnl_inr": 555.84,
       "fill_start_time": "09:45",
       "cancelled_at": null
     },
@@ -157,7 +157,7 @@
       "direction": "SHORT",
       "setup_type": "GAP_AND_GO_RETEST",
       "currency": "INR",
-      "current_price": 184.35,
+      "current_price": 184.49,
       "entry_price": 184.09,
       "stop_loss": 185.33,
       "active_sl": 185.33,
@@ -175,8 +175,8 @@
       "exit_reason": "",
       "moved_to_t1_without_fill": false,
       "realized_pnl_inr": 0.0,
-      "unrealized_pnl_inr": -70.2,
-      "total_pnl_inr": -70.2,
+      "unrealized_pnl_inr": -108.0,
+      "total_pnl_inr": -108.0,
       "fill_start_time": "09:45",
       "cancelled_at": null
     },
@@ -186,7 +186,7 @@
       "direction": "SHORT",
       "setup_type": "GAP_AND_GO_RETEST",
       "currency": "INR",
-      "current_price": 2113.2,
+      "current_price": 2118.8,
       "entry_price": 2145.68,
       "stop_loss": 2171.88,
       "active_sl": 2171.88,
