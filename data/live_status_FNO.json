@@ -1,8 +1,8 @@
 {
   "market": "FNO",
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T14:15:54+05:30",
-  "updated_hhmm": "14:15",
+  "updated_at": "2026-12-31T14:45:56+05:30",
+  "updated_hhmm": "14:45",
   "pricing_model": "BS_MODEL_LIVE_SPOT_VIX",
   "total_pnl_inr": -706.85,
   "picks": [
