@@ -83,3 +83,12 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 
 ### 2026-12-31 — EQUITY Accountability Review
 - QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
+
+### 2026-12-31 — Playbook `v2.4.0`
+- Adjusted weight for `LIQUIDITY_SWEEP_REVERSAL`: 0.00 -> 0.55 (n=5, avg R=-0.53, WR=40.0%)
+- Adjusted weight for `VWAP_TREND_PULLBACK`: 0.80 -> 0.72 (n=7, avg R=-0.49, WR=28.6%)
+
+### 2026-12-31 — EQUITY Accountability Review
+- QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
+- QUARANTINED VWAP_TREND_PULLBACK (weight -> 0.0): losing live edge (n=7, 2W/5L, avg R=-0.49)
+- BANNED VWAP_TREND_PULLBACK in ROTATIONAL regime (n=6, avg R=-0.47)

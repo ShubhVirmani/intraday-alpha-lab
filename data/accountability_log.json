@@ -49,5 +49,16 @@
     "actions": [
       "QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "timestamp": "2026-12-31T21:15:55",
+    "book": "EQUITY",
+    "summary": "Post-audit accountability review (22 live fills)",
+    "actions": [
+      "QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)",
+      "QUARANTINED VWAP_TREND_PULLBACK (weight -> 0.0): losing live edge (n=7, 2W/5L, avg R=-0.49)",
+      "BANNED VWAP_TREND_PULLBACK in ROTATIONAL regime (n=6, avg R=-0.47)"
+    ]
   }
 ]
