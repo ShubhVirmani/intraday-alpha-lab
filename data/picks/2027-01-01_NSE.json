@@ -1,0 +1,96 @@
+{
+  "market": "NSE",
+  "date": "2027-01-01",
+  "is_preview": false,
+  "skipped": false,
+  "generated_at": "2027-01-01T09:25:47+05:30",
+  "timezone": "Asia/Kolkata",
+  "scan_time": "09:25",
+  "fill_start_time": "09:25",
+  "entry_cutoff": "14:00",
+  "square_off": "15:15",
+  "playbook_version": "2.4.0",
+  "equity_base_inr": 47539.49,
+  "usdinr": 93.5925,
+  "usdinr_live": true,
+  "breadth": {
+    "market": "NSE",
+    "date": "2027-01-01",
+    "regime": "STRONG_BEAR",
+    "primary_index_change_pct": -0.29,
+    "vix": 13.6,
+    "total_checked": 49,
+    "advancers": 12,
+    "decliners": 37,
+    "adv_pct": 24.5,
+    "above_vwap_pct": 34.7,
+    "indices": {
+      "^NSEI": {
+        "price": 25185.45,
+        "prev_close": 25258.85,
+        "change_pct": -0.29
+      },
+      "^NSEBANK": {
+        "price": 62582.55,
+        "prev_close": 62836.6,
+        "change_pct": -0.4
+      },
+      "^INDIAVIX": {
+        "price": 13.6,
+        "prev_close": 13.37,
+        "change_pct": 1.7
+      }
+    },
+    "sector_performance": {
+      "IT": 0.38,
+      "Consumer Staples": 0.31,
+      "Auto": 0.22,
+      "Telecom": -0.02,
+      "Financials": -0.38,
+      "Consumer Discretionary": -0.54,
+      "Energy": -0.59,
+      "Real Estate": -0.62,
+      "Healthcare": -0.64,
+      "Materials": -0.64,
+      "Industrials": -0.86,
+      "Utilities": -0.88
+    },
+    "leading_sectors": [
+      "IT",
+      "Consumer Staples",
+      "Auto"
+    ],
+    "lagging_sectors": [
+      "Materials",
+      "Industrials",
+      "Utilities"
+    ]
+  },
+  "stats": {
+    "universe_size": 50,
+    "tickers_with_data": 49,
+    "passed_fundamentals": 47,
+    "rejected_fundamentals": 2,
+    "valid_setups": 2,
+    "selected": 0,
+    "skipped_by_news": 0,
+    "skipped_by_tm": 2
+  },
+  "rejected_fundamentals": [
+    {
+      "symbol": "INDIGO.NS",
+      "reasons": [
+        "Negative profit margin (-4.4%)"
+      ],
+      "score": 20.0
+    },
+    {
+      "symbol": "TVSMOTOR.NS",
+      "reasons": [
+        "Excessive leverage (D/E 321%)"
+      ],
+      "score": 30.0
+    }
+  ],
+  "picks": []
+}
