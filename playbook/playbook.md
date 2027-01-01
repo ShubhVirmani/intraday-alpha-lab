@@ -92,3 +92,16 @@ Before ranking setups, the scanner measures index trend, VIX, internal advance/d
 - QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
 - QUARANTINED VWAP_TREND_PULLBACK (weight -> 0.0): losing live edge (n=7, 2W/5L, avg R=-0.49)
 - BANNED VWAP_TREND_PULLBACK in ROTATIONAL regime (n=6, avg R=-0.47)
+
+### 2027-01-01 — Playbook `v2.5.0`
+- Adjusted weight for `LIQUIDITY_SWEEP_REVERSAL`: 0.00 -> 0.55 (n=5, avg R=-0.53, WR=40.0%)
+- Adjusted weight for `VWAP_TREND_PULLBACK`: 0.00 -> 0.55 (n=7, avg R=-0.49, WR=28.6%)
+- Adjusted weight for `GAP_AND_GO_RETEST`: 1.00 -> 0.92 (n=7, avg R=-0.30, WR=42.9%)
+
+### 2027-01-01 — EQUITY Accountability Review
+- QUARANTINED LIQUIDITY_SWEEP_REVERSAL (weight -> 0.0): losing live edge (n=5, 2W/3L, avg R=-0.53)
+- QUARANTINED VWAP_TREND_PULLBACK (weight -> 0.0): losing live edge (n=7, 2W/5L, avg R=-0.49)
+- TRIMMED GAP_AND_GO_RETEST: weight 0.92 -> 0.77, risk 0.65x (n=7, avg R=-0.30)
+
+### 2027-01-01 — FNO Accountability Review
+- ACTIVATED DEFENSIVE MODE (FNO): red_streak=2, dd=4.45% -> max picks 2, +8 min score

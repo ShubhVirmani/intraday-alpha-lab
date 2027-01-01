@@ -8,12 +8,17 @@
     "FNO_INSIDE_BAR_EXPANSION": 1.0
   },
   "min_samples_for_rule_change": 5,
-  "last_updated": "2026-12-30T18:29:53",
+  "last_updated": "2027-01-01T10:15:52",
   "changelog": [
     {
       "date": "2026-12-30",
       "rule": "walk_forward_evolution",
       "detail": "v2.0.0 60d F&O lab calibrated: 0 doubled down, 1 quarantined"
+    },
+    {
+      "date": "2027-01-01",
+      "rule": "accountability_strategist",
+      "detail": "ACTIVATED DEFENSIVE MODE (FNO): red_streak=2, dd=4.45% -> max picks 2, +8 min score"
     }
   ],
   "setup_risk_multipliers": {
@@ -29,5 +34,8 @@
     "FNO_ORB_EXPANSION": "ACTIVE",
     "FNO_SWEEP_DISPLACEMENT": "ACTIVE",
     "FNO_VWAP_MOMENTUM": "ACTIVE"
-  }
+  },
+  "banned_setup_regimes": [],
+  "defensive_mode": true,
+  "max_picks_override": 2
 }

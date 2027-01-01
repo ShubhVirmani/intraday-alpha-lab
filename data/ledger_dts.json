@@ -1,18 +1,19 @@
 {
   "starting_capital_inr": 50000.0,
-  "current_equity_inr": 50775.08,
-  "current_gross_equity_inr": 51121.94,
-  "peak_equity_inr": 50775.08,
+  "current_equity_inr": 50796.52,
+  "current_gross_equity_inr": 51285.74,
+  "peak_equity_inr": 50796.52,
   "max_drawdown_pct": 0.0,
   "max_drawdown_inr": 0.0,
-  "last_updated": "2026-12-31T16:15:56-05:00",
+  "last_updated": "2027-01-01T15:45:52+05:30",
   "audited_pick_ids": [
     "2026-12-31_DTS_NSE_BAJAJ-AUTO_2",
     "2026-12-31_DTS_NSE_EICHERMOT_1",
     "2026-12-31_DTS_NSE_JSWSTEEL_3",
     "2026-12-31_DTS_US_CRWD_2",
     "2026-12-31_DTS_US_NOW_3",
-    "2026-12-31_DTS_US_PANW_1"
+    "2026-12-31_DTS_US_PANW_1",
+    "2027-01-01_DTS_NSE_TITAN_1"
   ],
   "trades": [
     {
@@ -212,6 +213,39 @@
       "tm_verdict": "Leans toward the stop: at 2.0R needs 33% of hits; got 27% (target first 26.7% vs stop first 72.8%).",
       "news_hazard": "CLEAR",
       "notes": "Entry trigger not hit before cutoff"
+    },
+    {
+      "pick_id": "2027-01-01_DTS_NSE_TITAN_1",
+      "date": "2027-01-01",
+      "market": "NSE",
+      "symbol": "TITAN.NS",
+      "name": "Titan Company",
+      "direction": "LONG",
+      "setup_type": "DTS_ORB_15M",
+      "currency": "INR",
+      "qty": 21,
+      "status": "WIN",
+      "live_status": "WIN",
+      "current_price": 4750.0,
+      "entry_time": "10:38",
+      "entry_fill": 4741.1,
+      "stop_loss": 4705.35,
+      "target_1": 4812.6,
+      "target_2": 4812.6,
+      "exit_time": "15:15",
+      "exit_fill": 4748.8999,
+      "exit_reason": "SQUARE_OFF",
+      "gross_pnl_inr": 163.8,
+      "charges_inr": 82.57,
+      "slippage_inr": 59.79,
+      "net_pnl_inr": 21.44,
+      "unrealized_pnl_inr": 0.0,
+      "risk_inr": 750.75,
+      "r_multiple_net": 0.03,
+      "tm_avg_r": 0.064,
+      "tm_verdict": "Leans toward the stop: at 2.0R needs 33% of hits; got 25% (target first 16.2% vs stop first 48.2%).",
+      "news_hazard": "CLEAR",
+      "notes": "DTS 2R bracket (SQUARE_OFF)"
     }
   ],
   "daily_equity": [
@@ -222,21 +256,29 @@
       "equity_inr": 50775.08,
       "gross_equity_inr": 51121.94,
       "trades": 4
+    },
+    {
+      "date": "2027-01-01",
+      "daily_net_inr": 21.44,
+      "daily_gross_inr": 163.8,
+      "equity_inr": 50796.52,
+      "gross_equity_inr": 51285.74,
+      "trades": 1
     }
   ],
   "market_stats": {
     "NSE": {
-      "trades": 3,
+      "trades": 4,
       "no_fills": 0,
-      "wins": 2,
+      "wins": 3,
       "losses": 1,
       "breakeven": 0,
-      "win_rate_pct": 66.7,
-      "gross_pnl_inr": 1308.36,
-      "net_pnl_inr": 971.08,
-      "charges_inr": 337.28,
-      "avg_r": -0.01,
-      "profit_factor": 3.61
+      "win_rate_pct": 75.0,
+      "gross_pnl_inr": 1472.16,
+      "net_pnl_inr": 992.52,
+      "charges_inr": 479.64,
+      "avg_r": -0.0,
+      "profit_factor": 3.67
     },
     "US": {
       "trades": 1,
@@ -254,10 +296,10 @@
   },
   "setup_stats": {
     "DTS_ORB_15M": {
-      "trades": 3,
-      "win_rate_pct": 66.7,
-      "net_pnl_inr": 971.08,
-      "avg_r": -0.01
+      "trades": 4,
+      "win_rate_pct": 75.0,
+      "net_pnl_inr": 992.52,
+      "avg_r": -0.0
     },
     "DTS_BREAKOUT_20D": {
       "trades": 1,
@@ -267,16 +309,16 @@
     }
   },
   "stats": {
-    "trades": 4,
+    "trades": 5,
     "no_fills": 2,
-    "wins": 2,
+    "wins": 3,
     "losses": 2,
     "breakeven": 0,
-    "win_rate_pct": 50.0,
-    "gross_pnl_inr": 1121.94,
-    "net_pnl_inr": 775.08,
-    "charges_inr": 346.86,
-    "avg_r": -0.28,
-    "profit_factor": 2.36
+    "win_rate_pct": 60.0,
+    "gross_pnl_inr": 1285.74,
+    "net_pnl_inr": 796.52,
+    "charges_inr": 489.22,
+    "avg_r": -0.22,
+    "profit_factor": 2.4
   }
 }
