@@ -2,8 +2,8 @@
   "book": "DTS",
   "market": "NSE",
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T09:45:57+05:30",
-  "updated_hhmm": "09:45",
+  "updated_at": "2027-01-01T10:16:20+05:30",
+  "updated_hhmm": "10:16",
   "total_pnl_inr": 0.0,
   "picks": [
     {
@@ -18,7 +18,7 @@
       "qty": 21,
       "status": "NO_FILL",
       "live_status": "PENDING",
-      "current_price": 4726.4,
+      "current_price": 4735.6,
       "entry_time": "",
       "entry_fill": null,
       "stop_loss": 4705.35,
